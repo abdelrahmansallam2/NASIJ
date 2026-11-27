@@ -1,0 +1,11 @@
+﻿{
+  "@@locale": "en",
+  "appTitle": "NASIJ",
+  "@appTitle": {
+    "description": "Application title"
+  },
+  "splashCaption": "Every thread has a beginning.",
+  "@splashCaption": {
+    "description": "Caption shown on the splash screen after the logo animation completes"
+  }
+}
