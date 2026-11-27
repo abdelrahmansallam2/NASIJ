@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 
-import '../widgets/animated_nasij_logo.dart';
-
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key, this.onFinished});
 
@@ -10,6 +8,14 @@ class SplashScreen extends StatefulWidget {
 
   @visibleForTesting
   static const Key captionKey = Key('splash-caption');
+
+  @visibleForTesting
+  static const Key logoKey = Key('splash-logo-gif');
+
+  static const int _totalDurationMs = 4520; // NASIJ GIF total duration
+  static const Duration totalDuration = Duration(
+    milliseconds: _totalDurationMs,
+  );
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -25,7 +31,7 @@ class _SplashScreenState extends State<SplashScreen>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: NasijSplashTiming.totalDuration,
+      duration: SplashScreen.totalDuration,
     )..addStatusListener(_handleStatus);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -58,20 +64,20 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   double _captionOpacity(double progressMs) {
-    const start = NasijSplashTiming.captionStartMs;
-    const end = NasijSplashTiming.captionEndMs;
+    const start = 3700.0;
+    const end = 4520.0;
     if (progressMs <= start) return 0;
     final t = ((progressMs - start) / (end - start)).clamp(0.0, 1.0);
     return Curves.easeOutCubic.transform(t);
   }
 
   double _captionDy(double progressMs) {
-    const start = NasijSplashTiming.captionStartMs;
-    const end = NasijSplashTiming.captionEndMs;
-    if (progressMs <= start) return NasijSplashTiming.captionRisePx;
+    const start = 3700.0;
+    const end = 4520.0;
+    const rise = 20.0;
+    if (progressMs <= start) return rise;
     final t = ((progressMs - start) / (end - start)).clamp(0.0, 1.0);
-    return NasijSplashTiming.captionRisePx *
-        (1 - Curves.easeOutCubic.transform(t));
+    return rise * (1 - Curves.easeOutCubic.transform(t));
   }
 
   @override
@@ -103,8 +109,20 @@ class _SplashScreenState extends State<SplashScreen>
           fontWeight: FontWeight.w400,
           height: 28 / 17,
         );
-
     final l10n = AppLocalizations.of(context)!;
+
+    // GIF is 1200x900 with transparent margins; visible content bbox ~270,364,928,528.
+    // Scale so visible content width matches logoWidth and keep same visible top.
+    const gifW = 1200.0;
+    const gifH = 900.0;
+    const contentLeft = 270.0;
+    const contentTop = 364.0;
+    const contentW = 658.0;
+    final gifScale = logoWidth / contentW;
+    final renderGifW = gifW * gifScale;
+    final renderGifH = gifH * gifScale;
+    final gifLeft = (size.width - logoWidth) / 2 - contentLeft * gifScale;
+    final gifTop = logoTop - contentTop * gifScale;
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -124,18 +142,18 @@ class _SplashScreenState extends State<SplashScreen>
             ),
           ),
           Positioned(
-            top: logoTop,
-            left: (size.width - logoWidth) / 2,
-            width: logoWidth,
-            child: AnimatedBuilder(
-              animation: _controller,
-              builder: (context, _) {
-                return AnimatedNasijLogo(
-                  progress: _controller.value,
-                  width: logoWidth,
-                  reduceMotion: reduceMotion,
-                );
-              },
+            left: gifLeft,
+            top: gifTop,
+            width: renderGifW,
+            height: renderGifH,
+            child: Image.asset(
+              'assets/logos/nasig_logo_transparent.gif',
+              key: SplashScreen.logoKey,
+              width: renderGifW,
+              height: renderGifH,
+              fit: BoxFit.fill,
+              filterQuality: FilterQuality.medium,
+              gaplessPlayback: true,
             ),
           ),
           Positioned(
@@ -145,8 +163,7 @@ class _SplashScreenState extends State<SplashScreen>
             child: AnimatedBuilder(
               animation: _controller,
               builder: (context, _) {
-                final ms =
-                    _controller.value * NasijSplashTiming.totalDurationMs;
+                final ms = _controller.value * SplashScreen._totalDurationMs;
                 final opacity = reduceMotion ? 1.0 : _captionOpacity(ms);
                 final dy = reduceMotion ? 0.0 : _captionDy(ms);
                 return Opacity(
