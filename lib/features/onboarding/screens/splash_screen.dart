@@ -1,21 +1,23 @@
+import 'dart:async';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({super.key, this.onFinished});
+  const SplashScreen({super.key, this.onFinished, this.codecLoader});
 
   final VoidCallback? onFinished;
+  @visibleForTesting
+  final Future<ui.Codec> Function(Uint8List bytes)? codecLoader;
 
   @visibleForTesting
   static const Key captionKey = Key('splash-caption');
-
   @visibleForTesting
   static const Key logoKey = Key('splash-logo-gif');
-
-  static const int _totalDurationMs = 4520; // NASIJ GIF total duration
-  static const Duration totalDuration = Duration(
-    milliseconds: _totalDurationMs,
-  );
+  static const Duration totalDuration = Duration(milliseconds: 4520);
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -23,72 +25,240 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
+  static const String _asset = 'assets/logos/nasig_logo_transparent.gif';
+  static const int _captionLeadMs = 820;
+
+  late final AnimationController _captionController;
+  ui.Codec? _codec;
+  ui.FrameInfo? _frame;
+  Timer? _frameTimer;
   bool _finishedNotified = false;
+  bool _started = false;
+  bool _disposed = false;
+  bool _reduceMotion = false;
+  int _shownFrames = 0;
+  int _elapsedMs = 0;
+  int _totalGifMs = 4520;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
+    _captionController = AnimationController(
       vsync: this,
-      duration: SplashScreen.totalDuration,
-    )..addStatusListener(_handleStatus);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      final reduceMotion =
-          MediaQuery.maybeOf(context)?.disableAnimations ?? false;
-      if (reduceMotion) {
-        _controller.value = 1;
-        _notifyFinished();
-      } else {
-        _controller.forward(from: 0);
-      }
-    });
+      duration: const Duration(milliseconds: _captionLeadMs),
+    );
   }
 
-  void _handleStatus(AnimationStatus status) {
-    if (status == AnimationStatus.completed) _notifyFinished();
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reduce = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    if (!_started) {
+      _reduceMotion = reduce;
+      _started = true;
+      if (_reduceMotion) {
+        _showFinalReducedMotion();
+      } else {
+        _loadAndPlay();
+      }
+    } else if (reduce && !_reduceMotion && !_finishedNotified) {
+      _reduceMotion = true;
+      _showFinalReducedMotion();
+    }
+  }
+
+  Future<ui.Codec> _loadCodec() async {
+    final data = await rootBundle.load(_asset);
+    final bytes = data.buffer.asUint8List();
+    _totalGifMs = _gifTotalMsFromBytes(bytes);
+    final loader = widget.codecLoader;
+    if (loader != null) return loader(bytes);
+    return ui.instantiateImageCodec(bytes);
+  }
+
+  Future<void> _showFinalReducedMotion() async {
+    _frameTimer?.cancel();
+    try {
+      final codec = await _loadCodec();
+      if (_disposed) {
+        codec.dispose();
+        return;
+      }
+      _codec?.dispose();
+      _codec = codec;
+      ui.FrameInfo? last;
+      for (var i = 0; i < codec.frameCount; i++) {
+        last?.image.dispose();
+        last = await codec.getNextFrame();
+        if (_disposed) {
+          last.image.dispose();
+          return;
+        }
+      }
+      if (_disposed) {
+        last?.image.dispose();
+        return;
+      }
+      if (mounted) {
+        setState(() {
+          _frame?.image.dispose();
+          _frame = last;
+        });
+      }
+    } catch (_) {}
+    _captionController.value = 1;
+    _notifyFinished();
+  }
+
+  Future<void> _loadAndPlay() async {
+    try {
+      final codec = await _loadCodec();
+      if (_disposed || _reduceMotion) {
+        codec.dispose();
+        return;
+      }
+      _codec = codec;
+      _shownFrames = 0;
+      _elapsedMs = 0;
+      _scheduleNextFrame();
+    } catch (_) {
+      if (!_disposed) _notifyFinished();
+    }
+  }
+
+  void _scheduleNextFrame() async {
+    if (_disposed || _reduceMotion) return;
+    final codec = _codec;
+    if (codec == null) return;
+    try {
+      final fi = await codec.getNextFrame();
+      if (_disposed || _reduceMotion) {
+        fi.image.dispose();
+        return;
+      }
+      final old = _frame;
+      if (mounted) {
+        setState(() {
+          _frame = fi;
+        });
+      }
+      old?.image.dispose();
+      _shownFrames++;
+      final frameMs = fi.duration.inMilliseconds > 0
+          ? fi.duration.inMilliseconds
+          : 40;
+      _elapsedMs += frameMs;
+
+      final remainingMs = _totalGifMs - _elapsedMs;
+      if (!_captionController.isAnimating &&
+          _captionController.value < 1 &&
+          remainingMs <= _captionLeadMs) {
+        final from = ((_captionLeadMs - remainingMs) / _captionLeadMs).clamp(
+          0.0,
+          1.0,
+        );
+        _captionController.forward(from: from);
+      }
+
+      final isLast = _shownFrames >= codec.frameCount;
+      _frameTimer?.cancel();
+      _frameTimer = Timer(Duration(milliseconds: frameMs), () {
+        if (_disposed || _reduceMotion) return;
+        if (isLast) {
+          _onPlaybackComplete();
+        } else {
+          _scheduleNextFrame();
+        }
+      });
+    } catch (_) {
+      if (!_disposed) _notifyFinished();
+    }
+  }
+
+  void _onPlaybackComplete() {
+    if (_captionController.value < 1) {
+      void status(AnimationStatus s) {
+        if (s == AnimationStatus.completed) {
+          _captionController.removeStatusListener(status);
+          _notifyFinished();
+        }
+      }
+
+      _captionController.addStatusListener(status);
+      if (!_captionController.isAnimating) _captionController.forward();
+    } else {
+      _notifyFinished();
+    }
   }
 
   void _notifyFinished() {
-    if (_finishedNotified) return;
+    if (_finishedNotified || _disposed) return;
     _finishedNotified = true;
     widget.onFinished?.call();
   }
 
+  static int _gifTotalMsFromBytes(Uint8List bytes) {
+    final bd = ByteData.sublistView(bytes);
+    var i = 6;
+    if (bytes.length < 13) return 4520;
+    final packed = bytes[i + 4];
+    final gctFlag = (packed & 0x80) != 0;
+    final gctSize = gctFlag ? 3 * (1 << ((packed & 0x07) + 1)) : 0;
+    i += 7 + gctSize;
+    var total = 0;
+    while (i < bytes.length) {
+      final b = bytes[i++];
+      if (b == 0x21) {
+        if (i >= bytes.length) break;
+        final label = bytes[i++];
+        if (label == 0xF9 && i + 5 <= bytes.length) {
+          i++;
+          i++;
+          final delay = bd.getUint16(i, Endian.little);
+          i += 2;
+          i += 1;
+          i += 1;
+          total += delay * 10;
+        } else {
+          while (i < bytes.length) {
+            final sz = bytes[i++];
+            if (sz == 0) break;
+            i += sz;
+          }
+        }
+      } else if (b == 0x2C) {
+        if (i + 9 > bytes.length) break;
+        i += 8;
+        final ipacked = bytes[i++];
+        final lctFlag = (ipacked & 0x80) != 0;
+        final lctSize = lctFlag ? 3 * (1 << ((ipacked & 0x07) + 1)) : 0;
+        i += lctSize;
+        i += 1;
+        while (i < bytes.length) {
+          final sz = bytes[i++];
+          if (sz == 0) break;
+          i += sz;
+        }
+      } else if (b == 0x3B) {
+        break;
+      }
+    }
+    return total > 0 ? total : 4520;
+  }
+
   @override
   void dispose() {
-    _controller.removeStatusListener(_handleStatus);
-    _controller.dispose();
+    _disposed = true;
+    _frameTimer?.cancel();
+    _captionController.dispose();
+    _frame?.image.dispose();
+    _codec?.dispose();
     super.dispose();
-  }
-
-  double _captionOpacity(double progressMs) {
-    const start = 3700.0;
-    const end = 4520.0;
-    if (progressMs <= start) return 0;
-    final t = ((progressMs - start) / (end - start)).clamp(0.0, 1.0);
-    return Curves.easeOutCubic.transform(t);
-  }
-
-  double _captionDy(double progressMs) {
-    const start = 3700.0;
-    const end = 4520.0;
-    const rise = 20.0;
-    if (progressMs <= start) return rise;
-    final t = ((progressMs - start) / (end - start)).clamp(0.0, 1.0);
-    return rise * (1 - Curves.easeOutCubic.transform(t));
   }
 
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
-    final reduceMotion = media.disableAnimations;
-    if (reduceMotion && _controller.value != 1) {
-      _controller.value = 1;
-      WidgetsBinding.instance.addPostFrameCallback((_) => _notifyFinished());
-    }
-
     final size = media.size;
     final bottomInset = media.padding.bottom;
     final scale = size.width / 390.0;
@@ -111,13 +281,11 @@ class _SplashScreenState extends State<SplashScreen>
         );
     final l10n = AppLocalizations.of(context)!;
 
-    // GIF is 1200x900 with transparent margins; visible content bbox ~270,364,928,528.
-    // Scale so visible content width matches logoWidth and keep same visible top.
-    const gifW = 1200.0;
-    const gifH = 900.0;
-    const contentLeft = 270.0;
-    const contentTop = 364.0;
-    const contentW = 658.0;
+    const gifW = 1200.0,
+        gifH = 900.0,
+        contentLeft = 270.0,
+        contentTop = 364.0,
+        contentW = 658.0;
     final gifScale = logoWidth / contentW;
     final renderGifW = gifW * gifScale;
     final renderGifH = gifH * gifScale;
@@ -146,30 +314,35 @@ class _SplashScreenState extends State<SplashScreen>
             top: gifTop,
             width: renderGifW,
             height: renderGifH,
-            child: Image.asset(
-              'assets/logos/nasig_logo_transparent.gif',
-              key: SplashScreen.logoKey,
-              width: renderGifW,
-              height: renderGifH,
-              fit: BoxFit.fill,
-              filterQuality: FilterQuality.medium,
-              gaplessPlayback: true,
-            ),
+            child: _frame == null
+                ? SizedBox(
+                    key: SplashScreen.logoKey,
+                    width: renderGifW,
+                    height: renderGifH,
+                  )
+                : RawImage(
+                    key: SplashScreen.logoKey,
+                    image: _frame!.image,
+                    width: renderGifW,
+                    height: renderGifH,
+                    fit: BoxFit.fill,
+                    filterQuality: FilterQuality.medium,
+                  ),
           ),
           Positioned(
             left: (size.width - captionWidth) / 2,
             width: captionWidth,
             bottom: captionBottom,
             child: AnimatedBuilder(
-              animation: _controller,
+              animation: _captionController,
               builder: (context, _) {
-                final ms = _controller.value * SplashScreen._totalDurationMs;
-                final opacity = reduceMotion ? 1.0 : _captionOpacity(ms);
-                final dy = reduceMotion ? 0.0 : _captionDy(ms);
+                final t = Curves.easeOutCubic.transform(
+                  _captionController.value,
+                );
                 return Opacity(
-                  opacity: opacity,
+                  opacity: t,
                   child: Transform.translate(
-                    offset: Offset(0, dy),
+                    offset: Offset(0, 20 * (1 - t)),
                     child: SizedBox(
                       key: SplashScreen.captionKey,
                       height: 28 * scale.clamp(0.85, 1.25),

@@ -1,13 +1,17 @@
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:nasij/app/settings/app_settings_controller.dart';
 import 'package:nasij/app/theme/app_theme.dart';
-import 'package:nasij/features/onboarding/screens/splash_screen.dart';
+import 'package:nasij/features/onboarding/screens/onboarding_flow.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 
 class NasijApp extends StatefulWidget {
-  const NasijApp({super.key, this.settingsController});
+  const NasijApp({super.key, this.settingsController, this.splashCodecLoader});
 
   final AppSettingsController? settingsController;
+  final Future<ui.Codec> Function(Uint8List bytes)? splashCodecLoader;
 
   @visibleForTesting
   static const String settingsStorageKeyPrefix = 'settings.';
@@ -51,7 +55,7 @@ class _NasijAppState extends State<NasijApp> {
           locale: _settingsController.locale,
           supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
-          home: const SplashScreen(),
+          home: OnboardingFlow(splashCodecLoader: widget.splashCodecLoader),
         );
       },
     );

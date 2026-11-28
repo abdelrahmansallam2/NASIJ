@@ -109,6 +109,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every thread has a beginning.'**
   String get splashCaption;
+
+  /// First line of the create onboarding title
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your ideas'**
+  String get createTitleLine1;
+
+  /// Second line of the create onboarding title
+  ///
+  /// In en, this message translates to:
+  /// **'to life.'**
+  String get createTitleLine2;
+
+  /// First line of the create onboarding description
+  ///
+  /// In en, this message translates to:
+  /// **'Start with a sketch or reference.'**
+  String get createDescriptionLine1;
+
+  /// Second line of the create onboarding description
+  ///
+  /// In en, this message translates to:
+  /// **'Develop it with a designer.'**
+  String get createDescriptionLine2;
+
+  /// Skip action
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// Continue action
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueAction;
+
+  /// Sign in action
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signIn;
+
+  /// First line of the preview onboarding title
+  ///
+  /// In en, this message translates to:
+  /// **'See it before'**
+  String get previewTitleLine1;
+
+  /// Second line of the preview onboarding title
+  ///
+  /// In en, this message translates to:
+  /// **'you make it.'**
+  String get previewTitleLine2;
+
+  /// First line of the preview onboarding description
+  ///
+  /// In en, this message translates to:
+  /// **'Explore shape, fabric and fit'**
+  String get previewDescriptionLine1;
+
+  /// Second line of the preview onboarding description
+  ///
+  /// In en, this message translates to:
+  /// **'in 3D before the first stitch.'**
+  String get previewDescriptionLine2;
+
+  /// Badge label on preview model
+  ///
+  /// In en, this message translates to:
+  /// **'Virtual fitting'**
+  String get virtualFitting;
+
+  /// First line of the together onboarding title
+  ///
+  /// In en, this message translates to:
+  /// **'Create with'**
+  String get togetherTitleLine1;
+
+  /// Second line of the together onboarding title
+  ///
+  /// In en, this message translates to:
+  /// **'the right people.'**
+  String get togetherTitleLine2;
+
+  /// First line of the together onboarding description
+  ///
+  /// In en, this message translates to:
+  /// **'Connect with designers and'**
+  String get togetherDescriptionLine1;
+
+  /// Second line of the together onboarding description
+  ///
+  /// In en, this message translates to:
+  /// **'makers in one place.'**
+  String get togetherDescriptionLine2;
+
+  /// Customer role badge
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get roleCustomer;
+
+  /// Designer role badge
+  ///
+  /// In en, this message translates to:
+  /// **'Designer'**
+  String get roleDesigner;
+
+  /// Maker role badge
+  ///
+  /// In en, this message translates to:
+  /// **'Maker'**
+  String get roleMaker;
+
+  /// Welcome screen title first line
+  ///
+  /// In en, this message translates to:
+  /// **'Your next creation'**
+  String get welcomeTitleLine1;
+
+  /// Welcome screen title second line
+  ///
+  /// In en, this message translates to:
+  /// **'starts here.'**
+  String get welcomeTitleLine2;
+
+  /// Welcome screen description first line
+  ///
+  /// In en, this message translates to:
+  /// **'Design, develop and produce'**
+  String get welcomeDescriptionLine1;
+
+  /// Welcome screen description second line
+  ///
+  /// In en, this message translates to:
+  /// **'custom pieces in one place.'**
+  String get welcomeDescriptionLine2;
+
+  /// Create account action
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get createAccount;
+
+  /// Legal footer first line
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing, you agree to our'**
+  String get legalPrefix;
+
+  /// Legal footer second line
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service and Privacy Policy.'**
+  String get termsAndPrivacy;
+
+  /// No description provided for @chooseRoleTitleLine1.
+  ///
+  /// In en, this message translates to:
+  /// **'Find your place'**
+  String get chooseRoleTitleLine1;
+
+  /// No description provided for @chooseRoleTitleLine2.
+  ///
+  /// In en, this message translates to:
+  /// **'in NASIJ.'**
+  String get chooseRoleTitleLine2;
+
+  /// No description provided for @chooseRoleSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how you\'ll use the platform.'**
+  String get chooseRoleSubtitle;
+
+  /// No description provided for @roleCardCustomerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get roleCardCustomerTitle;
+
+  /// No description provided for @roleCardCustomerDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your ideas\nto life.'**
+  String get roleCardCustomerDescription;
+
+  /// No description provided for @roleCardDesignerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Designer'**
+  String get roleCardDesignerTitle;
+
+  /// No description provided for @roleCardDesignerDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Review here.\nCreate on the web.'**
+  String get roleCardDesignerDescription;
+
+  /// No description provided for @roleCardFactoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Factory / Tailor'**
+  String get roleCardFactoryTitle;
+
+  /// No description provided for @roleCardFactoryDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage requests\nand production.'**
+  String get roleCardFactoryDescription;
+
+  /// Registration progress label
+  ///
+  /// In en, this message translates to:
+  /// **'Step 1 of 3'**
+  String get registrationStep1Of3;
+
+  /// Action to change selected role during registration
+  ///
+  /// In en, this message translates to:
+  /// **'Change role'**
+  String get changeRole;
+
+  /// Registration name screen title
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s your name?'**
+  String get whatsYourNameTitle;
+
+  /// Registration name screen subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s start with the basics.'**
+  String get letsStartWithBasics;
+
+  /// First name field label
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get firstName;
+
+  /// First name hint
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your first name'**
+  String get enterFirstName;
+
+  /// Last name field label
+  ///
+  /// In en, this message translates to:
+  /// **'Last name'**
+  String get lastName;
+
+  /// Last name hint
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your last name'**
+  String get enterLastName;
+
+  /// Validation when first name empty
+  ///
+  /// In en, this message translates to:
+  /// **'First name is required'**
+  String get firstNameRequired;
+
+  /// Validation when last name empty
+  ///
+  /// In en, this message translates to:
+  /// **'Last name is required'**
+  String get lastNameRequired;
+
+  /// Footer sign in prompt
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get alreadyHaveAccountSignIn;
 }
 
 class _AppLocalizationsDelegate
