@@ -5,6 +5,7 @@ import '../../../onboarding/widgets/nasij_background_glows.dart';
 import '../../../onboarding/widgets/nasij_header_logo.dart';
 import '../models/choose_role_option.dart';
 import '../models/registration_draft.dart';
+import '../widgets/registration_field_style.dart';
 import 'choose_role_screen.dart';
 
 class RegistrationNameScreen extends StatefulWidget {
@@ -41,8 +42,6 @@ class _RegistrationNameScreenState extends State<RegistrationNameScreen> {
   static const Color _desc = Color(0xFF555555);
   static const Color _green = Color(0xFF164B3F);
   static const Color _continueFg = Color(0xFFF7F5F0);
-  static const Color _hint = Color(0xFF707070);
-  static const Color _inputBorder = Color(0xFF8A8A8A);
   static const Color _progressInactive = Color(0x1A164B3F);
 
   late RegistrationDraft _draft;
@@ -157,45 +156,7 @@ class _RegistrationNameScreenState extends State<RegistrationNameScreen> {
     }
 
     InputDecoration decoration(String hint) {
-      final baseBorder = OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12 * s),
-        borderSide: BorderSide(color: _inputBorder, width: 1 * s),
-      );
-      return InputDecoration(
-        hintText: hint,
-        hintStyle: TextStyle(
-          fontFamily: 'Inter',
-          fontSize: 16 * s,
-          fontWeight: FontWeight.w400,
-          height: 24 / 16,
-          color: _hint,
-        ),
-        filled: true,
-        fillColor: _bg,
-        contentPadding: EdgeInsets.symmetric(
-          horizontal: 16 * s,
-          vertical: 16 * s,
-        ),
-        border: baseBorder,
-        enabledBorder: baseBorder,
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12 * s),
-          borderSide: BorderSide(color: _green, width: 1.5 * s),
-        ),
-        errorBorder: baseBorder,
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12 * s),
-          borderSide: BorderSide(
-            color: const Color(0xFFB3261E),
-            width: 1.5 * s,
-          ),
-        ),
-        errorStyle: TextStyle(
-          fontFamily: 'Inter',
-          fontSize: 12 * s,
-          height: 16 / 12,
-        ),
-      );
+      return RegistrationFieldStyle.decoration(s: s, hintText: hint, fill: _bg);
     }
 
     Widget fieldLabel(String text) => Text(
@@ -388,6 +349,8 @@ class _RegistrationNameScreenState extends State<RegistrationNameScreen> {
                       keyboardType: TextInputType.name,
                       autofillHints: const [AutofillHints.givenName],
                       textCapitalization: TextCapitalization.words,
+                      cursorColor: RegistrationFieldStyle.labelGreen,
+                      style: RegistrationFieldStyle.textStyle(s: s, fill: _bg),
                       decoration: decoration(l10n.enterFirstName),
                       onFieldSubmitted: (_) => _lastFocus.requestFocus(),
                       validator: (v) =>
@@ -407,6 +370,8 @@ class _RegistrationNameScreenState extends State<RegistrationNameScreen> {
                       keyboardType: TextInputType.name,
                       autofillHints: const [AutofillHints.familyName],
                       textCapitalization: TextCapitalization.words,
+                      cursorColor: RegistrationFieldStyle.labelGreen,
+                      style: RegistrationFieldStyle.textStyle(s: s, fill: _bg),
                       decoration: decoration(l10n.enterLastName),
                       onFieldSubmitted: (_) => _submit(),
                       validator: (v) => _validateName(v, l10n.lastNameRequired),

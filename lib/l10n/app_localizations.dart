@@ -385,6 +385,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Already have an account? Sign in'**
   String get alreadyHaveAccountSignIn;
+
+  /// Registration contact progress label
+  ///
+  /// In en, this message translates to:
+  /// **'Step 2 of 3'**
+  String get registrationStep2Of3;
+
+  /// No description provided for @addYourContactDetailsTitleLine1.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your'**
+  String get addYourContactDetailsTitleLine1;
+
+  /// No description provided for @verificationCodeSentByEmailLine1.
+  ///
+  /// In en, this message translates to:
+  /// **'Your verification code will be'**
+  String get verificationCodeSentByEmailLine1;
+
+  /// No description provided for @addYourContactDetailsTitleLine2.
+  ///
+  /// In en, this message translates to:
+  /// **'contact details.'**
+  String get addYourContactDetailsTitleLine2;
+
+  /// No description provided for @selectCallingCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Select calling code'**
+  String get selectCallingCode;
+
+  /// No description provided for @emailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get emailInvalid;
+
+  /// No description provided for @mobileRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number is required'**
+  String get mobileRequired;
+
+  /// No description provided for @verificationCodeSentByEmailLine2.
+  ///
+  /// In en, this message translates to:
+  /// **'sent by email.'**
+  String get verificationCodeSentByEmailLine2;
+
+  /// No description provided for @mobileInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid mobile number'**
+  String get mobileInvalid;
+
+  /// No description provided for @emailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Email is required'**
+  String get emailRequired;
+
+  /// No description provided for @emailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get emailAddress;
+
+  /// No description provided for @enterEmailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email address'**
+  String get enterEmailAddress;
+
+  /// No description provided for @mobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get mobileNumber;
+
+  /// No description provided for @enterMobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your mobile number'**
+  String get enterMobileNumber;
 }
 
 class _AppLocalizationsDelegate
