@@ -1,168 +1,185 @@
-{
-  "@@locale": "en",
-  "appTitle": "NASIJ",
-  "@appTitle": {
-    "description": "Application title"
-  },
-  "splashCaption": "Every thread has a beginning.",
-  "@splashCaption": {
-    "description": "Caption shown on the splash screen after the logo animation completes"
-  },
-  "createTitleLine1": "Bring your ideas",
-  "@createTitleLine1": {
-    "description": "First line of the create onboarding title"
-  },
-  "createTitleLine2": "to life.",
-  "@createTitleLine2": {
-    "description": "Second line of the create onboarding title"
-  },
-  "createDescriptionLine1": "Start with a sketch or reference.",
-  "@createDescriptionLine1": {
-    "description": "First line of the create onboarding description"
-  },
-  "createDescriptionLine2": "Develop it with a designer.",
-  "@createDescriptionLine2": {
-    "description": "Second line of the create onboarding description"
-  },
-  "skip": "Skip",
-  "@skip": {
-    "description": "Skip action"
-  },
-  "continueAction": "Continue",
-  "@continueAction": {
-    "description": "Continue action"
-  },
-  "signIn": "Sign in",
-  "@signIn": {
-    "description": "Sign in action"
-  },
-  "previewTitleLine1": "See it before",
-  "@previewTitleLine1": {
-    "description": "First line of the preview onboarding title"
-  },
-  "previewTitleLine2": "you make it.",
-  "@previewTitleLine2": {
-    "description": "Second line of the preview onboarding title"
-  },
-  "previewDescriptionLine1": "Explore shape, fabric and fit",
-  "@previewDescriptionLine1": {
-    "description": "First line of the preview onboarding description"
-  },
-  "previewDescriptionLine2": "in 3D before the first stitch.",
-  "@previewDescriptionLine2": {
-    "description": "Second line of the preview onboarding description"
-  },
-  "virtualFitting": "Virtual fitting",
-  "@virtualFitting": {
-    "description": "Badge label on preview model"
-  },
-  "togetherTitleLine1": "Create with",
-  "@togetherTitleLine1": {
-    "description": "First line of the together onboarding title"
-  },
-  "togetherTitleLine2": "the right people.",
-  "@togetherTitleLine2": {
-    "description": "Second line of the together onboarding title"
-  },
-  "togetherDescriptionLine1": "Connect with designers and",
-  "@togetherDescriptionLine1": {
-    "description": "First line of the together onboarding description"
-  },
-  "togetherDescriptionLine2": "makers in one place.",
-  "@togetherDescriptionLine2": {
-    "description": "Second line of the together onboarding description"
-  },
-  "roleCustomer": "Customer",
-  "@roleCustomer": {
-    "description": "Customer role badge"
-  },
-  "roleDesigner": "Designer",
-  "@roleDesigner": {
-    "description": "Designer role badge"
-  },
-  "roleMaker": "Maker",
-  "@roleMaker": {
-    "description": "Maker role badge"
-  },
-  "welcomeTitleLine1": "Your next creation",
-  "@welcomeTitleLine1": {
-    "description": "Welcome screen title first line"
-  },
-  "welcomeTitleLine2": "starts here.",
-  "@welcomeTitleLine2": {
-    "description": "Welcome screen title second line"
-  },
-  "welcomeDescriptionLine1": "Design, develop and produce",
-  "@welcomeDescriptionLine1": {
-    "description": "Welcome screen description first line"
-  },
-  "welcomeDescriptionLine2": "custom pieces in one place.",
-  "@welcomeDescriptionLine2": {
-    "description": "Welcome screen description second line"
-  },
-  "createAccount": "Create account",
-  "@createAccount": {
-    "description": "Create account action"
-  },
-  "legalPrefix": "By continuing, you agree to our",
-  "@legalPrefix": {
-    "description": "Legal footer first line"
-  },
-  "termsAndPrivacy": "Terms of Service and Privacy Policy.",
-  "@termsAndPrivacy": {
-    "description": "Legal footer second line"
-  },
-  "chooseRoleTitleLine1": "Find your place",
-  "chooseRoleTitleLine2": "in NASIJ.",
-  "chooseRoleSubtitle": "Choose how you'll use the platform.",
-  "roleCardCustomerTitle": "Customer",
-  "roleCardCustomerDescription": "Bring your ideas\nto life.",
-  "roleCardDesignerTitle": "Designer",
-  "roleCardDesignerDescription": "Review here.\nCreate on the web.",
-  "roleCardFactoryTitle": "Factory / Tailor",
-  "roleCardFactoryDescription": "Manage requests\nand production.",
-  "registrationStep1Of3": "Step 1 of 3",
-  "@registrationStep1Of3": {
-    "description": "Registration progress label"
-  },
-  "changeRole": "Change role",
-  "@changeRole": {
-    "description": "Action to change selected role during registration"
-  },
-  "whatsYourNameTitle": "What's your name?",
-  "@whatsYourNameTitle": {
-    "description": "Registration name screen title"
-  },
-  "letsStartWithBasics": "Let's start with the basics.",
-  "@letsStartWithBasics": {
-    "description": "Registration name screen subtitle"
-  },
-  "firstName": "First name",
-  "@firstName": {
-    "description": "First name field label"
-  },
-  "enterFirstName": "Enter your first name",
-  "@enterFirstName": {
-    "description": "First name hint"
-  },
-  "lastName": "Last name",
-  "@lastName": {
-    "description": "Last name field label"
-  },
-  "enterLastName": "Enter your last name",
-  "@enterLastName": {
-    "description": "Last name hint"
-  },
-  "firstNameRequired": "First name is required",
-  "@firstNameRequired": {
-    "description": "Validation when first name empty"
-  },
-  "lastNameRequired": "Last name is required",
-  "@lastNameRequired": {
-    "description": "Validation when last name empty"
-  },
-  "alreadyHaveAccountSignIn": "Already have an account? Sign in",
-  "@alreadyHaveAccountSignIn": {
-    "description": "Footer sign in prompt"
-  }
+﻿{
+    "@@locale":  "en",
+    "appTitle":  "NASIJ",
+    "@appTitle":  {
+                      "description":  "Application title"
+                  },
+    "splashCaption":  "Every thread has a beginning.",
+    "@splashCaption":  {
+                           "description":  "Caption shown on the splash screen after the logo animation completes"
+                       },
+    "createTitleLine1":  "Bring your ideas",
+    "@createTitleLine1":  {
+                              "description":  "First line of the create onboarding title"
+                          },
+    "createTitleLine2":  "to life.",
+    "@createTitleLine2":  {
+                              "description":  "Second line of the create onboarding title"
+                          },
+    "createDescriptionLine1":  "Start with a sketch or reference.",
+    "@createDescriptionLine1":  {
+                                    "description":  "First line of the create onboarding description"
+                                },
+    "createDescriptionLine2":  "Develop it with a designer.",
+    "@createDescriptionLine2":  {
+                                    "description":  "Second line of the create onboarding description"
+                                },
+    "skip":  "Skip",
+    "@skip":  {
+                  "description":  "Skip action"
+              },
+    "continueAction":  "Continue",
+    "@continueAction":  {
+                            "description":  "Continue action"
+                        },
+    "signIn":  "Sign in",
+    "@signIn":  {
+                    "description":  "Sign in action"
+                },
+    "previewTitleLine1":  "See it before",
+    "@previewTitleLine1":  {
+                               "description":  "First line of the preview onboarding title"
+                           },
+    "previewTitleLine2":  "you make it.",
+    "@previewTitleLine2":  {
+                               "description":  "Second line of the preview onboarding title"
+                           },
+    "previewDescriptionLine1":  "Explore shape, fabric and fit",
+    "@previewDescriptionLine1":  {
+                                     "description":  "First line of the preview onboarding description"
+                                 },
+    "previewDescriptionLine2":  "in 3D before the first stitch.",
+    "@previewDescriptionLine2":  {
+                                     "description":  "Second line of the preview onboarding description"
+                                 },
+    "virtualFitting":  "Virtual fitting",
+    "@virtualFitting":  {
+                            "description":  "Badge label on preview model"
+                        },
+    "togetherTitleLine1":  "Create with",
+    "@togetherTitleLine1":  {
+                                "description":  "First line of the together onboarding title"
+                            },
+    "togetherTitleLine2":  "the right people.",
+    "@togetherTitleLine2":  {
+                                "description":  "Second line of the together onboarding title"
+                            },
+    "togetherDescriptionLine1":  "Connect with designers and",
+    "@togetherDescriptionLine1":  {
+                                      "description":  "First line of the together onboarding description"
+                                  },
+    "togetherDescriptionLine2":  "makers in one place.",
+    "@togetherDescriptionLine2":  {
+                                      "description":  "Second line of the together onboarding description"
+                                  },
+    "roleCustomer":  "Customer",
+    "@roleCustomer":  {
+                          "description":  "Customer role badge"
+                      },
+    "roleDesigner":  "Designer",
+    "@roleDesigner":  {
+                          "description":  "Designer role badge"
+                      },
+    "roleMaker":  "Maker",
+    "@roleMaker":  {
+                       "description":  "Maker role badge"
+                   },
+    "welcomeTitleLine1":  "Your next creation",
+    "@welcomeTitleLine1":  {
+                               "description":  "Welcome screen title first line"
+                           },
+    "welcomeTitleLine2":  "starts here.",
+    "@welcomeTitleLine2":  {
+                               "description":  "Welcome screen title second line"
+                           },
+    "welcomeDescriptionLine1":  "Design, develop and produce",
+    "@welcomeDescriptionLine1":  {
+                                     "description":  "Welcome screen description first line"
+                                 },
+    "welcomeDescriptionLine2":  "custom pieces in one place.",
+    "@welcomeDescriptionLine2":  {
+                                     "description":  "Welcome screen description second line"
+                                 },
+    "createAccount":  "Create account",
+    "@createAccount":  {
+                           "description":  "Create account action"
+                       },
+    "legalPrefix":  "By continuing, you agree to our",
+    "@legalPrefix":  {
+                         "description":  "Legal footer first line"
+                     },
+    "termsAndPrivacy":  "Terms of Service and Privacy Policy.",
+    "@termsAndPrivacy":  {
+                             "description":  "Legal footer second line"
+                         },
+    "chooseRoleTitleLine1":  "Find your place",
+    "chooseRoleTitleLine2":  "in NASIJ.",
+    "chooseRoleSubtitle":  "Choose how you\u0027ll use the platform.",
+    "roleCardCustomerTitle":  "Customer",
+    "roleCardCustomerDescription":  "Bring your ideas\nto life.",
+    "roleCardDesignerTitle":  "Designer",
+    "roleCardDesignerDescription":  "Review here.\nCreate on the web.",
+    "roleCardFactoryTitle":  "Factory / Tailor",
+    "roleCardFactoryDescription":  "Manage requests\nand production.",
+    "registrationStep1Of3":  "Step 1 of 3",
+    "@registrationStep1Of3":  {
+                                  "description":  "Registration progress label"
+                              },
+    "changeRole":  "Change role",
+    "@changeRole":  {
+                        "description":  "Action to change selected role during registration"
+                    },
+    "whatsYourNameTitle":  "What\u0027s your name?",
+    "@whatsYourNameTitle":  {
+                                "description":  "Registration name screen title"
+                            },
+    "letsStartWithBasics":  "Let\u0027s start with the basics.",
+    "@letsStartWithBasics":  {
+                                 "description":  "Registration name screen subtitle"
+                             },
+    "firstName":  "First name",
+    "@firstName":  {
+                       "description":  "First name field label"
+                   },
+    "enterFirstName":  "Enter your first name",
+    "@enterFirstName":  {
+                            "description":  "First name hint"
+                        },
+    "lastName":  "Last name",
+    "@lastName":  {
+                      "description":  "Last name field label"
+                  },
+    "enterLastName":  "Enter your last name",
+    "@enterLastName":  {
+                           "description":  "Last name hint"
+                       },
+    "firstNameRequired":  "First name is required",
+    "@firstNameRequired":  {
+                               "description":  "Validation when first name empty"
+                           },
+    "lastNameRequired":  "Last name is required",
+    "@lastNameRequired":  {
+                              "description":  "Validation when last name empty"
+                          },
+    "alreadyHaveAccountSignIn":  "Already have an account? Sign in",
+    "@alreadyHaveAccountSignIn":  {
+                                      "description":  "Footer sign in prompt"
+                                  },
+    "registrationStep2Of3":  "Step 2 of 3",
+    "@registrationStep2Of3":  {
+                                  "description":  "Registration contact progress label"
+                              },
+    "addYourContactDetailsTitleLine1":  "Add your",
+    "verificationCodeSentByEmailLine1":  "Your verification code will be",
+    "addYourContactDetailsTitleLine2":  "contact details.",
+    "selectCallingCode":  "Select calling code",
+    "emailInvalid":  "Enter a valid email address",
+    "mobileRequired":  "Mobile number is required",
+    "verificationCodeSentByEmailLine2":  "sent by email.",
+    "mobileInvalid":  "Enter a valid mobile number",
+    "emailRequired":  "Email is required",
+    "emailAddress":  "Email address",
+    "enterEmailAddress":  "Enter your email address",
+    "mobileNumber":  "Mobile number",
+    "enterMobileNumber":  "Enter your mobile number"
 }

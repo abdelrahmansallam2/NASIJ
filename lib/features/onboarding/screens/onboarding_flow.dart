@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:nasij/features/auth/registration/models/choose_role_option.dart';
 import 'package:nasij/features/auth/registration/models/registration_draft.dart';
 import 'package:nasij/features/auth/registration/screens/choose_role_screen.dart';
+import 'package:nasij/features/auth/registration/screens/registration_contact_screen.dart';
 import 'package:nasij/features/auth/registration/screens/registration_name_screen.dart';
 import 'package:nasij/features/onboarding/screens/create_screen.dart';
 import 'package:nasij/features/onboarding/screens/preview_screen.dart';
@@ -29,6 +30,10 @@ class OnboardingFlow extends StatefulWidget {
   static const Key chooseRoleKey = Key('onboarding-choose-role');
   @visibleForTesting
   static const Key registrationNameKey = Key('onboarding-registration-name');
+  @visibleForTesting
+  static const Key registrationContactKey = Key(
+    'onboarding-registration-contact',
+  );
 
   @override
   State<OnboardingFlow> createState() => _OnboardingFlowState();
@@ -68,16 +73,38 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
                 key: OnboardingFlow.registrationNameKey,
                 initialDraft: _registrationDraft,
                 onBack: () => Navigator.of(context).pop(),
-                onContinue: (draft) {
-                  _registrationDraft = draft;
-                  // Missing exact route/screen in lib: registration step 2 (contact).
-                },
+                onContinue: _openContact,
                 onSignIn:
                     null, // Missing exact route: sign-in screen/route not present.
               ),
             ),
           );
         },
+      ),
+    );
+  }
+
+  void _openContact(RegistrationDraft draft) {
+    _registrationDraft = _registrationDraft.copyWith(
+      role: draft.role,
+      firstName: draft.firstName,
+      lastName: draft.lastName,
+    );
+    _pushOnce(
+      RegistrationContactScreen(
+        key: OnboardingFlow.registrationContactKey,
+        initialDraft: _registrationDraft,
+        onBack: (contactDraft) {
+          _registrationDraft = contactDraft;
+          Navigator.of(context).pop();
+        },
+        onContinue: (contactDraft) {
+          _registrationDraft = contactDraft;
+          // Missing exact route/screen in lib: registration step 3 (password),
+          // planned lib/features/auth/registration/screens/registration_password_screen.dart (Frame 09).
+        },
+        onSignIn:
+            null, // Missing exact route: sign-in screen/route not present.
       ),
     );
   }

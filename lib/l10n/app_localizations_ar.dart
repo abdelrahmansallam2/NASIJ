@@ -9,10 +9,10 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appTitle => 'نسيج';
+  String get appTitle => '┘å╪│┘è╪¼';
 
   @override
-  String get splashCaption => 'لكل خيط بداية.';
+  String get splashCaption => '┘ä┘â┘ä ╪«┘è╪╖ ╪¿╪»╪º┘è╪⌐.';
 
   @override
   String get createTitleLine1 => 'حوّل أفكارك';
@@ -24,7 +24,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get createDescriptionLine1 => 'ابدأ برسم مبدئي أو صورة مرجعية،';
 
   @override
-  String get createDescriptionLine2 => 'وطوّر فكرتك مع مصمّم.';
+  String get createDescriptionLine2 => 'وطوّر فكرتك مع مصمم.';
 
   @override
   String get skip => 'تخطّي';
@@ -42,10 +42,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get previewTitleLine2 => 'أن تنفّذه.';
 
   @override
-  String get previewDescriptionLine1 => 'استكشف الشكل والقماش والمقاس';
+  String get previewDescriptionLine1 => 'استكشف الشكل والقماش والملاس';
 
   @override
-  String get previewDescriptionLine2 => 'بثلاثة أبعاد قبل أول غرزة.';
+  String get previewDescriptionLine2 => 'بتلاثية أبعاد قبل أول غرزة.';
 
   @override
   String get virtualFitting => 'تجربة افتراضية';
@@ -81,7 +81,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get welcomeDescriptionLine1 => 'صمّم، وطوّر، وأنتج';
 
   @override
-  String get welcomeDescriptionLine2 => 'قطعًا مخصصة في مكان واحد.';
+  String get welcomeDescriptionLine2 => 'قطعًا خاصة في مكان واحد.';
 
   @override
   String get createAccount => 'إنشاء حساب';
@@ -120,35 +120,77 @@ class AppLocalizationsAr extends AppLocalizations {
   String get roleCardFactoryDescription => 'أدر الطلبات\nوالإنتاج.';
 
   @override
-  String get registrationStep1Of3 => '?????? 1 ?? 3';
+  String get registrationStep1Of3 => 'الخطوة 1 من 3';
 
   @override
-  String get changeRole => '????? ?????';
+  String get changeRole => 'تغيير الدور';
 
   @override
-  String get whatsYourNameTitle => '?? ?????';
+  String get whatsYourNameTitle => 'ما اسمك؟';
 
   @override
-  String get letsStartWithBasics => '????? ??????????.';
+  String get letsStartWithBasics => 'لنبدأ بالأساسيات.';
 
   @override
-  String get firstName => '????? ?????';
+  String get firstName => 'الاسم الأول';
 
   @override
-  String get enterFirstName => '???? ???? ?????';
+  String get enterFirstName => 'أدخل اسمك الأول';
 
   @override
-  String get lastName => '??? ???????';
+  String get lastName => 'اسم العائلة';
 
   @override
-  String get enterLastName => '???? ??? ???????';
+  String get enterLastName => 'أدخل اسم العائلة';
 
   @override
-  String get firstNameRequired => '????? ????? ?????';
+  String get firstNameRequired => 'الاسم الأول مطلوب';
 
   @override
-  String get lastNameRequired => '??? ??????? ?????';
+  String get lastNameRequired => 'اسم العائلة مطلوب';
 
   @override
-  String get alreadyHaveAccountSignIn => '???? ???? ??????? ????? ??????';
+  String get alreadyHaveAccountSignIn => 'لديك حساب بالفعل؟ تسجيل الدخول';
+
+  @override
+  String get registrationStep2Of3 => 'الخطوة 2 من 3';
+
+  @override
+  String get addYourContactDetailsTitleLine1 => 'أضف تفاصيل';
+
+  @override
+  String get verificationCodeSentByEmailLine1 => 'سيتم إرسال رمز التحقق';
+
+  @override
+  String get addYourContactDetailsTitleLine2 => 'التواصل الخاصة بك.';
+
+  @override
+  String get selectCallingCode => 'اختر رمز الاتصال';
+
+  @override
+  String get emailInvalid => 'أدخل بريدًا إلكترونيًا صالحًا';
+
+  @override
+  String get mobileRequired => 'رقم الجوال مطلوب';
+
+  @override
+  String get verificationCodeSentByEmailLine2 => 'إلى بريدك الإلكتروني.';
+
+  @override
+  String get mobileInvalid => 'أدخل رقم جوال صالحًا';
+
+  @override
+  String get emailRequired => 'البريد الإلكتروني مطلوب';
+
+  @override
+  String get emailAddress => 'البريد الإلكتروني';
+
+  @override
+  String get enterEmailAddress => 'أدخل بريدك الإلكتروني';
+
+  @override
+  String get mobileNumber => 'رقم الجوال';
+
+  @override
+  String get enterMobileNumber => 'أدخل رقم الجوال';
 }

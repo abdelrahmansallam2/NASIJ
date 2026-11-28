@@ -151,4 +151,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alreadyHaveAccountSignIn => 'Already have an account? Sign in';
+
+  @override
+  String get registrationStep2Of3 => 'Step 2 of 3';
+
+  @override
+  String get addYourContactDetailsTitleLine1 => 'Add your';
+
+  @override
+  String get verificationCodeSentByEmailLine1 =>
+      'Your verification code will be';
+
+  @override
+  String get addYourContactDetailsTitleLine2 => 'contact details.';
+
+  @override
+  String get selectCallingCode => 'Select calling code';
+
+  @override
+  String get emailInvalid => 'Enter a valid email address';
+
+  @override
+  String get mobileRequired => 'Mobile number is required';
+
+  @override
+  String get verificationCodeSentByEmailLine2 => 'sent by email.';
+
+  @override
+  String get mobileInvalid => 'Enter a valid mobile number';
+
+  @override
+  String get emailRequired => 'Email is required';
+
+  @override
+  String get emailAddress => 'Email address';
+
+  @override
+  String get enterEmailAddress => 'Enter your email address';
+
+  @override
+  String get mobileNumber => 'Mobile number';
+
+  @override
+  String get enterMobileNumber => 'Enter your mobile number';
 }

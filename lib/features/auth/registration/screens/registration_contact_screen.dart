@@ -1,0 +1,670 @@
+import 'package:flutter/material.dart';
+import 'package:nasij/l10n/app_localizations.dart';
+
+import '../../../onboarding/widgets/nasij_background_glows.dart';
+import '../../../onboarding/widgets/nasij_header_logo.dart';
+import '../models/choose_role_option.dart';
+import '../models/registration_draft.dart';
+import '../widgets/registration_field_style.dart';
+import 'choose_role_screen.dart';
+
+class RegistrationContactScreen extends StatefulWidget {
+  const RegistrationContactScreen({
+    super.key,
+    required this.initialDraft,
+    this.onBack,
+    this.onSignIn,
+    this.onContinue,
+  });
+
+  final RegistrationDraft initialDraft;
+  final ValueChanged<RegistrationDraft>? onBack;
+  final VoidCallback? onSignIn;
+  final ValueChanged<RegistrationDraft>? onContinue;
+
+  static const Key backKey = Key('registration-contact-back');
+  static const Key changeRoleKey = Key('registration-contact-change-role');
+  static const Key emailKey = Key('registration-contact-email');
+  static const Key mobileKey = Key('registration-contact-mobile');
+  static const Key callingCodeKey = Key('registration-contact-calling-code');
+  static const Key continueKey = Key('registration-contact-continue');
+  static const Key signInKey = Key('registration-contact-sign-in');
+  static const Key rolePillKey = Key('registration-contact-role-pill');
+  static const Key helperTextKey = Key('registration-contact-helper');
+
+  @override
+  State<RegistrationContactScreen> createState() =>
+      _RegistrationContactScreenState();
+}
+
+class _RegistrationContactScreenState extends State<RegistrationContactScreen> {
+  static const double _dw = 390;
+  static const double _dh = 844;
+  static const Color _bg = Color(0xFFF7F5F0);
+  static const Color _title = Color(0xFF202020);
+  static const Color _desc = Color(0xFF555555);
+  static const Color _green = Color(0xFF164B3F);
+  static const Color _continueFg = Color(0xFFF7F5F0);
+  static const Color _progressInactive = Color(0x1A164B3F);
+
+  static const List<_CallingCodeOption> _callingCodes = [
+    _CallingCodeOption(code: '+20', country: 'EG', min: 10, max: 10),
+    _CallingCodeOption(code: '+966', country: 'SA', min: 9, max: 9),
+    _CallingCodeOption(code: '+971', country: 'AE', min: 9, max: 9),
+    _CallingCodeOption(code: '+965', country: 'KW', min: 8, max: 8),
+    _CallingCodeOption(code: '+974', country: 'QA', min: 8, max: 8),
+    _CallingCodeOption(code: '+973', country: 'BH', min: 8, max: 8),
+    _CallingCodeOption(code: '+968', country: 'OM', min: 8, max: 8),
+    _CallingCodeOption(code: '+962', country: 'JO', min: 9, max: 9),
+    _CallingCodeOption(code: '+1', country: 'US', min: 10, max: 10),
+    _CallingCodeOption(code: '+44', country: 'GB', min: 10, max: 10),
+  ];
+
+  late RegistrationDraft _draft;
+  late final TextEditingController _emailController;
+  late final TextEditingController _mobileController;
+  final FocusNode _emailFocus = FocusNode();
+  final FocusNode _mobileFocus = FocusNode();
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  bool _submitted = false;
+  bool _changingRole = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _draft = widget.initialDraft;
+    _emailController = TextEditingController(text: _draft.email);
+    _mobileController = TextEditingController(text: _draft.mobileNumber);
+  }
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _mobileController.dispose();
+    _emailFocus.dispose();
+    _mobileFocus.dispose();
+    super.dispose();
+  }
+
+  String _roleLabel(AppLocalizations l10n, ChooseRoleOption role) {
+    switch (role) {
+      case ChooseRoleOption.customer:
+        return l10n.roleCardCustomerTitle;
+      case ChooseRoleOption.designer:
+        return l10n.roleCardDesignerTitle;
+      case ChooseRoleOption.factoryTailor:
+        return l10n.roleCardFactoryTitle;
+    }
+  }
+
+  _CallingCodeOption get _selectedCallingCode => _callingCodes.firstWhere(
+    (c) => c.code == _draft.callingCode,
+    orElse: () => _callingCodes.first,
+  );
+
+  void _syncDraftFromFields() {
+    _draft = _draft.copyWith(
+      email: _emailController.text,
+      mobileNumber: _mobileController.text,
+    );
+  }
+
+  void _handleBack() {
+    _syncDraftFromFields();
+    final onBack = widget.onBack;
+    if (onBack != null) {
+      onBack(_draft);
+      return;
+    }
+    Navigator.of(context).maybePop();
+  }
+
+  void _openChangeRole() {
+    if (_changingRole) return;
+    _changingRole = true;
+    _syncDraftFromFields();
+    Navigator.of(context)
+        .push<ChooseRoleOption>(
+          MaterialPageRoute(
+            builder: (_) => ChooseRoleScreen(
+              key: const Key('registration-contact-edit-role'),
+              initialSelection: _draft.role,
+              onBack: () => Navigator.of(context).pop(),
+              onContinue: (role) => Navigator.of(context).pop(role),
+            ),
+          ),
+        )
+        .then((selected) {
+          if (!mounted) return;
+          if (selected != null) {
+            setState(() => _draft = _draft.copyWith(role: selected));
+          }
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) _changingRole = false;
+          });
+        });
+  }
+
+  Future<void> _selectCallingCode() async {
+    _syncDraftFromFields();
+    final l10n = AppLocalizations.of(context)!;
+    final selected = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: _bg,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (ctx) {
+        return SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(height: 12),
+              Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: RegistrationFieldStyle.border,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  l10n.selectCallingCode,
+                  style: const TextStyle(
+                    fontFamily: 'Inter',
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: _title,
+                  ),
+                ),
+              ),
+              Flexible(
+                child: ListView(
+                  shrinkWrap: true,
+                  children: [
+                    for (final option in _callingCodes)
+                      ListTile(
+                        key: Key('calling-code-${option.country}'),
+                        title: Text(
+                          '${option.country} ${option.code}',
+                          style: const TextStyle(
+                            fontFamily: 'Inter',
+                            color: _title,
+                          ),
+                        ),
+                        trailing: option.code == _draft.callingCode
+                            ? const Icon(Icons.check, color: _green)
+                            : null,
+                        onTap: () => Navigator.of(ctx).pop(option.code),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+    if (!mounted || selected == null) return;
+    setState(() => _draft = _draft.copyWith(callingCode: selected));
+  }
+
+  String? _validateEmail(String? value, AppLocalizations l10n) {
+    if (!_submitted) return null;
+    final v = value?.trim() ?? '';
+    if (v.isEmpty) return l10n.emailRequired;
+    final ok = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v);
+    if (!ok) return l10n.emailInvalid;
+    return null;
+  }
+
+  String? _validateMobile(String? value, AppLocalizations l10n) {
+    if (!_submitted) return null;
+    final raw = (value ?? '').replaceAll(RegExp(r'[\s\-()]'), '');
+    if (raw.isEmpty) return l10n.mobileRequired;
+    if (!RegExp(r'^\d+$').hasMatch(raw)) return l10n.mobileInvalid;
+    final opt = _selectedCallingCode;
+    if (raw.length < opt.min || raw.length > opt.max) return l10n.mobileInvalid;
+    return null;
+  }
+
+  void _submit() {
+    setState(() => _submitted = true);
+    final valid = _formKey.currentState?.validate() ?? false;
+    if (!valid) return;
+    final next = _draft.copyWith(
+      email: _emailController.text.trim(),
+      mobileNumber: _mobileController.text.trim(),
+    );
+    _draft = next;
+    widget.onContinue?.call(next);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final mq = MediaQuery.of(context);
+    final w = mq.size.width;
+    final h = mq.size.height;
+    final s = w / _dw;
+    final topInset = mq.padding.top;
+    final topAdjust = topInset > 44 * s ? topInset - 44 * s : 0.0;
+    final keyboard = mq.viewInsets.bottom;
+    final contentH = _dh * s + topAdjust + mq.padding.bottom;
+    final roleLabel = _roleLabel(l10n, _draft.role);
+
+    Widget pos(double x, double y, double ww, double hh, Widget child) {
+      return Positioned(
+        left: x * s,
+        top: topAdjust + y * s,
+        width: ww * s,
+        height: hh * s,
+        child: child,
+      );
+    }
+
+    InputDecoration decoration(String hint) {
+      return RegistrationFieldStyle.decoration(s: s, hintText: hint, fill: _bg);
+    }
+
+    Widget fieldLabel(String text) => Text(
+      text,
+      style: TextStyle(
+        fontFamily: 'Inter',
+        fontSize: 14 * s,
+        fontWeight: FontWeight.w600,
+        height: 20 / 14,
+        color: _green,
+      ),
+    );
+
+    final canvas = SizedBox(
+      width: w,
+      height: contentH > h ? contentH : h,
+      child: Stack(
+        clipBehavior: Clip.hardEdge,
+        children: [
+          const Positioned.fill(child: ColoredBox(color: _bg)),
+          const Positioned.fill(child: NasijBackgroundGlows()),
+          Positioned(
+            left: 0,
+            top: topAdjust + 44 * s,
+            width: w,
+            height: 56 * s,
+            child: Stack(
+              children: [
+                Positioned(
+                  left: 16 * s,
+                  bottom: 0,
+                  width: 48 * s,
+                  height: 48 * s,
+                  child: IconButton(
+                    key: RegistrationContactScreen.backKey,
+                    onPressed: _handleBack,
+                    padding: EdgeInsets.zero,
+                    constraints: BoxConstraints.tight(Size(48 * s, 48 * s)),
+                    icon: Icon(Icons.arrow_back, color: _title, size: 24 * s),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.center,
+                  child: ExcludeSemantics(
+                    child: NasijHeaderLogo(
+                      width: 86 * s,
+                      darkColor: const Color(0xFF000000),
+                      greenColor: _green,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          pos(24, 124, 110, 4, _progress(true, s)),
+          pos(140, 124, 110, 4, _progress(true, s)),
+          pos(256, 124, 110, 4, _progress(false, s)),
+          pos(
+            24,
+            144,
+            342,
+            20,
+            Text(
+              l10n.registrationStep2Of3,
+              style: TextStyle(
+                fontFamily: 'Inter',
+                fontSize: 13 * s,
+                fontWeight: FontWeight.w500,
+                height: 20 / 13,
+                color: _desc,
+              ),
+            ),
+          ),
+          Positioned(
+            key: RegistrationContactScreen.rolePillKey,
+            left: 24 * s,
+            top: topAdjust + 184 * s,
+            height: 32 * s,
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 10 * s),
+              decoration: BoxDecoration(
+                color: _bg,
+                borderRadius: BorderRadius.circular(16 * s),
+                border: Border.all(color: _green, width: 1 * s),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.person_outline, size: 18 * s, color: _green),
+                  SizedBox(width: 8 * s),
+                  Text(
+                    roleLabel,
+                    style: TextStyle(
+                      fontFamily: 'Inter',
+                      fontSize: 14 * s,
+                      fontWeight: FontWeight.w500,
+                      height: 20 / 14,
+                      color: _green,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Positioned(
+            left: 254 * s,
+            top: topAdjust + 176 * s,
+            width: 112 * s,
+            height: 48 * s,
+            child: TextButton(
+              key: RegistrationContactScreen.changeRoleKey,
+              onPressed: _openChangeRole,
+              style: ButtonStyle(
+                padding: const WidgetStatePropertyAll(EdgeInsets.zero),
+                minimumSize: WidgetStatePropertyAll(Size(112 * s, 48 * s)),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                foregroundColor: const WidgetStatePropertyAll(_green),
+                overlayColor: WidgetStatePropertyAll(
+                  _green.withValues(alpha: 0.06),
+                ),
+                textStyle: WidgetStatePropertyAll(
+                  TextStyle(
+                    fontFamily: 'Inter',
+                    fontSize: 14 * s,
+                    fontWeight: FontWeight.w600,
+                    height: 20 / 14,
+                  ),
+                ),
+              ),
+              child: Text(l10n.changeRole),
+            ),
+          ),
+          pos(
+            24,
+            248,
+            342,
+            68,
+            Text(
+              '${l10n.addYourContactDetailsTitleLine1}\n${l10n.addYourContactDetailsTitleLine2}',
+              style: TextStyle(
+                fontFamily: 'Inter',
+                fontSize: 28 * s,
+                fontWeight: FontWeight.w600,
+                height: 34 / 28,
+                color: _title,
+              ),
+            ),
+          ),
+          Positioned(
+            left: 24 * s,
+            top: topAdjust + 356 * s,
+            width: 342 * s,
+            bottom: mq.padding.bottom,
+            child: Form(
+              key: _formKey,
+              autovalidateMode: _submitted
+                  ? AutovalidateMode.always
+                  : AutovalidateMode.disabled,
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  return SingleChildScrollView(
+                    padding: EdgeInsets.only(bottom: keyboard),
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: constraints.maxHeight,
+                      ),
+                      child: IntrinsicHeight(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            fieldLabel(l10n.emailAddress),
+                            SizedBox(height: 8 * s),
+                            SizedBox(
+                              width: 342 * s,
+                              child: TextFormField(
+                                key: RegistrationContactScreen.emailKey,
+                                controller: _emailController,
+                                focusNode: _emailFocus,
+                                keyboardType: TextInputType.emailAddress,
+                                autofillHints: const [AutofillHints.email],
+                                textInputAction: TextInputAction.next,
+                                cursorColor: RegistrationFieldStyle.labelGreen,
+                                style: RegistrationFieldStyle.textStyle(
+                                  s: s,
+                                  fill: _bg,
+                                ),
+                                decoration: decoration(l10n.enterEmailAddress),
+                                onFieldSubmitted: (_) =>
+                                    _mobileFocus.requestFocus(),
+                                validator: (v) => _validateEmail(v, l10n),
+                              ),
+                            ),
+                            SizedBox(height: 24 * s),
+                            fieldLabel(l10n.mobileNumber),
+                            SizedBox(height: 8 * s),
+                            SizedBox(
+                              width: 342 * s,
+                              child: TextFormField(
+                                key: RegistrationContactScreen.mobileKey,
+                                controller: _mobileController,
+                                focusNode: _mobileFocus,
+                                keyboardType: TextInputType.phone,
+                                autofillHints: const [
+                                  AutofillHints.telephoneNumberNational,
+                                ],
+                                textInputAction: TextInputAction.done,
+                                onFieldSubmitted: (_) => _submit(),
+                                cursorColor: RegistrationFieldStyle.labelGreen,
+                                style: RegistrationFieldStyle.textStyle(
+                                  s: s,
+                                  fill: _bg,
+                                ),
+                                validator: (v) => _validateMobile(v, l10n),
+                                decoration: decoration(l10n.enterMobileNumber).copyWith(
+                                  prefixIcon: SizedBox(
+                                    width: 96 * s,
+                                    child: InkWell(
+                                      key: RegistrationContactScreen
+                                          .callingCodeKey,
+                                      onTap: _selectCallingCode,
+                                      borderRadius: BorderRadius.horizontal(
+                                        left: Radius.circular(12 * s),
+                                      ),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Text(
+                                            _draft.callingCode,
+                                            style: TextStyle(
+                                              fontFamily: 'Inter',
+                                              fontSize: 16 * s,
+                                              fontWeight: FontWeight.w500,
+                                              color:
+                                                  RegistrationFieldStyle.foregroundFor(
+                                                    _bg,
+                                                  ),
+                                            ),
+                                          ),
+                                          SizedBox(width: 4 * s),
+                                          Icon(
+                                            Icons.keyboard_arrow_down,
+                                            size: 20 * s,
+                                            color:
+                                                RegistrationFieldStyle.foregroundFor(
+                                                  _bg,
+                                                ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                  prefixIconConstraints: BoxConstraints(
+                                    minWidth: 96 * s,
+                                    minHeight: 56 * s,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            SizedBox(height: 16 * s),
+                            Text(
+                              '${l10n.verificationCodeSentByEmailLine1}\n${l10n.verificationCodeSentByEmailLine2}',
+                              key: RegistrationContactScreen.helperTextKey,
+                              style: TextStyle(
+                                fontFamily: 'Inter',
+                                fontSize: 14 * s,
+                                fontWeight: FontWeight.w400,
+                                height: 20 / 14,
+                                color: _desc,
+                              ),
+                            ),
+                            SizedBox(height: 24 * s),
+                            const Spacer(),
+                            SizedBox(
+                              width: 342 * s,
+                              height: 56 * s,
+                              child: FilledButton(
+                                key: RegistrationContactScreen.continueKey,
+                                onPressed: _submit,
+                                style: ButtonStyle(
+                                  backgroundColor:
+                                      WidgetStateProperty.resolveWith(
+                                        (_) => _green,
+                                      ),
+                                  foregroundColor:
+                                      WidgetStateProperty.resolveWith(
+                                        (_) => _continueFg,
+                                      ),
+                                  overlayColor: WidgetStatePropertyAll(
+                                    Colors.white.withValues(alpha: 0.08),
+                                  ),
+                                  shape: WidgetStatePropertyAll(
+                                    RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(
+                                        14 * s,
+                                      ),
+                                    ),
+                                  ),
+                                  padding: const WidgetStatePropertyAll(
+                                    EdgeInsets.zero,
+                                  ),
+                                  textStyle: WidgetStatePropertyAll(
+                                    TextStyle(
+                                      fontFamily: 'Inter',
+                                      fontSize: 16 * s,
+                                      fontWeight: FontWeight.w600,
+                                      height: 24 / 16,
+                                    ),
+                                  ),
+                                  elevation: const WidgetStatePropertyAll(0),
+                                ),
+                                child: Text(l10n.continueAction),
+                              ),
+                            ),
+                            SizedBox(height: 8 * s),
+                            SizedBox(
+                              width: 342 * s,
+                              height: 48 * s,
+                              child: TextButton(
+                                key: RegistrationContactScreen.signInKey,
+                                onPressed: widget.onSignIn,
+                                style: ButtonStyle(
+                                  foregroundColor:
+                                      WidgetStateProperty.resolveWith(
+                                        (_) => _green,
+                                      ),
+                                  overlayColor: WidgetStatePropertyAll(
+                                    _green.withValues(alpha: 0.06),
+                                  ),
+                                  padding: const WidgetStatePropertyAll(
+                                    EdgeInsets.zero,
+                                  ),
+                                  minimumSize: WidgetStatePropertyAll(
+                                    Size(342 * s, 48 * s),
+                                  ),
+                                  tapTargetSize:
+                                      MaterialTapTargetSize.shrinkWrap,
+                                  textStyle: WidgetStatePropertyAll(
+                                    TextStyle(
+                                      fontFamily: 'Inter',
+                                      fontSize: 14 * s,
+                                      fontWeight: FontWeight.w600,
+                                      height: 20 / 14,
+                                    ),
+                                  ),
+                                ),
+                                child: Text(l10n.alreadyHaveAccountSignIn),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    return PopScope(
+      canPop: widget.onBack == null,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        _handleBack();
+      },
+      child: Scaffold(
+        backgroundColor: _bg,
+        resizeToAvoidBottomInset: false,
+        body: MediaQuery.removePadding(
+          context: context,
+          removeTop: true,
+          removeBottom: true,
+          child: canvas,
+        ),
+      ),
+    );
+  }
+
+  static Widget _progress(bool active, double s) => Container(
+    decoration: BoxDecoration(
+      color: active ? _green : _progressInactive,
+      borderRadius: BorderRadius.circular(2 * s),
+    ),
+  );
+}
+
+class _CallingCodeOption {
+  const _CallingCodeOption({
+    required this.code,
+    required this.country,
+    required this.min,
+    required this.max,
+  });
+  final String code;
+  final String country;
+  final int min;
+  final int max;
+}
