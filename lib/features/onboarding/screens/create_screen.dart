@@ -74,9 +74,6 @@ class CreateScreen extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.hardEdge,
         children: [
-          const Positioned.fill(child: ColoredBox(color: _bg)),
-          const Positioned.fill(child: NasijBackgroundGlows()),
-
           // Header y=44, h=56
           Positioned(
             left: 0,
@@ -263,7 +260,13 @@ class CreateScreen extends StatelessWidget {
         context: context,
         removeTop: true,
         removeBottom: true,
-        child: contentH > h ? SingleChildScrollView(child: canvas) : canvas,
+        child: Stack(
+          children: [
+            const Positioned.fill(child: ColoredBox(color: _bg)),
+            const Positioned.fill(child: NasijBackgroundGlows()),
+            if (contentH > h) SingleChildScrollView(child: canvas) else canvas,
+          ],
+        ),
       ),
     );
   }

@@ -4,9 +4,12 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:nasij/features/auth/registration/models/choose_role_option.dart';
 import 'package:nasij/features/auth/registration/models/registration_draft.dart';
+import 'package:nasij/features/auth/registration/screens/account_ready_screen.dart';
 import 'package:nasij/features/auth/registration/screens/choose_role_screen.dart';
 import 'package:nasij/features/auth/registration/screens/registration_contact_screen.dart';
 import 'package:nasij/features/auth/registration/screens/registration_name_screen.dart';
+import 'package:nasij/features/auth/registration/screens/registration_password_screen.dart';
+import 'package:nasij/features/auth/registration/screens/verify_email_screen.dart';
 import 'package:nasij/features/onboarding/screens/create_screen.dart';
 import 'package:nasij/features/onboarding/screens/preview_screen.dart';
 import 'package:nasij/features/onboarding/screens/splash_screen.dart';
@@ -33,6 +36,18 @@ class OnboardingFlow extends StatefulWidget {
   @visibleForTesting
   static const Key registrationContactKey = Key(
     'onboarding-registration-contact',
+  );
+  @visibleForTesting
+  static const Key registrationPasswordKey = Key(
+    'onboarding-registration-password',
+  );
+  @visibleForTesting
+  static const Key registrationVerifyEmailKey = Key(
+    'onboarding-registration-verify-email',
+  );
+  @visibleForTesting
+  static const Key registrationAccountReadyKey = Key(
+    'onboarding-registration-account-ready',
   );
 
   @override
@@ -98,14 +113,53 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
           _registrationDraft = contactDraft;
           Navigator.of(context).pop();
         },
-        onContinue: (contactDraft) {
-          _registrationDraft = contactDraft;
-          // Missing exact route/screen in lib: registration step 3 (password),
-          // planned lib/features/auth/registration/screens/registration_password_screen.dart (Frame 09).
-        },
+        onContinue: _openPassword,
         onSignIn:
             null, // Missing exact route: sign-in screen/route not present.
       ),
+    );
+  }
+
+  void _openPassword(RegistrationDraft draft) {
+    _registrationDraft = draft;
+    _pushOnce(
+      RegistrationPasswordScreen(
+        key: OnboardingFlow.registrationPasswordKey,
+        initialDraft: _registrationDraft,
+        onBack: (passwordDraft) {
+          _registrationDraft = passwordDraft;
+          Navigator.of(context).pop();
+        },
+        onContinue: _openVerifyEmail,
+        onSignIn: null,
+      ),
+    );
+  }
+
+  void _openVerifyEmail(RegistrationDraft draft) {
+    _registrationDraft = draft;
+    _pushOnce(
+      VerifyEmailScreen(
+        key: OnboardingFlow.registrationVerifyEmailKey,
+        initialDraft: _registrationDraft,
+        onBack: (verifyDraft) {
+          _registrationDraft = verifyDraft;
+          Navigator.of(context).pop();
+        },
+        onEditEmail: (verifyDraft) {
+          _registrationDraft = verifyDraft;
+          Navigator.of(context).pop();
+          Navigator.of(context).pop();
+        },
+        onVerified: (_) => _openAccountReady(_registrationDraft),
+      ),
+    );
+  }
+
+  void _openAccountReady(RegistrationDraft draft) {
+    _registrationDraft = draft;
+    _pushOnce(
+      AccountReadyScreen(key: OnboardingFlow.registrationAccountReadyKey),
     );
   }
 

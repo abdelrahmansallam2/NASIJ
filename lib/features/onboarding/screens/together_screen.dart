@@ -57,9 +57,6 @@ class TogetherScreen extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.hardEdge,
         children: [
-          const Positioned.fill(child: ColoredBox(color: _bg)),
-          const Positioned.fill(child: NasijBackgroundGlows()),
-
           Positioned(
             left: 0,
             top: topAdjust + 44 * s,
@@ -271,7 +268,13 @@ class TogetherScreen extends StatelessWidget {
         context: context,
         removeTop: true,
         removeBottom: true,
-        child: contentH > h ? SingleChildScrollView(child: canvas) : canvas,
+        child: Stack(
+          children: [
+            const Positioned.fill(child: ColoredBox(color: _bg)),
+            const Positioned.fill(child: NasijBackgroundGlows()),
+            if (contentH > h) SingleChildScrollView(child: canvas) else canvas,
+          ],
+        ),
       ),
     );
   }

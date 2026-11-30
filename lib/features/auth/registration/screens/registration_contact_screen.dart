@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 
+import '../../../../shared/widgets/nasij_back_button.dart';
 import '../../../onboarding/widgets/nasij_background_glows.dart';
 import '../../../onboarding/widgets/nasij_header_logo.dart';
 import '../models/choose_role_option.dart';
@@ -300,12 +301,10 @@ class _RegistrationContactScreenState extends State<RegistrationContactScreen> {
                   bottom: 0,
                   width: 48 * s,
                   height: 48 * s,
-                  child: IconButton(
+                  child: NasijBackButton(
                     key: RegistrationContactScreen.backKey,
                     onPressed: _handleBack,
-                    padding: EdgeInsets.zero,
-                    constraints: BoxConstraints.tight(Size(48 * s, 48 * s)),
-                    icon: Icon(Icons.arrow_back, color: _title, size: 24 * s),
+                    scale: s,
                   ),
                 ),
                 Align(

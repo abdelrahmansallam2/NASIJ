@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 
+import '../../../../shared/widgets/nasij_back_button.dart';
 import '../../../onboarding/widgets/nasij_background_glows.dart';
 import '../../../onboarding/widgets/nasij_header_logo.dart';
 import '../models/choose_role_option.dart';
@@ -79,8 +80,6 @@ class _ChooseRoleScreenState extends State<ChooseRoleScreen> {
       child: Stack(
         clipBehavior: Clip.hardEdge,
         children: [
-          const Positioned.fill(child: ColoredBox(color: _bg)),
-          const Positioned.fill(child: NasijBackgroundGlows()),
           Positioned(
             left: 0,
             top: topAdjust + 44 * s,
@@ -93,14 +92,11 @@ class _ChooseRoleScreenState extends State<ChooseRoleScreen> {
                   bottom: 0,
                   width: 48 * s,
                   height: 48 * s,
-                  child: IconButton(
+                  child: NasijBackButton(
                     key: ChooseRoleScreen.backKey,
                     onPressed:
                         widget.onBack ?? () => Navigator.of(context).maybePop(),
-                    padding: EdgeInsets.zero,
-                    constraints: BoxConstraints.tight(Size(48 * s, 48 * s)),
-                    iconSize: 24 * s,
-                    icon: Icon(Icons.arrow_back, color: _title, size: 24 * s),
+                    scale: s,
                   ),
                 ),
                 Align(
@@ -239,7 +235,13 @@ class _ChooseRoleScreenState extends State<ChooseRoleScreen> {
         context: context,
         removeTop: true,
         removeBottom: true,
-        child: contentH > h ? SingleChildScrollView(child: canvas) : canvas,
+        child: Stack(
+          children: [
+            const Positioned.fill(child: ColoredBox(color: _bg)),
+            const Positioned.fill(child: NasijBackgroundGlows()),
+            if (contentH > h) SingleChildScrollView(child: canvas) else canvas,
+          ],
+        ),
       ),
     );
   }

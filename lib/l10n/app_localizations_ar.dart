@@ -193,4 +193,97 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get enterMobileNumber => 'أدخل رقم الجوال';
+
+  @override
+  String get registrationStep3Of3 => 'الخطوة 3 من 3';
+
+  @override
+  String get createPasswordTitle => 'أنشئ كلمة مرور.';
+
+  @override
+  String get createPasswordSubtitle => 'استخدم كلمة مرور قوية وفريدة.';
+
+  @override
+  String get passwordLabel => 'كلمة المرور';
+
+  @override
+  String get enterPassword => 'أدخل كلمة المرور';
+
+  @override
+  String get confirmPasswordLabel => 'تأكيد كلمة المرور';
+
+  @override
+  String get enterConfirmPassword => 'أعد إدخال كلمة المرور';
+
+  @override
+  String get showPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get hidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get showConfirmPassword => 'إظهار تأكيد كلمة المرور';
+
+  @override
+  String get hideConfirmPassword => 'إخفاء تأكيد كلمة المرور';
+
+  @override
+  String get iAgreeTo => 'أوافق على';
+
+  @override
+  String get termsOfService => 'شروط الخدمة';
+
+  @override
+  String get andTerms => 'و';
+
+  @override
+  String get privacyPolicy => 'سياسة الخصوصية';
+
+  @override
+  String get passwordRequired => 'كلمة المرور مطلوبة';
+
+  @override
+  String get confirmPasswordRequired => 'تأكيد كلمة المرور مطلوب';
+
+  @override
+  String get passwordsDoNotMatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String get termsRequired => 'يرجى الموافقة على شروط الخدمة وسياسة الخصوصية';
+
+  @override
+  String get verifyEmailTitle => 'تحقق من بريدك الإلكتروني.';
+
+  @override
+  String get verifyEmailSubtitleLine1 =>
+      'أدخل الرمز المكوّن من ستة أرقام المرسل';
+
+  @override
+  String get verifyEmailSubtitleLine2 => 'إلى بريدك الإلكتروني.';
+
+  @override
+  String get editEmail => 'تعديل';
+
+  @override
+  String get verifyEmailAction => 'تحقق من البريد الإلكتروني';
+
+  @override
+  String resendCodeIn(String seconds) {
+    return 'إعادة إرسال الرمز خلال $seconds';
+  }
+
+  @override
+  String get resendCode => 'إعادة إرسال الرمز';
+
+  @override
+  String get accountReadyTitleLine1 => 'حسابك';
+
+  @override
+  String get accountReadyTitleLine2 => 'جاهز.';
+
+  @override
+  String get accountReadySubtitle => 'لتبدأ إبداعك القادم.';
+
+  @override
+  String get goToHome => 'اذهب إلى الرئيسية';
 }

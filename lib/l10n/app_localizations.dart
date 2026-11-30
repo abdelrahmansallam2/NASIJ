@@ -469,6 +469,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter your mobile number'**
   String get enterMobileNumber;
+
+  /// No description provided for @registrationStep3Of3.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 3 of 3'**
+  String get registrationStep3Of3;
+
+  /// No description provided for @createPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a password.'**
+  String get createPasswordTitle;
+
+  /// No description provided for @createPasswordSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a strong, unique password.'**
+  String get createPasswordSubtitle;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get passwordLabel;
+
+  /// No description provided for @enterPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get enterPassword;
+
+  /// No description provided for @confirmPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get confirmPasswordLabel;
+
+  /// No description provided for @enterConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enter your password'**
+  String get enterConfirmPassword;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// No description provided for @showConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show confirm password'**
+  String get showConfirmPassword;
+
+  /// No description provided for @hideConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide confirm password'**
+  String get hideConfirmPassword;
+
+  /// No description provided for @iAgreeTo.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the'**
+  String get iAgreeTo;
+
+  /// No description provided for @termsOfService.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get termsOfService;
+
+  /// No description provided for @andTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'and'**
+  String get andTerms;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @passwordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is required'**
+  String get passwordRequired;
+
+  /// No description provided for @confirmPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password is required'**
+  String get confirmPasswordRequired;
+
+  /// No description provided for @passwordsDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get passwordsDoNotMatch;
+
+  /// No description provided for @termsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please accept the Terms of Service and Privacy Policy'**
+  String get termsRequired;
+
+  /// No description provided for @verifyEmailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your email.'**
+  String get verifyEmailTitle;
+
+  /// No description provided for @verifyEmailSubtitleLine1.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the six-digit code sent'**
+  String get verifyEmailSubtitleLine1;
+
+  /// No description provided for @verifyEmailSubtitleLine2.
+  ///
+  /// In en, this message translates to:
+  /// **'to your email.'**
+  String get verifyEmailSubtitleLine2;
+
+  /// No description provided for @editEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get editEmail;
+
+  /// No description provided for @verifyEmailAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify email'**
+  String get verifyEmailAction;
+
+  /// Resend countdown label
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code in {seconds}'**
+  String resendCodeIn(String seconds);
+
+  /// No description provided for @resendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get resendCode;
+
+  /// Account ready title first line
+  ///
+  /// In en, this message translates to:
+  /// **'Your account'**
+  String get accountReadyTitleLine1;
+
+  /// Account ready title second line
+  ///
+  /// In en, this message translates to:
+  /// **'is ready.'**
+  String get accountReadyTitleLine2;
+
+  /// Account ready subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Let your next creation begin.'**
+  String get accountReadySubtitle;
+
+  /// Go to home action
+  ///
+  /// In en, this message translates to:
+  /// **'Go to home'**
+  String get goToHome;
 }
 
 class _AppLocalizationsDelegate
