@@ -9,10 +9,10 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appTitle => '┘å╪│┘è╪¼';
+  String get appTitle => 'نسيج';
 
   @override
-  String get splashCaption => '┘ä┘â┘ä ╪«┘è╪╖ ╪¿╪»╪º┘è╪⌐.';
+  String get splashCaption => 'لكل خيط بداية.';
 
   @override
   String get createTitleLine1 => 'حوّل أفكارك';
