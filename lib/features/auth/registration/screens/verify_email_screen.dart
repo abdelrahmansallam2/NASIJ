@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 
+import '../../../../shared/styles/nasij_text_styles.dart';
 import '../../../../shared/widgets/nasij_back_button.dart';
 import '../../../onboarding/widgets/nasij_background_glows.dart';
 import '../../../onboarding/widgets/nasij_header_logo.dart';
@@ -419,14 +420,13 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                               l10n.verifyEmailTitle,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontFamily: 'Inter',
+                              style: NasijTextStyles.inter(
                                 fontSize: 28 * s,
                                 fontWeight: FontWeight.lerp(
                                   FontWeight.w600,
                                   FontWeight.w700,
                                   0.5,
-                                ),
+                                )!,
                                 height: 34 / 28,
                                 color: _title,
                               ),
@@ -440,10 +440,8 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                               '${l10n.verifyEmailSubtitleLine2}',
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontFamily: 'Inter',
+                              style: NasijTextStyles.inter(
                                 fontSize: 16 * s,
-                                fontWeight: FontWeight.w400,
                                 height: 24 / 16,
                                 color: _desc,
                               ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nasij/shared/styles/nasij_text_styles.dart';
 
 class AppTheme {
   static const Color _seedColor = Color(0xFF1F4D3A);
@@ -11,6 +12,8 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
+      fontFamily: NasijTextStyles.fontFamily,
+      fontFamilyFallback: NasijTextStyles.fontFamilyFallback,
       scaffoldBackgroundColor: colorScheme.surface,
       appBarTheme: AppBarTheme(
         backgroundColor: colorScheme.surface,
@@ -29,6 +32,8 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
+      fontFamily: NasijTextStyles.fontFamily,
+      fontFamilyFallback: NasijTextStyles.fontFamilyFallback,
       scaffoldBackgroundColor: colorScheme.surface,
       appBarTheme: AppBarTheme(
         backgroundColor: colorScheme.surface,

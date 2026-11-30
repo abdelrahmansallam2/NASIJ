@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 
+import '../../../../shared/styles/nasij_text_styles.dart';
 import '../../../onboarding/widgets/nasij_background_glows.dart';
 import '../../../onboarding/widgets/nasij_header_logo.dart';
 
@@ -14,6 +15,9 @@ class AccountReadyScreen extends StatelessWidget {
   static const Key titleKey = Key('account-ready-title');
   static const Key subtitleKey = Key('account-ready-subtitle');
   static const Key continueKey = Key('account-ready-continue');
+
+  static const Rect upperGlowBounds = Rect.fromLTWH(226.52, 0.34, 204, 452);
+  static const Rect lowerGlowBounds = Rect.fromLTWH(-31.83, 320.34, 222, 476);
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +54,12 @@ class AccountReadyScreen extends StatelessWidget {
               clipBehavior: Clip.hardEdge,
               children: [
                 Positioned.fill(child: ColoredBox(color: bg)),
-                const Positioned.fill(child: NasijBackgroundGlows()),
+                const Positioned.fill(
+                  child: NasijBackgroundGlows(
+                    upperBounds: upperGlowBounds,
+                    lowerBounds: lowerGlowBounds,
+                  ),
+                ),
                 Positioned.fill(
                   child: SingleChildScrollView(
                     child: ConstrainedBox(
@@ -74,7 +83,7 @@ class AccountReadyScreen extends StatelessWidget {
                               ),
                             ),
                           ),
-                          SizedBox(height: 32 * s),
+                          SizedBox(height: 44 * s),
                           SizedBox(
                             width: 246 * s,
                             height: 246 * s,
@@ -86,7 +95,7 @@ class AccountReadyScreen extends StatelessWidget {
                               fit: BoxFit.contain,
                             ),
                           ),
-                          SizedBox(height: 20 * s),
+                          SizedBox(height: 2 * s),
                           widthBox(
                             Text(
                               key: AccountReadyScreen.titleKey,
@@ -95,14 +104,13 @@ class AccountReadyScreen extends StatelessWidget {
                               textAlign: TextAlign.center,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontFamily: 'Inter',
+                              style: NasijTextStyles.inter(
                                 fontSize: 28 * s,
                                 fontWeight: FontWeight.lerp(
                                   FontWeight.w600,
                                   FontWeight.w700,
                                   0.5,
-                                ),
+                                )!,
                                 height: 34 / 28,
                                 color: title,
                               ),
@@ -118,17 +126,15 @@ class AccountReadyScreen extends StatelessWidget {
                                 textAlign: TextAlign.center,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontFamily: 'Inter',
+                                style: NasijTextStyles.inter(
                                   fontSize: 16 * s,
-                                  fontWeight: FontWeight.w400,
                                   height: 24 / 16,
                                   color: desc,
                                 ),
                               ),
                             ),
                           ),
-                          SizedBox(height: 188 * s),
+                          SizedBox(height: 194 * s),
                           widthBox(
                             SizedBox(
                               height: 56 * s,
@@ -136,12 +142,12 @@ class AccountReadyScreen extends StatelessWidget {
                                 key: AccountReadyScreen.continueKey,
                                 onPressed: onContinue,
                                 style: ButtonStyle(
-                                  backgroundColor:
-                                      const WidgetStatePropertyAll(green),
-                                  foregroundColor:
-                                      const WidgetStatePropertyAll(
-                                        continueFg,
-                                      ),
+                                  backgroundColor: const WidgetStatePropertyAll(
+                                    green,
+                                  ),
+                                  foregroundColor: const WidgetStatePropertyAll(
+                                    continueFg,
+                                  ),
                                   overlayColor: WidgetStatePropertyAll(
                                     Colors.white.withValues(alpha: 0.08),
                                   ),
@@ -156,8 +162,7 @@ class AccountReadyScreen extends StatelessWidget {
                                     EdgeInsets.zero,
                                   ),
                                   textStyle: WidgetStatePropertyAll(
-                                    TextStyle(
-                                      fontFamily: 'Inter',
+                                    NasijTextStyles.inter(
                                       fontSize: 16 * s,
                                       fontWeight: FontWeight.w600,
                                       height: 24 / 16,
