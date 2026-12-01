@@ -330,56 +330,66 @@ class _RegistrationNameScreenState extends State<RegistrationNameScreen> {
             24,
             356,
             342,
-            240,
+            320,
             Form(
               key: _formKey,
               autovalidateMode: _submitted
                   ? AutovalidateMode.always
                   : AutovalidateMode.disabled,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  fieldLabel(l10n.firstName),
-                  SizedBox(height: 8 * s),
-                  SizedBox(
-                    width: 342 * s,
-                    child: TextFormField(
-                      key: RegistrationNameScreen.firstNameKey,
-                      controller: _firstController,
-                      focusNode: _firstFocus,
-                      textInputAction: TextInputAction.next,
-                      keyboardType: TextInputType.name,
-                      autofillHints: const [AutofillHints.givenName],
-                      textCapitalization: TextCapitalization.words,
-                      cursorColor: RegistrationFieldStyle.labelGreen,
-                      style: RegistrationFieldStyle.textStyle(s: s, fill: _bg),
-                      decoration: decoration(l10n.enterFirstName),
-                      onFieldSubmitted: (_) => _lastFocus.requestFocus(),
-                      validator: (v) =>
-                          _validateName(v, l10n.firstNameRequired),
+              child: SingleChildScrollView(
+                primary: false,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    fieldLabel(l10n.firstName),
+                    SizedBox(height: 8 * s),
+                    SizedBox(
+                      width: 342 * s,
+                      child: TextFormField(
+                        key: RegistrationNameScreen.firstNameKey,
+                        controller: _firstController,
+                        focusNode: _firstFocus,
+                        textInputAction: TextInputAction.next,
+                        keyboardType: TextInputType.name,
+                        autofillHints: const [AutofillHints.givenName],
+                        textCapitalization: TextCapitalization.words,
+                        cursorColor: RegistrationFieldStyle.labelGreen,
+                        style: RegistrationFieldStyle.textStyle(
+                          s: s,
+                          fill: _bg,
+                        ),
+                        decoration: decoration(l10n.enterFirstName),
+                        onFieldSubmitted: (_) => _lastFocus.requestFocus(),
+                        validator: (v) =>
+                            _validateName(v, l10n.firstNameRequired),
+                      ),
                     ),
-                  ),
-                  SizedBox(height: 24 * s),
-                  fieldLabel(l10n.lastName),
-                  SizedBox(height: 8 * s),
-                  SizedBox(
-                    width: 342 * s,
-                    child: TextFormField(
-                      key: RegistrationNameScreen.lastNameKey,
-                      controller: _lastController,
-                      focusNode: _lastFocus,
-                      textInputAction: TextInputAction.done,
-                      keyboardType: TextInputType.name,
-                      autofillHints: const [AutofillHints.familyName],
-                      textCapitalization: TextCapitalization.words,
-                      cursorColor: RegistrationFieldStyle.labelGreen,
-                      style: RegistrationFieldStyle.textStyle(s: s, fill: _bg),
-                      decoration: decoration(l10n.enterLastName),
-                      onFieldSubmitted: (_) => _submit(),
-                      validator: (v) => _validateName(v, l10n.lastNameRequired),
+                    SizedBox(height: 24 * s),
+                    fieldLabel(l10n.lastName),
+                    SizedBox(height: 8 * s),
+                    SizedBox(
+                      width: 342 * s,
+                      child: TextFormField(
+                        key: RegistrationNameScreen.lastNameKey,
+                        controller: _lastController,
+                        focusNode: _lastFocus,
+                        textInputAction: TextInputAction.done,
+                        keyboardType: TextInputType.name,
+                        autofillHints: const [AutofillHints.familyName],
+                        textCapitalization: TextCapitalization.words,
+                        cursorColor: RegistrationFieldStyle.labelGreen,
+                        style: RegistrationFieldStyle.textStyle(
+                          s: s,
+                          fill: _bg,
+                        ),
+                        decoration: decoration(l10n.enterLastName),
+                        onFieldSubmitted: (_) => _submit(),
+                        validator: (v) =>
+                            _validateName(v, l10n.lastNameRequired),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
