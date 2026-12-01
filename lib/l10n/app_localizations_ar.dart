@@ -297,5 +297,29 @@ class AppLocalizationsAr extends AppLocalizations {
   String get forgotPassword => 'هل نسيت كلمة المرور؟';
 
   @override
+  String get forgotPasswordTitle => 'أعد تعيين كلمة المرور.';
+
+  @override
+  String get forgotPasswordSubtitleLine1 => 'أدخل البريد الإلكتروني المرتبط';
+
+  @override
+  String get forgotPasswordSubtitleLine2 => 'بحسابك.';
+
+  @override
+  String get sendCode => 'إرسال الرمز';
+
+  @override
+  String get backToSignIn => 'العودة إلى تسجيل الدخول';
+
+  @override
   String get newToNasijCreateAccount => 'جديد في NASIJ؟ أنشئ حسابًا';
+
+  @override
+  String get passwordResetPill => 'إعادة تعيين كلمة المرور';
+
+  @override
+  String get recoveryVerifyTitle => 'تحقق من بريدك الوارد.';
+
+  @override
+  String get verifyCodeAction => 'تحقق من الرمز';
 }

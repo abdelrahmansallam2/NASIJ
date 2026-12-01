@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nasij/features/auth/password_recovery/screens/forgot_password_screen.dart';
+import 'package:nasij/features/auth/password_recovery/screens/recovery_verify_code_screen.dart';
 import 'package:nasij/features/auth/registration/models/choose_role_option.dart';
 import 'package:nasij/features/auth/registration/models/registration_draft.dart';
 import 'package:nasij/features/auth/registration/screens/registration_contact_screen.dart';
@@ -434,6 +436,51 @@ void main() {
       );
 
       testWidgets(
+        'forgot password errors stay reachable ${layout.label} ${locale.languageCode}',
+        (tester) async {
+          _setViewport(tester, layout.size);
+          await _pump(
+            tester,
+            locale: locale,
+            size: layout.size,
+            keyboard: layout.keyboard,
+            textScale: layout.textScale,
+            child: const ForgotPasswordScreen(),
+          );
+          final l10n = AppLocalizations.of(
+            tester.element(find.byType(ForgotPasswordScreen)),
+          )!;
+
+          await _tapVisible(
+            tester,
+            find.byKey(ForgotPasswordScreen.sendCodeKey),
+          );
+
+          expect(find.text(l10n.emailRequired), findsOneWidget);
+          expect(tester.takeException(), isNull);
+
+          await _expectReachable(
+            tester,
+            find.text(l10n.emailRequired),
+            layout.size,
+            layout.keyboard,
+          );
+          await _expectReachable(
+            tester,
+            find.byKey(ForgotPasswordScreen.sendCodeKey),
+            layout.size,
+            layout.keyboard,
+          );
+          await _expectReachable(
+            tester,
+            find.byKey(ForgotPasswordScreen.backToSignInKey),
+            layout.size,
+            layout.keyboard,
+          );
+        },
+      );
+
+      testWidgets(
         'verify email stays reachable ${layout.label} ${locale.languageCode}',
         (tester) async {
           _setViewport(tester, layout.size);
@@ -455,6 +502,50 @@ void main() {
           await _expectReachable(
             tester,
             find.byKey(VerifyEmailScreen.verifyKey),
+            layout.size,
+            layout.keyboard,
+          );
+        },
+      );
+
+      testWidgets(
+        'recovery verify stays reachable ${layout.label} ${locale.languageCode}',
+        (tester) async {
+          _setViewport(tester, layout.size);
+          await _pump(
+            tester,
+            locale: locale,
+            size: layout.size,
+            keyboard: layout.keyboard,
+            textScale: layout.textScale,
+            child: const RecoveryVerifyCodeScreen(
+              initialEmail: 'alex@example.com',
+            ),
+          );
+
+          final l10n = AppLocalizations.of(
+            tester.element(find.byType(RecoveryVerifyCodeScreen)),
+          )!;
+          expect(find.text(l10n.passwordResetPill), findsOneWidget);
+          expect(find.text(l10n.recoveryVerifyTitle), findsOneWidget);
+          expect(find.text(l10n.verifyCodeAction), findsOneWidget);
+          expect(tester.takeException(), isNull);
+
+          await _expectReachable(
+            tester,
+            find.byKey(RecoveryVerifyCodeScreen.otpRowKey),
+            layout.size,
+            layout.keyboard,
+          );
+          await _expectReachable(
+            tester,
+            find.byKey(RecoveryVerifyCodeScreen.verifyKey),
+            layout.size,
+            layout.keyboard,
+          );
+          await _expectReachable(
+            tester,
+            find.byKey(RecoveryVerifyCodeScreen.backToSignInKey),
             layout.size,
             layout.keyboard,
           );

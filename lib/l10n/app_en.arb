@@ -245,8 +245,40 @@
     "@forgotPassword":  {
                             "description":  "Forgot password action"
                         },
+    "forgotPasswordTitle":  "Reset your password.",
+    "@forgotPasswordTitle":  {
+                                 "description":  "Forgot password screen title"
+                             },
+    "forgotPasswordSubtitleLine1":  "Enter the email linked",
+    "@forgotPasswordSubtitleLine1":  {
+                                         "description":  "Forgot password subtitle first line"
+                                     },
+    "forgotPasswordSubtitleLine2":  "to your account.",
+    "@forgotPasswordSubtitleLine2":  {
+                                         "description":  "Forgot password subtitle second line"
+                                     },
+    "sendCode":  "Send code",
+    "@sendCode":  {
+                      "description":  "Forgot password send code action"
+                  },
+    "backToSignIn":  "Back to sign in",
+    "@backToSignIn":  {
+                          "description":  "Forgot password back action"
+                      },
     "newToNasijCreateAccount":  "New to NASIJ? Create account",
     "@newToNasijCreateAccount":  {
                                      "description":  "Sign in screen create account prompt"
-                                 }
+                                 },
+    "passwordResetPill":  "Password reset",
+    "@passwordResetPill":  {
+                               "description":  "Password recovery verify code context pill"
+                           },
+    "recoveryVerifyTitle":  "Check your inbox.",
+    "@recoveryVerifyTitle":  {
+                                 "description":  "Password recovery verify code screen title"
+                             },
+    "verifyCodeAction":  "Verify code",
+    "@verifyCodeAction":  {
+                              "description":  "Password recovery verify code action"
+                          }
 }

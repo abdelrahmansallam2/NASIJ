@@ -78,6 +78,7 @@ flutter:
     - assets/images/role_factory_tailor_dress_form.png
     - assets/icons/verify_email_envelope.png
     - assets/icons/account_ready_badge.png
+    - assets/icons/forgot_password_padlock.png
     - assets/images/nasij_glow_upper.png
     - assets/images/nasij_glow_lower.png
 

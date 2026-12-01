@@ -4,6 +4,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nasij/app/app.dart';
+import 'package:nasij/features/auth/password_recovery/screens/forgot_password_screen.dart';
+import 'package:nasij/features/auth/password_recovery/screens/recovery_verify_code_screen.dart';
 import 'package:nasij/features/auth/registration/screens/account_ready_screen.dart';
 import 'package:nasij/features/auth/registration/screens/choose_role_screen.dart';
 import 'package:nasij/features/auth/registration/screens/registration_contact_screen.dart';
@@ -425,4 +427,127 @@ void main() {
     expect(find.byType(RegistrationNameScreen), findsNothing);
     expect(find.byType(SignInScreen), findsOneWidget);
   });
+
+  testWidgets(
+    'Sign in Forgot password prefills and every back path returns to Sign in',
+    (tester) async {
+      tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      await _openWelcome(tester);
+      await _tapVisible(tester, find.byKey(WelcomeScreen.signInKey));
+      await tester.enterText(
+        find.byKey(SignInScreen.emailKey),
+        ' alex@example.com ',
+      );
+      await tester.pump();
+
+      await _tapVisible(tester, find.byKey(SignInScreen.forgotPasswordKey));
+      expect(find.byType(ForgotPasswordScreen), findsOneWidget);
+      final emailField = tester.widget<TextField>(
+        find.descendant(
+          of: find.byKey(ForgotPasswordScreen.emailKey),
+          matching: find.byType(TextField),
+        ),
+      );
+      expect(emailField.controller!.text, 'alex@example.com');
+      expect(find.byType(SignInScreen, skipOffstage: false), findsOneWidget);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byType(ForgotPasswordScreen), findsNothing);
+      expect(find.byType(SignInScreen, skipOffstage: false), findsOneWidget);
+
+      await _tapVisible(tester, find.byKey(SignInScreen.forgotPasswordKey));
+      await _tapVisible(tester, find.byKey(ForgotPasswordScreen.backKey));
+      expect(find.byType(ForgotPasswordScreen), findsNothing);
+      expect(find.byType(SignInScreen, skipOffstage: false), findsOneWidget);
+
+      await _tapVisible(tester, find.byKey(SignInScreen.forgotPasswordKey));
+      await _tapVisible(
+        tester,
+        find.byKey(ForgotPasswordScreen.backToSignInKey),
+      );
+      expect(find.byType(ForgotPasswordScreen), findsNothing);
+      expect(find.byType(SignInScreen, skipOffstage: false), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'Sign in recovery opens verify code and every back path stays in flow',
+    (tester) async {
+      tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      const email = 'alex@example.com';
+      await _openWelcome(tester);
+      await _tapVisible(tester, find.byKey(WelcomeScreen.signInKey));
+      await tester.enterText(find.byKey(SignInScreen.emailKey), ' $email ');
+      await tester.pump();
+      await _tapVisible(tester, find.byKey(SignInScreen.forgotPasswordKey));
+
+      await _tapVisible(tester, find.byKey(ForgotPasswordScreen.sendCodeKey));
+      expect(find.byType(RecoveryVerifyCodeScreen), findsOneWidget);
+      expect(find.text(email), findsOneWidget);
+      expect(
+        find.byType(ForgotPasswordScreen, skipOffstage: false),
+        findsOneWidget,
+      );
+      expect(find.byType(SignInScreen, skipOffstage: false), findsOneWidget);
+
+      await _tapVisible(tester, find.byKey(RecoveryVerifyCodeScreen.backKey));
+      expect(find.byType(RecoveryVerifyCodeScreen), findsNothing);
+      expect(find.byType(ForgotPasswordScreen), findsOneWidget);
+      expect(
+        tester
+            .widget<TextFormField>(find.byKey(ForgotPasswordScreen.emailKey))
+            .controller!
+            .text,
+        email,
+      );
+
+      await _tapVisible(tester, find.byKey(ForgotPasswordScreen.sendCodeKey));
+      expect(find.byType(RecoveryVerifyCodeScreen), findsOneWidget);
+      expect(
+        tester
+            .widget<TextField>(find.byKey(RecoveryVerifyCodeScreen.otpKey(0)))
+            .controller!
+            .text,
+        isEmpty,
+      );
+      expect(find.textContaining('Resend code in'), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byType(RecoveryVerifyCodeScreen), findsNothing);
+      expect(find.byType(ForgotPasswordScreen), findsOneWidget);
+
+      await _tapVisible(tester, find.byKey(ForgotPasswordScreen.sendCodeKey));
+      await _tapVisible(
+        tester,
+        find.byKey(RecoveryVerifyCodeScreen.editEmailKey),
+      );
+      expect(find.byType(RecoveryVerifyCodeScreen), findsNothing);
+      expect(find.byType(ForgotPasswordScreen), findsOneWidget);
+
+      await _tapVisible(tester, find.byKey(ForgotPasswordScreen.sendCodeKey));
+      await _tapVisible(
+        tester,
+        find.byKey(RecoveryVerifyCodeScreen.backToSignInKey),
+      );
+      expect(find.byType(RecoveryVerifyCodeScreen), findsNothing);
+      expect(
+        find.byType(ForgotPasswordScreen, skipOffstage: false),
+        findsNothing,
+      );
+      expect(find.byType(SignInScreen, skipOffstage: false), findsOneWidget);
+    },
+  );
 }

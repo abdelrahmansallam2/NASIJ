@@ -668,11 +668,59 @@ abstract class AppLocalizations {
   /// **'Forgot password?'**
   String get forgotPassword;
 
+  /// Forgot password screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Reset your password.'**
+  String get forgotPasswordTitle;
+
+  /// Forgot password subtitle first line
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the email linked'**
+  String get forgotPasswordSubtitleLine1;
+
+  /// Forgot password subtitle second line
+  ///
+  /// In en, this message translates to:
+  /// **'to your account.'**
+  String get forgotPasswordSubtitleLine2;
+
+  /// Forgot password send code action
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get sendCode;
+
+  /// Forgot password back action
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get backToSignIn;
+
   /// Sign in screen create account prompt
   ///
   /// In en, this message translates to:
   /// **'New to NASIJ? Create account'**
   String get newToNasijCreateAccount;
+
+  /// Password recovery verify code context pill
+  ///
+  /// In en, this message translates to:
+  /// **'Password reset'**
+  String get passwordResetPill;
+
+  /// Password recovery verify code screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Check your inbox.'**
+  String get recoveryVerifyTitle;
+
+  /// Password recovery verify code action
+  ///
+  /// In en, this message translates to:
+  /// **'Verify code'**
+  String get verifyCodeAction;
 }
 
 class _AppLocalizationsDelegate

@@ -17,7 +17,7 @@ class SignInScreen extends StatefulWidget {
   });
 
   final Future<void> Function(String email, String password)? onSignIn;
-  final VoidCallback? onForgotPassword;
+  final ValueChanged<String>? onForgotPassword;
   final VoidCallback? onCreateAccount;
 
   static const Key illustrationKey = Key('sign-in-illustration');
@@ -311,7 +311,8 @@ class _SignInScreenState extends State<SignInScreen> {
               width: 148 * scale,
               child: linkButton(
                 key: SignInScreen.forgotPasswordKey,
-                onPressed: widget.onForgotPassword,
+                onPressed: () =>
+                    widget.onForgotPassword?.call(_emailController.text.trim()),
                 child: Text(l10n.forgotPassword),
               ),
             ),

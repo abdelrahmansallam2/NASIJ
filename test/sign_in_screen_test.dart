@@ -11,7 +11,7 @@ import 'package:nasij/l10n/app_localizations.dart';
 Widget _app({
   Locale locale = const Locale('en'),
   Future<void> Function(String email, String password)? onSignIn,
-  VoidCallback? onForgotPassword,
+  ValueChanged<String>? onForgotPassword,
   VoidCallback? onCreateAccount,
   Size size = const Size(390, 844),
   double topInset = 44,
@@ -182,10 +182,14 @@ void main() {
   testWidgets('sign in password visibility and links work', (tester) async {
     _setViewport(tester);
     var forgotCalls = 0;
+    String? forgotEmail;
     var createCalls = 0;
     await tester.pumpWidget(
       _app(
-        onForgotPassword: () => forgotCalls++,
+        onForgotPassword: (email) {
+          forgotCalls++;
+          forgotEmail = email;
+        },
         onCreateAccount: () => createCalls++,
       ),
     );
@@ -211,11 +215,16 @@ void main() {
     );
     expect(emailField.textDirection, TextDirection.ltr);
 
+    await tester.enterText(
+      find.byKey(SignInScreen.emailKey),
+      ' alex@example.com ',
+    );
     await tester.tap(find.byKey(SignInScreen.forgotPasswordKey));
     await tester.pump();
     await tester.tap(find.byKey(SignInScreen.createAccountKey));
     await tester.pump();
     expect(forgotCalls, 1);
+    expect(forgotEmail, 'alex@example.com');
     expect(createCalls, 1);
   });
 

@@ -95,5 +95,13 @@
   "signInTitle": "مرحبًا بعودتك.",
   "signInSubtitle": "تابع من حيث توقفت أفكارك.",
   "forgotPassword": "هل نسيت كلمة المرور؟",
-  "newToNasijCreateAccount": "جديد في NASIJ؟ أنشئ حسابًا"
+  "forgotPasswordTitle": "أعد تعيين كلمة المرور.",
+  "forgotPasswordSubtitleLine1": "أدخل البريد الإلكتروني المرتبط",
+  "forgotPasswordSubtitleLine2": "بحسابك.",
+  "sendCode": "إرسال الرمز",
+  "backToSignIn": "العودة إلى تسجيل الدخول",
+  "newToNasijCreateAccount": "جديد في NASIJ؟ أنشئ حسابًا",
+  "passwordResetPill": "إعادة تعيين كلمة المرور",
+  "recoveryVerifyTitle": "تحقق من بريدك الوارد.",
+  "verifyCodeAction": "تحقق من الرمز"
 }

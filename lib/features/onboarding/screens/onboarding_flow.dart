@@ -2,6 +2,8 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:nasij/features/auth/password_recovery/screens/forgot_password_screen.dart';
+import 'package:nasij/features/auth/password_recovery/screens/recovery_verify_code_screen.dart';
 import 'package:nasij/features/auth/registration/models/choose_role_option.dart';
 import 'package:nasij/features/auth/registration/models/registration_draft.dart';
 import 'package:nasij/features/auth/registration/screens/account_ready_screen.dart';
@@ -55,6 +57,8 @@ class OnboardingFlow extends StatefulWidget {
 
   static const String welcomeRouteName = 'onboarding/welcome';
   static const String signInRouteName = 'auth/sign-in';
+  static const String forgotPasswordRouteName = 'auth/forgot-password';
+  static const String recoveryVerifyCodeRouteName = 'auth/recovery-verify-code';
 
   @override
   State<OnboardingFlow> createState() => _OnboardingFlowState();
@@ -94,10 +98,46 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
       SignInScreen(
         key: OnboardingFlow.signInKey,
         onSignIn: null, // TODO(api): Connect the real sign-in request.
-        onForgotPassword: null, // TODO(api): Open password recovery.
+        onForgotPassword: _openForgotPassword,
         onCreateAccount: _openChooseRoleFromSignIn,
       ),
       routeName: OnboardingFlow.signInRouteName,
+    );
+  }
+
+  void _openForgotPassword(String email) {
+    _pushOnce(
+      ForgotPasswordScreen(
+        initialEmail: email,
+        onBack: () => Navigator.of(context).pop(),
+        onSendCode: _openRecoveryVerifyCode,
+      ),
+      routeName: OnboardingFlow.forgotPasswordRouteName,
+    );
+  }
+
+  Future<void> _openRecoveryVerifyCode(String email) async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        settings: const RouteSettings(
+          name: OnboardingFlow.recoveryVerifyCodeRouteName,
+        ),
+        builder: (_) => RecoveryVerifyCodeScreen(
+          initialEmail: email,
+          onBack: () => Navigator.of(context).pop(),
+          onEditEmail: () => Navigator.of(context).pop(),
+          onBackToSignIn: _backToSignInFromRecovery,
+          onVerified: null, // TODO(api): Connect password recovery.
+        ),
+      ),
+    );
+  }
+
+  void _backToSignInFromRecovery() {
+    Navigator.of(context).popUntil(
+      (route) =>
+          route.settings.name == OnboardingFlow.signInRouteName ||
+          route.isFirst,
     );
   }
 
@@ -220,7 +260,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         builder: (_) => SignInScreen(
           key: OnboardingFlow.signInKey,
           onSignIn: null, // TODO(api): Connect the real sign-in request.
-          onForgotPassword: null, // TODO(api): Open password recovery.
+          onForgotPassword: _openForgotPassword,
           onCreateAccount: _openFreshRegistrationFromSignIn,
         ),
       ),

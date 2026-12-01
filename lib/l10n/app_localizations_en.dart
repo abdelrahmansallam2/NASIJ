@@ -298,5 +298,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get forgotPassword => 'Forgot password?';
 
   @override
+  String get forgotPasswordTitle => 'Reset your password.';
+
+  @override
+  String get forgotPasswordSubtitleLine1 => 'Enter the email linked';
+
+  @override
+  String get forgotPasswordSubtitleLine2 => 'to your account.';
+
+  @override
+  String get sendCode => 'Send code';
+
+  @override
+  String get backToSignIn => 'Back to sign in';
+
+  @override
   String get newToNasijCreateAccount => 'New to NASIJ? Create account';
+
+  @override
+  String get passwordResetPill => 'Password reset';
+
+  @override
+  String get recoveryVerifyTitle => 'Check your inbox.';
+
+  @override
+  String get verifyCodeAction => 'Verify code';
 }
