@@ -286,4 +286,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get goToHome => 'اذهب إلى الرئيسية';
+
+  @override
+  String get signInTitle => 'مرحبًا بعودتك.';
+
+  @override
+  String get signInSubtitle => 'تابع من حيث توقفت أفكارك.';
+
+  @override
+  String get forgotPassword => 'هل نسيت كلمة المرور؟';
+
+  @override
+  String get newToNasijCreateAccount => 'جديد في NASIJ؟ أنشئ حسابًا';
 }

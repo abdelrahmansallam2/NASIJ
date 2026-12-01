@@ -16,6 +16,8 @@ class NasijBackgroundGlows extends StatelessWidget {
 
   static const Rect defaultUpperBounds = Rect.fromLTWH(186, 0, 204, 452);
   static const Rect defaultLowerBounds = Rect.fromLTWH(0, 320, 222, 476);
+  static const Rect authUpperBounds = Rect.fromLTWH(226.52, 0.34, 204, 452);
+  static const Rect authLowerBounds = Rect.fromLTWH(-31.83, 320.34, 222, 476);
 
   final Rect upperBounds;
   final Rect lowerBounds;

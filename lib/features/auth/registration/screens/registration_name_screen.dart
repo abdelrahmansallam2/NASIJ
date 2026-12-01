@@ -20,7 +20,7 @@ class RegistrationNameScreen extends StatefulWidget {
 
   final RegistrationDraft initialDraft;
   final VoidCallback? onBack;
-  final VoidCallback? onSignIn;
+  final ValueChanged<RegistrationDraft>? onSignIn;
   final ValueChanged<RegistrationDraft>? onContinue;
 
   static const Key backKey = Key('registration-name-back');
@@ -87,6 +87,11 @@ class _RegistrationNameScreenState extends State<RegistrationNameScreen> {
       firstName: _firstController.text,
       lastName: _lastController.text,
     );
+  }
+
+  void _openSignIn() {
+    _syncDraftFromFields();
+    widget.onSignIn?.call(_draft);
   }
 
   void _openChangeRole() {
@@ -420,7 +425,7 @@ class _RegistrationNameScreenState extends State<RegistrationNameScreen> {
             48,
             TextButton(
               key: RegistrationNameScreen.signInKey,
-              onPressed: widget.onSignIn,
+              onPressed: widget.onSignIn == null ? null : _openSignIn,
               style: ButtonStyle(
                 foregroundColor: WidgetStateProperty.resolveWith((_) => _green),
                 overlayColor: WidgetStatePropertyAll(

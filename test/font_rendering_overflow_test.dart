@@ -12,6 +12,7 @@ import 'package:nasij/features/auth/registration/screens/registration_contact_sc
 import 'package:nasij/features/auth/registration/screens/registration_name_screen.dart';
 import 'package:nasij/features/auth/registration/screens/registration_password_screen.dart';
 import 'package:nasij/features/auth/registration/screens/verify_email_screen.dart';
+import 'package:nasij/features/auth/sign_in/screens/sign_in_screen.dart';
 import 'package:nasij/features/onboarding/screens/create_screen.dart';
 import 'package:nasij/features/onboarding/screens/preview_screen.dart';
 import 'package:nasij/features/onboarding/screens/splash_screen.dart';
@@ -103,6 +104,7 @@ final _screens = <_ScreenSpec>[
     () => const VerifyEmailScreen(initialDraft: _draft),
   ),
   _ScreenSpec('Account ready', () => const AccountReadyScreen()),
+  _ScreenSpec('Sign in', () => const SignInScreen()),
 ];
 
 Future<void> _pumpScreen(

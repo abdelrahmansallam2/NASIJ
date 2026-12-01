@@ -287,4 +287,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goToHome => 'Go to home';
+
+  @override
+  String get signInTitle => 'Welcome back.';
+
+  @override
+  String get signInSubtitle => 'Pick up where your ideas left off.';
+
+  @override
+  String get forgotPassword => 'Forgot password?';
+
+  @override
+  String get newToNasijCreateAccount => 'New to NASIJ? Create account';
 }

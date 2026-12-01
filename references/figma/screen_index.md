@@ -15,7 +15,7 @@ Single source of truth for NASIJ mobile screen tracking. Approved reference: Pag
 | 09 | Registration – Password | Pending | `references/figma/mobile-frames/09_registration_password.png` | `lib/features/auth/registration/screens/registration_password_screen.dart` | Implemented — awaiting visual review |
 | 10 | Verify email | https://www.figma.com/design/Z4wr2no7s7Vum04j8edY7S/NASIJ?node-id=49-2737 | `references/figma/mobile-frames/10_verify_email.png` | `lib/features/auth/registration/screens/verify_email_screen.dart` | Implemented — awaiting visual review |
 | 11 | Account ready | Pending | `references/figma/mobile-frames/11_Account_Ready.png` | `lib/features/auth/registration/screens/account_ready_screen.dart` | Implemented — awaiting visual review |
-| 12 | Sign in | Pending | `references/figma/mobile-frames/12_sign_in.png` | `lib/features/auth/sign_in/screens/sign_in_screen.dart` | Planned |
+| 12 | Sign in | Pending | `references/figma/mobile-frames/12_Sign_in.png` | `lib/features/auth/sign_in/screens/sign_in_screen.dart` | Implemented — awaiting visual review |
 | 13 | Forgot password | Pending | `references/figma/mobile-frames/13_forgot_password.png` | `lib/features/auth/password_recovery/screens/forgot_password_screen.dart` | Planned |
 | 14 | Recovery – Verify code | Pending | `references/figma/mobile-frames/14_recovery_verify_code.png` | `lib/features/auth/password_recovery/screens/recovery_verify_code_screen.dart` | Planned |
 | 15 | New password | Pending | `references/figma/mobile-frames/15_new_password.png` | `lib/features/auth/password_recovery/screens/new_password_screen.dart` | Planned |

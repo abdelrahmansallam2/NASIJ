@@ -91,5 +91,9 @@
   "accountReadyTitleLine1": "حسابك",
   "accountReadyTitleLine2": "جاهز.",
   "accountReadySubtitle": "لتبدأ إبداعك القادم.",
-  "goToHome": "اذهب إلى الرئيسية"
+  "goToHome": "اذهب إلى الرئيسية",
+  "signInTitle": "مرحبًا بعودتك.",
+  "signInSubtitle": "تابع من حيث توقفت أفكارك.",
+  "forgotPassword": "هل نسيت كلمة المرور؟",
+  "newToNasijCreateAccount": "جديد في NASIJ؟ أنشئ حسابًا"
 }

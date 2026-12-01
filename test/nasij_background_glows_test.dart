@@ -10,6 +10,7 @@ import 'package:nasij/features/auth/registration/screens/registration_contact_sc
 import 'package:nasij/features/auth/registration/screens/registration_name_screen.dart';
 import 'package:nasij/features/auth/registration/screens/registration_password_screen.dart';
 import 'package:nasij/features/auth/registration/screens/verify_email_screen.dart';
+import 'package:nasij/features/auth/sign_in/screens/sign_in_screen.dart';
 import 'package:nasij/features/onboarding/screens/create_screen.dart';
 import 'package:nasij/features/onboarding/screens/preview_screen.dart';
 import 'package:nasij/features/onboarding/screens/together_screen.dart';
@@ -157,6 +158,7 @@ void main() {
       const RegistrationPasswordScreen(initialDraft: _draft),
       VerifyEmailScreen(initialDraft: _draft, controller: verifyController),
       const AccountReadyScreen(),
+      const SignInScreen(),
     ];
 
     for (final screen in screens) {

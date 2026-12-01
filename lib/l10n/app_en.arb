@@ -232,5 +232,21 @@
     "goToHome":  "Go to home",
     "@goToHome":  {
                       "description":  "Go to home action"
-                  }
+                  },
+    "signInTitle":  "Welcome back.",
+    "@signInTitle":  {
+                         "description":  "Sign in screen title"
+                     },
+    "signInSubtitle":  "Pick up where your ideas left off.",
+    "@signInSubtitle":  {
+                            "description":  "Sign in screen subtitle"
+                        },
+    "forgotPassword":  "Forgot password?",
+    "@forgotPassword":  {
+                            "description":  "Forgot password action"
+                        },
+    "newToNasijCreateAccount":  "New to NASIJ? Create account",
+    "@newToNasijCreateAccount":  {
+                                     "description":  "Sign in screen create account prompt"
+                                 }
 }

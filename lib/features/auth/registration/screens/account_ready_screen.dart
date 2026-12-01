@@ -16,8 +16,8 @@ class AccountReadyScreen extends StatelessWidget {
   static const Key subtitleKey = Key('account-ready-subtitle');
   static const Key continueKey = Key('account-ready-continue');
 
-  static const Rect upperGlowBounds = Rect.fromLTWH(226.52, 0.34, 204, 452);
-  static const Rect lowerGlowBounds = Rect.fromLTWH(-31.83, 320.34, 222, 476);
+  static const Rect upperGlowBounds = NasijBackgroundGlows.authUpperBounds;
+  static const Rect lowerGlowBounds = NasijBackgroundGlows.authLowerBounds;
 
   @override
   Widget build(BuildContext context) {

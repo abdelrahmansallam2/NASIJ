@@ -4,6 +4,7 @@ import 'package:nasij/l10n/app_localizations.dart';
 import '../../../../shared/widgets/nasij_back_button.dart';
 import '../../../onboarding/widgets/nasij_background_glows.dart';
 import '../../../onboarding/widgets/nasij_header_logo.dart';
+import '../../widgets/auth_password_visibility_toggle.dart';
 import '../models/choose_role_option.dart';
 import '../models/registration_draft.dart';
 import '../widgets/registration_field_style.dart';
@@ -20,7 +21,7 @@ class RegistrationPasswordScreen extends StatefulWidget {
 
   final RegistrationDraft initialDraft;
   final ValueChanged<RegistrationDraft>? onBack;
-  final VoidCallback? onSignIn;
+  final ValueChanged<RegistrationDraft>? onSignIn;
   final ValueChanged<RegistrationDraft>? onContinue;
 
   static const Key backKey = Key('registration-password-back');
@@ -113,6 +114,11 @@ class _RegistrationPasswordScreenState
     Navigator.of(context).maybePop();
   }
 
+  void _openSignIn() {
+    _syncDraftFromFields();
+    widget.onSignIn?.call(_draft);
+  }
+
   void _openChangeRole() {
     if (_changingRole) return;
     _changingRole = true;
@@ -196,28 +202,6 @@ class _RegistrationPasswordScreenState
         fontWeight: FontWeight.w600,
         height: 20 / 14,
         color: _green,
-      ),
-    );
-
-    Widget visibilityToggle({
-      required Key key,
-      required bool obscure,
-      required VoidCallback onPressed,
-      required String tooltip,
-    }) => SizedBox(
-      width: 48 * s,
-      height: 48 * s,
-      child: IconButton(
-        key: key,
-        onPressed: onPressed,
-        tooltip: tooltip,
-        padding: EdgeInsets.zero,
-        constraints: BoxConstraints.tight(Size(48 * s, 48 * s)),
-        icon: Icon(
-          obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-          size: 24 * s,
-          color: RegistrationFieldStyle.hint,
-        ),
       ),
     );
 
@@ -426,9 +410,10 @@ class _RegistrationPasswordScreenState
                                 ),
                                 decoration: fieldDecoration(
                                   l10n.enterPassword,
-                                  visibilityToggle(
+                                  AuthPasswordVisibilityToggle(
                                     key: RegistrationPasswordScreen
                                         .showPasswordKey,
+                                    scale: s,
                                     obscure: _obscurePassword,
                                     tooltip: _obscurePassword
                                         ? l10n.showPassword
@@ -467,9 +452,10 @@ class _RegistrationPasswordScreenState
                                 ),
                                 decoration: fieldDecoration(
                                   l10n.enterConfirmPassword,
-                                  visibilityToggle(
+                                  AuthPasswordVisibilityToggle(
                                     key: RegistrationPasswordScreen
                                         .showConfirmPasswordKey,
+                                    scale: s,
                                     obscure: _obscureConfirm,
                                     tooltip: _obscureConfirm
                                         ? l10n.showConfirmPassword
@@ -633,7 +619,9 @@ class _RegistrationPasswordScreenState
                               height: 48 * s,
                               child: TextButton(
                                 key: RegistrationPasswordScreen.signInKey,
-                                onPressed: widget.onSignIn,
+                                onPressed: widget.onSignIn == null
+                                    ? null
+                                    : _openSignIn,
                                 style: ButtonStyle(
                                   foregroundColor:
                                       WidgetStateProperty.resolveWith(

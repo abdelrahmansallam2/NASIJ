@@ -649,6 +649,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go to home'**
   String get goToHome;
+
+  /// Sign in screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back.'**
+  String get signInTitle;
+
+  /// Sign in screen subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up where your ideas left off.'**
+  String get signInSubtitle;
+
+  /// Forgot password action
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPassword;
+
+  /// Sign in screen create account prompt
+  ///
+  /// In en, this message translates to:
+  /// **'New to NASIJ? Create account'**
+  String get newToNasijCreateAccount;
 }
 
 class _AppLocalizationsDelegate

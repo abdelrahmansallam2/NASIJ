@@ -4,6 +4,7 @@ import 'package:nasij/l10n/app_localizations.dart';
 import '../../../../shared/widgets/nasij_back_button.dart';
 import '../../../onboarding/widgets/nasij_background_glows.dart';
 import '../../../onboarding/widgets/nasij_header_logo.dart';
+import '../../validators/auth_validators.dart';
 import '../models/choose_role_option.dart';
 import '../models/registration_draft.dart';
 import '../widgets/registration_field_style.dart';
@@ -20,7 +21,7 @@ class RegistrationContactScreen extends StatefulWidget {
 
   final RegistrationDraft initialDraft;
   final ValueChanged<RegistrationDraft>? onBack;
-  final VoidCallback? onSignIn;
+  final ValueChanged<RegistrationDraft>? onSignIn;
   final ValueChanged<RegistrationDraft>? onContinue;
 
   static const Key backKey = Key('registration-contact-back');
@@ -214,11 +215,12 @@ class _RegistrationContactScreenState extends State<RegistrationContactScreen> {
 
   String? _validateEmail(String? value, AppLocalizations l10n) {
     if (!_submitted) return null;
-    final v = value?.trim() ?? '';
-    if (v.isEmpty) return l10n.emailRequired;
-    final ok = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v);
-    if (!ok) return l10n.emailInvalid;
-    return null;
+    return AuthValidators.email(value, l10n);
+  }
+
+  void _openSignIn() {
+    _syncDraftFromFields();
+    widget.onSignIn?.call(_draft);
   }
 
   String? _validateMobile(String? value, AppLocalizations l10n) {
@@ -586,7 +588,9 @@ class _RegistrationContactScreenState extends State<RegistrationContactScreen> {
                               height: 48 * s,
                               child: TextButton(
                                 key: RegistrationContactScreen.signInKey,
-                                onPressed: widget.onSignIn,
+                                onPressed: widget.onSignIn == null
+                                    ? null
+                                    : _openSignIn,
                                 style: ButtonStyle(
                                   foregroundColor:
                                       WidgetStateProperty.resolveWith(
