@@ -8,13 +8,16 @@ import 'package:nasij/features/onboarding/screens/onboarding_flow.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 
 class NasijApp extends StatefulWidget {
-  const NasijApp({super.key, this.settingsController, this.splashCodecLoader});
+  const NasijApp({
+    super.key,
+    this.settingsController,
+    this.splashCodecLoader,
+    this.passwordUpdateRequest,
+  });
 
   final AppSettingsController? settingsController;
   final Future<ui.Codec> Function(Uint8List bytes)? splashCodecLoader;
-
-  @visibleForTesting
-  static const String settingsStorageKeyPrefix = 'settings.';
+  final PasswordUpdateRequest? passwordUpdateRequest;
 
   @override
   State<NasijApp> createState() => _NasijAppState();
@@ -48,6 +51,7 @@ class _NasijAppState extends State<NasijApp> {
       animation: _settingsController,
       builder: (context, _) {
         return MaterialApp(
+          debugShowCheckedModeBanner: false,
           onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
@@ -55,7 +59,10 @@ class _NasijAppState extends State<NasijApp> {
           locale: _settingsController.locale,
           supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
-          home: OnboardingFlow(splashCodecLoader: widget.splashCodecLoader),
+          home: OnboardingFlow(
+            splashCodecLoader: widget.splashCodecLoader,
+            passwordUpdateRequest: widget.passwordUpdateRequest,
+          ),
         );
       },
     );

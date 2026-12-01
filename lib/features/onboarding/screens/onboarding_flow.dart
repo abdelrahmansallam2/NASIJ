@@ -3,6 +3,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:nasij/features/auth/password_recovery/screens/forgot_password_screen.dart';
+import 'package:nasij/features/auth/password_recovery/screens/new_password_screen.dart';
+import 'package:nasij/features/auth/password_recovery/screens/password_updated_screen.dart';
 import 'package:nasij/features/auth/password_recovery/screens/recovery_verify_code_screen.dart';
 import 'package:nasij/features/auth/registration/models/choose_role_option.dart';
 import 'package:nasij/features/auth/registration/models/registration_draft.dart';
@@ -19,10 +21,17 @@ import 'package:nasij/features/onboarding/screens/splash_screen.dart';
 import 'package:nasij/features/onboarding/screens/together_screen.dart';
 import 'package:nasij/features/onboarding/screens/welcome_screen.dart';
 
+typedef PasswordUpdateRequest = Future<bool> Function(String password);
+
 class OnboardingFlow extends StatefulWidget {
-  const OnboardingFlow({super.key, this.splashCodecLoader});
+  const OnboardingFlow({
+    super.key,
+    this.splashCodecLoader,
+    this.passwordUpdateRequest,
+  });
 
   final Future<ui.Codec> Function(Uint8List bytes)? splashCodecLoader;
+  final PasswordUpdateRequest? passwordUpdateRequest;
 
   @visibleForTesting
   static const Key createKey = Key('onboarding-create');
@@ -59,6 +68,8 @@ class OnboardingFlow extends StatefulWidget {
   static const String signInRouteName = 'auth/sign-in';
   static const String forgotPasswordRouteName = 'auth/forgot-password';
   static const String recoveryVerifyCodeRouteName = 'auth/recovery-verify-code';
+  static const String newPasswordRouteName = 'auth/new-password';
+  static const String passwordUpdatedRouteName = 'auth/password-updated';
 
   @override
   State<OnboardingFlow> createState() => _OnboardingFlowState();
@@ -67,6 +78,8 @@ class OnboardingFlow extends StatefulWidget {
 class _OnboardingFlowState extends State<OnboardingFlow> {
   bool _showCreate = false;
   bool _navigating = false;
+  bool _openingNewPassword = false;
+  bool _openingPasswordUpdated = false;
   RegistrationDraft _registrationDraft = const RegistrationDraft(
     role: ChooseRoleOption.customer,
   );
@@ -127,18 +140,64 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
           onBack: () => Navigator.of(context).pop(),
           onEditEmail: () => Navigator.of(context).pop(),
           onBackToSignIn: _backToSignInFromRecovery,
-          onVerified: null, // TODO(api): Connect password recovery.
+          onVerified: _openNewPassword,
         ),
       ),
     );
   }
 
+  Future<void> _openNewPassword(String _) async {
+    if (_openingNewPassword) return;
+    _openingNewPassword = true;
+    try {
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          settings: const RouteSettings(
+            name: OnboardingFlow.newPasswordRouteName,
+          ),
+          builder: (_) => NewPasswordScreen(
+            onBack: () => Navigator.of(context).pop(),
+            onUpdatePassword: _openPasswordUpdated,
+          ),
+        ),
+      );
+    } finally {
+      _openingNewPassword = false;
+    }
+  }
+
+  Future<void> _openPasswordUpdated(String password) async {
+    if (_openingPasswordUpdated) return;
+    _openingPasswordUpdated = true;
+    try {
+      final request = widget.passwordUpdateRequest;
+      if (request != null) {
+        final success = await request(password);
+        if (!success) throw StateError('Password update rejected');
+      }
+      if (!mounted) return;
+      await Navigator.of(context).pushAndRemoveUntil<void>(
+        MaterialPageRoute(
+          settings: const RouteSettings(
+            name: OnboardingFlow.passwordUpdatedRouteName,
+          ),
+          builder: (_) =>
+              PasswordUpdatedScreen(onBackToSignIn: _backToSignInFromRecovery),
+        ),
+        _keepsSignInRoute,
+      );
+    } finally {
+      _openingPasswordUpdated = false;
+    }
+  }
+
+  bool _keepsSignInRoute(Route<dynamic> route) {
+    return route.settings.name == OnboardingFlow.signInRouteName ||
+        route.isFirst;
+  }
+
   void _backToSignInFromRecovery() {
-    Navigator.of(context).popUntil(
-      (route) =>
-          route.settings.name == OnboardingFlow.signInRouteName ||
-          route.isFirst,
-    );
+    Navigator.of(context).popUntil(_keepsSignInRoute);
   }
 
   void _openChooseRoleFromSignIn() {

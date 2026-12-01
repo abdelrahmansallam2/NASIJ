@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 
+const int _splashFallbackMs = 4520;
+
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key, this.onFinished, this.codecLoader});
 
@@ -17,7 +19,9 @@ class SplashScreen extends StatefulWidget {
   static const Key captionKey = Key('splash-caption');
   @visibleForTesting
   static const Key logoKey = Key('splash-logo-gif');
-  static const Duration totalDuration = Duration(milliseconds: 4520);
+  static const Duration totalDuration = Duration(
+    milliseconds: _splashFallbackMs,
+  );
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -38,7 +42,7 @@ class _SplashScreenState extends State<SplashScreen>
   bool _reduceMotion = false;
   int _shownFrames = 0;
   int _elapsedMs = 0;
-  int _totalGifMs = 4520;
+  int _totalGifMs = _splashFallbackMs;
 
   @override
   void initState() {
@@ -200,7 +204,7 @@ class _SplashScreenState extends State<SplashScreen>
   static int _gifTotalMsFromBytes(Uint8List bytes) {
     final bd = ByteData.sublistView(bytes);
     var i = 6;
-    if (bytes.length < 13) return 4520;
+    if (bytes.length < 13) return _splashFallbackMs;
     final packed = bytes[i + 4];
     final gctFlag = (packed & 0x80) != 0;
     final gctSize = gctFlag ? 3 * (1 << ((packed & 0x07) + 1)) : 0;
@@ -243,7 +247,7 @@ class _SplashScreenState extends State<SplashScreen>
         break;
       }
     }
-    return total > 0 ? total : 4520;
+    return total > 0 ? total : _splashFallbackMs;
   }
 
   @override

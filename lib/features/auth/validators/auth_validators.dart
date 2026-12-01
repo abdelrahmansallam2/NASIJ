@@ -9,4 +9,19 @@ class AuthValidators {
     if (!_emailPattern.hasMatch(email)) return l10n.emailInvalid;
     return null;
   }
+
+  static String? password(String? value, AppLocalizations l10n) {
+    if ((value ?? '').isEmpty) return l10n.passwordRequired;
+    return null;
+  }
+
+  static String? confirmPassword(
+    String? value,
+    String password,
+    AppLocalizations l10n,
+  ) {
+    if ((value ?? '').isEmpty) return l10n.confirmPasswordRequired;
+    if (value != password) return l10n.passwordsDoNotMatch;
+    return null;
+  }
 }

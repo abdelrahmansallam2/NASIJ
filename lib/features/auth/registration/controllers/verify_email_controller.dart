@@ -10,6 +10,4 @@ class VerifyEmailController extends OtpCodeController {
     super.onVerified,
     super.resendSeconds = 45,
   });
-
-  static const int codeLength = OtpCodeController.codeLength;
 }

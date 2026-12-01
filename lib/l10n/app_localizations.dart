@@ -721,6 +721,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Verify code'**
   String get verifyCodeAction;
+
+  /// New password screen title first line
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new'**
+  String get newPasswordTitleLine1;
+
+  /// New password screen title second line
+  ///
+  /// In en, this message translates to:
+  /// **'password.'**
+  String get newPasswordTitleLine2;
+
+  /// New password field label
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get newPasswordLabel;
+
+  /// Confirm new password field label
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get confirmNewPasswordLabel;
+
+  /// New password field hint
+  ///
+  /// In en, this message translates to:
+  /// **'Enter new password'**
+  String get enterNewPassword;
+
+  /// Confirm new password field hint
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enter new password'**
+  String get reenterNewPassword;
+
+  /// Update password action
+  ///
+  /// In en, this message translates to:
+  /// **'Update password'**
+  String get updatePassword;
+
+  /// Visible error when password update fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update password. Try again.'**
+  String get updatePasswordFailed;
+
+  /// Password updated confirmation title
+  ///
+  /// In en, this message translates to:
+  /// **'Password updated.'**
+  String get passwordUpdatedTitle;
+
+  /// Password updated confirmation subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with your new password.'**
+  String get passwordUpdatedSubtitle;
 }
 
 class _AppLocalizationsDelegate

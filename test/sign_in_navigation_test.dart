@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -5,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nasij/app/app.dart';
 import 'package:nasij/features/auth/password_recovery/screens/forgot_password_screen.dart';
+import 'package:nasij/features/auth/password_recovery/screens/new_password_screen.dart';
+import 'package:nasij/features/auth/password_recovery/screens/password_updated_screen.dart';
 import 'package:nasij/features/auth/password_recovery/screens/recovery_verify_code_screen.dart';
 import 'package:nasij/features/auth/registration/screens/account_ready_screen.dart';
 import 'package:nasij/features/auth/registration/screens/choose_role_screen.dart';
@@ -82,16 +85,48 @@ Future<void> _tapVisible(WidgetTester tester, Finder finder) async {
   await tester.pumpAndSettle();
 }
 
-Future<void> _openCreate(WidgetTester tester) async {
-  await tester.pumpWidget(NasijApp(splashCodecLoader: _fakeLoader));
+Future<void> _openCreate(
+  WidgetTester tester, {
+  Future<bool> Function(String)? passwordUpdateRequest,
+}) async {
+  await tester.pumpWidget(
+    NasijApp(
+      splashCodecLoader: _fakeLoader,
+      passwordUpdateRequest: passwordUpdateRequest,
+    ),
+  );
   await tester.pump();
   await _pumpToCreate(tester);
   expect(find.byType(CreateScreen), findsOneWidget);
 }
 
-Future<void> _openWelcome(WidgetTester tester) async {
-  await _openCreate(tester);
+Future<void> _openWelcome(
+  WidgetTester tester, {
+  Future<bool> Function(String)? passwordUpdateRequest,
+}) async {
+  await _openCreate(tester, passwordUpdateRequest: passwordUpdateRequest);
   await _tapVisible(tester, find.byKey(CreateScreen.skipKey));
+}
+
+Future<void> _openRecoveryNewPassword(
+  WidgetTester tester, {
+  Future<bool> Function(String)? passwordUpdateRequest,
+}) async {
+  await _openWelcome(tester, passwordUpdateRequest: passwordUpdateRequest);
+  await _tapVisible(tester, find.byKey(WelcomeScreen.signInKey));
+  await tester.enterText(
+    find.byKey(SignInScreen.emailKey),
+    'alex@example.com',
+  );
+  await _tapVisible(tester, find.byKey(SignInScreen.forgotPasswordKey));
+  await _tapVisible(tester, find.byKey(ForgotPasswordScreen.sendCodeKey));
+  await tester.enterText(
+    find.byKey(RecoveryVerifyCodeScreen.otpKey(0)),
+    '123456',
+  );
+  await tester.pump();
+  await _tapVisible(tester, find.byKey(RecoveryVerifyCodeScreen.verifyKey));
+  expect(find.byType(NewPasswordScreen), findsOneWidget);
 }
 
 Future<void> _openRegistrationName(WidgetTester tester) async {
@@ -548,6 +583,156 @@ void main() {
         findsNothing,
       );
       expect(find.byType(SignInScreen, skipOffstage: false), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'Sign in recovery verify opens New password only for a complete code',
+    (tester) async {
+      tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      await _openWelcome(tester);
+      await _tapVisible(tester, find.byKey(WelcomeScreen.signInKey));
+      await tester.enterText(
+        find.byKey(SignInScreen.emailKey),
+        'alex@example.com',
+      );
+      await _tapVisible(tester, find.byKey(SignInScreen.forgotPasswordKey));
+      await _tapVisible(tester, find.byKey(ForgotPasswordScreen.sendCodeKey));
+
+      expect(find.byType(RecoveryVerifyCodeScreen), findsOneWidget);
+      await _tapVisible(tester, find.byKey(RecoveryVerifyCodeScreen.verifyKey));
+      expect(find.byType(RecoveryVerifyCodeScreen), findsOneWidget);
+      expect(find.byType(NewPasswordScreen), findsNothing);
+
+      await tester.enterText(
+        find.byKey(RecoveryVerifyCodeScreen.otpKey(0)),
+        '123456',
+      );
+      await tester.pump();
+
+      await _tapVisible(tester, find.byKey(RecoveryVerifyCodeScreen.verifyKey));
+
+      expect(find.byType(NewPasswordScreen), findsOneWidget);
+      expect(find.byKey(NewPasswordScreen.updateKey), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'Recovery update opens Password updated once and Back to sign in clears flow',
+    (tester) async {
+      tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      final submissions = <String>[];
+      final gate = Completer<bool>();
+      await _openRecoveryNewPassword(
+        tester,
+        passwordUpdateRequest: (password) {
+          submissions.add(password);
+          return gate.future;
+        },
+      );
+
+      await tester.enterText(
+        find.byKey(NewPasswordScreen.passwordKey),
+        'new-pass',
+      );
+      await tester.enterText(
+        find.byKey(NewPasswordScreen.confirmPasswordKey),
+        'new-pass',
+      );
+      await _tapVisible(tester, find.byKey(NewPasswordScreen.updateKey));
+      await _tapVisible(tester, find.byKey(NewPasswordScreen.updateKey));
+      expect(submissions, ['new-pass']);
+
+      gate.complete(true);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(PasswordUpdatedScreen), findsOneWidget);
+      expect(
+        find.byKey(PasswordUpdatedScreen.backToSignInKey),
+        findsOneWidget,
+      );
+      await _tapVisible(
+        tester,
+        find.byKey(PasswordUpdatedScreen.backToSignInKey),
+      );
+
+      expect(find.byType(SignInScreen, skipOffstage: false), findsOneWidget);
+      expect(
+        find.byType(PasswordUpdatedScreen, skipOffstage: false),
+        findsNothing,
+      );
+      expect(
+        find.byType(NewPasswordScreen, skipOffstage: false),
+        findsNothing,
+      );
+      expect(
+        find.byType(RecoveryVerifyCodeScreen, skipOffstage: false),
+        findsNothing,
+      );
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(
+        find.byType(NewPasswordScreen, skipOffstage: false),
+        findsNothing,
+      );
+      expect(
+        find.byType(RecoveryVerifyCodeScreen, skipOffstage: false),
+        findsNothing,
+      );
+    },
+  );
+
+  testWidgets(
+    'Mismatched passwords and rejected update stay on Frame 15',
+    (tester) async {
+      tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      await _openRecoveryNewPassword(tester, passwordUpdateRequest: (_) async {
+        return false;
+      });
+
+      await tester.enterText(
+        find.byKey(NewPasswordScreen.passwordKey),
+        'new-pass',
+      );
+      await tester.enterText(
+        find.byKey(NewPasswordScreen.confirmPasswordKey),
+        'different',
+      );
+      await _tapVisible(tester, find.byKey(NewPasswordScreen.updateKey));
+      expect(find.text('Passwords do not match'), findsOneWidget);
+      expect(find.byType(PasswordUpdatedScreen), findsNothing);
+
+      await tester.enterText(
+        find.byKey(NewPasswordScreen.confirmPasswordKey),
+        'new-pass',
+      );
+      await _tapVisible(tester, find.byKey(NewPasswordScreen.updateKey));
+      expect(find.byKey(NewPasswordScreen.submitErrorKey), findsOneWidget);
+      expect(
+        find.text('Could not update password. Try again.'),
+        findsOneWidget,
+      );
+      expect(find.byType(PasswordUpdatedScreen), findsNothing);
+      expect(find.byType(NewPasswordScreen), findsOneWidget);
     },
   );
 }

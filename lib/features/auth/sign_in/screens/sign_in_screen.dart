@@ -75,8 +75,7 @@ class _SignInScreenState extends State<SignInScreen> {
 
   String? _validatePassword(String? value, AppLocalizations l10n) {
     if (!_submitted) return null;
-    if ((value ?? '').isEmpty) return l10n.passwordRequired;
-    return null;
+    return AuthValidators.password(value, l10n);
   }
 
   Future<void> _submit() async {

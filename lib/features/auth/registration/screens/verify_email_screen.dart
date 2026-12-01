@@ -47,9 +47,6 @@ class VerifyEmailScreen extends StatefulWidget {
 
   static Key otpKey(int index) => Key('verify-email-otp-$index');
 
-  static String formatCountdown(int seconds) =>
-      ResendCodeArea.formatCountdown(seconds);
-
   @override
   State<VerifyEmailScreen> createState() => _VerifyEmailScreenState();
 }

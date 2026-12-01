@@ -103,5 +103,15 @@
   "newToNasijCreateAccount": "جديد في NASIJ؟ أنشئ حسابًا",
   "passwordResetPill": "إعادة تعيين كلمة المرور",
   "recoveryVerifyTitle": "تحقق من بريدك الوارد.",
-  "verifyCodeAction": "تحقق من الرمز"
+  "verifyCodeAction": "تحقق من الرمز",
+  "newPasswordTitleLine1": "أنشئ كلمة مرور",
+  "newPasswordTitleLine2": "جديدة.",
+  "newPasswordLabel": "كلمة المرور الجديدة",
+  "confirmNewPasswordLabel": "تأكيد كلمة المرور الجديدة",
+  "enterNewPassword": "أدخل كلمة المرور الجديدة",
+  "reenterNewPassword": "أعد إدخال كلمة المرور الجديدة",
+  "updatePassword": "تحديث كلمة المرور",
+  "updatePasswordFailed": "تعذر تحديث كلمة المرور. حاول مرة أخرى.",
+  "passwordUpdatedTitle": "تم تحديث كلمة المرور.",
+  "passwordUpdatedSubtitle": "سجّل الدخول بكلمة المرور الجديدة."
 }

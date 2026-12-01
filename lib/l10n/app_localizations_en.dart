@@ -323,4 +323,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get verifyCodeAction => 'Verify code';
+
+  @override
+  String get newPasswordTitleLine1 => 'Create a new';
+
+  @override
+  String get newPasswordTitleLine2 => 'password.';
+
+  @override
+  String get newPasswordLabel => 'New password';
+
+  @override
+  String get confirmNewPasswordLabel => 'Confirm new password';
+
+  @override
+  String get enterNewPassword => 'Enter new password';
+
+  @override
+  String get reenterNewPassword => 'Re-enter new password';
+
+  @override
+  String get updatePassword => 'Update password';
+
+  @override
+  String get updatePasswordFailed => 'Could not update password. Try again.';
+
+  @override
+  String get passwordUpdatedTitle => 'Password updated.';
+
+  @override
+  String get passwordUpdatedSubtitle => 'Sign in with your new password.';
 }

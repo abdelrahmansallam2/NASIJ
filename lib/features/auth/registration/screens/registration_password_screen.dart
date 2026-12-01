@@ -4,7 +4,8 @@ import 'package:nasij/l10n/app_localizations.dart';
 import '../../../../shared/widgets/nasij_back_button.dart';
 import '../../../onboarding/widgets/nasij_background_glows.dart';
 import '../../../onboarding/widgets/nasij_header_logo.dart';
-import '../../widgets/auth_password_visibility_toggle.dart';
+import '../../validators/auth_validators.dart';
+import '../../widgets/auth_password_field.dart';
 import '../models/choose_role_option.dart';
 import '../models/registration_draft.dart';
 import '../widgets/registration_field_style.dart';
@@ -98,10 +99,7 @@ class _RegistrationPasswordScreenState
   }
 
   void _syncDraftFromFields() {
-    _draft = _draft.copyWith(
-      password: _passwordController.text,
-      acceptedTerms: _draft.acceptedTerms,
-    );
+    _draft = _draft.copyWith(password: _passwordController.text);
   }
 
   void _handleBack() {
@@ -147,25 +145,23 @@ class _RegistrationPasswordScreenState
 
   String? _validatePassword(String? value, AppLocalizations l10n) {
     if (!_submitted) return null;
-    if ((value ?? '').isEmpty) return l10n.passwordRequired;
-    return null;
+    return AuthValidators.password(value, l10n);
   }
 
   String? _validateConfirm(String? value, AppLocalizations l10n) {
     if (!_submitted) return null;
-    if ((value ?? '').isEmpty) return l10n.confirmPasswordRequired;
-    if (value != _passwordController.text) return l10n.passwordsDoNotMatch;
-    return null;
+    return AuthValidators.confirmPassword(
+      value,
+      _passwordController.text,
+      l10n,
+    );
   }
 
   void _submit() {
     setState(() => _submitted = true);
     final valid = _formKey.currentState?.validate() ?? false;
     if (!valid || !_draft.acceptedTerms) return;
-    final next = _draft.copyWith(
-      password: _passwordController.text,
-      acceptedTerms: true,
-    );
+    final next = _draft.copyWith(password: _passwordController.text);
     _draft = next;
     widget.onContinue?.call(next);
   }
@@ -204,16 +200,6 @@ class _RegistrationPasswordScreenState
         color: _green,
       ),
     );
-
-    InputDecoration fieldDecoration(String hint, Widget suffix) =>
-        RegistrationFieldStyle.decoration(
-          s: s,
-          hintText: hint,
-          fill: _bg,
-        ).copyWith(
-          suffixIcon: suffix,
-          suffixIconConstraints: BoxConstraints.tight(Size(48 * s, 48 * s)),
-        );
 
     final canvas = SizedBox(
       width: w,
@@ -394,36 +380,23 @@ class _RegistrationPasswordScreenState
                             SizedBox(height: 8 * s),
                             SizedBox(
                               width: 342 * s,
-                              child: TextFormField(
-                                key: RegistrationPasswordScreen.passwordKey,
+                              child: AuthPasswordField(
+                                fieldKey:
+                                    RegistrationPasswordScreen.passwordKey,
+                                toggleKey:
+                                    RegistrationPasswordScreen.showPasswordKey,
                                 controller: _passwordController,
                                 focusNode: _passwordFocus,
-                                obscureText: _obscurePassword,
-                                autofillHints: const [
-                                  AutofillHints.newPassword,
-                                ],
+                                scale: s,
+                                hintText: l10n.enterPassword,
+                                obscure: _obscurePassword,
+                                toggleTooltip: _obscurePassword
+                                    ? l10n.showPassword
+                                    : l10n.hidePassword,
+                                onToggle: () => setState(
+                                  () => _obscurePassword = !_obscurePassword,
+                                ),
                                 textInputAction: TextInputAction.next,
-                                cursorColor: RegistrationFieldStyle.labelGreen,
-                                style: RegistrationFieldStyle.textStyle(
-                                  s: s,
-                                  fill: _bg,
-                                ),
-                                decoration: fieldDecoration(
-                                  l10n.enterPassword,
-                                  AuthPasswordVisibilityToggle(
-                                    key: RegistrationPasswordScreen
-                                        .showPasswordKey,
-                                    scale: s,
-                                    obscure: _obscurePassword,
-                                    tooltip: _obscurePassword
-                                        ? l10n.showPassword
-                                        : l10n.hidePassword,
-                                    onPressed: () => setState(
-                                      () =>
-                                          _obscurePassword = !_obscurePassword,
-                                    ),
-                                  ),
-                                ),
                                 onFieldSubmitted: (_) =>
                                     _confirmFocus.requestFocus(),
                                 validator: (v) => _validatePassword(v, l10n),
@@ -434,37 +407,24 @@ class _RegistrationPasswordScreenState
                             SizedBox(height: 8 * s),
                             SizedBox(
                               width: 342 * s,
-                              child: TextFormField(
-                                key: RegistrationPasswordScreen
+                              child: AuthPasswordField(
+                                fieldKey: RegistrationPasswordScreen
                                     .confirmPasswordKey,
+                                toggleKey: RegistrationPasswordScreen
+                                    .showConfirmPasswordKey,
                                 controller: _confirmController,
                                 focusNode: _confirmFocus,
-                                obscureText: _obscureConfirm,
-                                autofillHints: const [
-                                  AutofillHints.newPassword,
-                                ],
+                                scale: s,
+                                hintText: l10n.enterConfirmPassword,
+                                obscure: _obscureConfirm,
+                                toggleTooltip: _obscureConfirm
+                                    ? l10n.showConfirmPassword
+                                    : l10n.hideConfirmPassword,
+                                onToggle: () => setState(
+                                  () => _obscureConfirm = !_obscureConfirm,
+                                ),
                                 textInputAction: TextInputAction.done,
                                 onFieldSubmitted: (_) => _submit(),
-                                cursorColor: RegistrationFieldStyle.labelGreen,
-                                style: RegistrationFieldStyle.textStyle(
-                                  s: s,
-                                  fill: _bg,
-                                ),
-                                decoration: fieldDecoration(
-                                  l10n.enterConfirmPassword,
-                                  AuthPasswordVisibilityToggle(
-                                    key: RegistrationPasswordScreen
-                                        .showConfirmPasswordKey,
-                                    scale: s,
-                                    obscure: _obscureConfirm,
-                                    tooltip: _obscureConfirm
-                                        ? l10n.showConfirmPassword
-                                        : l10n.hideConfirmPassword,
-                                    onPressed: () => setState(
-                                      () => _obscureConfirm = !_obscureConfirm,
-                                    ),
-                                  ),
-                                ),
                                 validator: (v) => _validateConfirm(v, l10n),
                               ),
                             ),

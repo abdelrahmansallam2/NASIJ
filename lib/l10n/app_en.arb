@@ -280,5 +280,45 @@
     "verifyCodeAction":  "Verify code",
     "@verifyCodeAction":  {
                               "description":  "Password recovery verify code action"
-                          }
+                          },
+    "newPasswordTitleLine1":  "Create a new",
+    "@newPasswordTitleLine1":  {
+                                   "description":  "New password screen title first line"
+                               },
+    "newPasswordTitleLine2":  "password.",
+    "@newPasswordTitleLine2":  {
+                                   "description":  "New password screen title second line"
+                               },
+    "newPasswordLabel":  "New password",
+    "@newPasswordLabel":  {
+                              "description":  "New password field label"
+                          },
+    "confirmNewPasswordLabel":  "Confirm new password",
+    "@confirmNewPasswordLabel":  {
+                                     "description":  "Confirm new password field label"
+                                 },
+    "enterNewPassword":  "Enter new password",
+    "@enterNewPassword":  {
+                              "description":  "New password field hint"
+                          },
+    "reenterNewPassword":  "Re-enter new password",
+    "@reenterNewPassword":  {
+                                "description":  "Confirm new password field hint"
+                            },
+    "updatePassword":  "Update password",
+    "@updatePassword":  {
+                            "description":  "Update password action"
+                        },
+    "updatePasswordFailed":  "Could not update password. Try again.",
+    "@updatePasswordFailed":  {
+                                  "description":  "Visible error when password update fails"
+                              },
+    "passwordUpdatedTitle":  "Password updated.",
+    "@passwordUpdatedTitle":  {
+                                  "description":  "Password updated confirmation title"
+                              },
+    "passwordUpdatedSubtitle":  "Sign in with your new password.",
+    "@passwordUpdatedSubtitle":  {
+                                     "description":  "Password updated confirmation subtitle"
+                                 }
 }

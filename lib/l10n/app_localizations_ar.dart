@@ -322,4 +322,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get verifyCodeAction => 'تحقق من الرمز';
+
+  @override
+  String get newPasswordTitleLine1 => 'أنشئ كلمة مرور';
+
+  @override
+  String get newPasswordTitleLine2 => 'جديدة.';
+
+  @override
+  String get newPasswordLabel => 'كلمة المرور الجديدة';
+
+  @override
+  String get confirmNewPasswordLabel => 'تأكيد كلمة المرور الجديدة';
+
+  @override
+  String get enterNewPassword => 'أدخل كلمة المرور الجديدة';
+
+  @override
+  String get reenterNewPassword => 'أعد إدخال كلمة المرور الجديدة';
+
+  @override
+  String get updatePassword => 'تحديث كلمة المرور';
+
+  @override
+  String get updatePasswordFailed => 'تعذر تحديث كلمة المرور. حاول مرة أخرى.';
+
+  @override
+  String get passwordUpdatedTitle => 'تم تحديث كلمة المرور.';
+
+  @override
+  String get passwordUpdatedSubtitle => 'سجّل الدخول بكلمة المرور الجديدة.';
 }
