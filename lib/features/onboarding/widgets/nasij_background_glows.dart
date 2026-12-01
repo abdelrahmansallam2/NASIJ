@@ -1,85 +1,60 @@
-import 'dart:ui';
-
 import 'package:flutter/widgets.dart';
 
-/// Shared background glows for NASIJ onboarding/auth intro screens.
-/// Reference viewport: 390 x 844.
 class NasijBackgroundGlows extends StatelessWidget {
-  const NasijBackgroundGlows({super.key});
+  const NasijBackgroundGlows({
+    super.key,
+    this.upperBounds = defaultUpperBounds,
+    this.lowerBounds = defaultLowerBounds,
+  });
 
   static const Key upperKey = Key('nasij-glow-upper');
   static const Key lowerKey = Key('nasij-glow-lower');
 
   static const double referenceWidth = 390;
-  static const double referenceHeight = 844;
-  static const double glowWidth = 194;
-  static const double glowHeight = 288;
-  static const double blurSigma = 47;
-  static const Color glowColor = Color(0x0F0C9A7A); // #0C9A7A @ 6%
+  static const String upperAsset = 'assets/images/nasij_glow_upper.png';
+  static const String lowerAsset = 'assets/images/nasij_glow_lower.png';
 
-  static const Rect upperBounds = Rect.fromLTWH(278, 70, glowWidth, glowHeight);
-  static const Rect lowerBounds = Rect.fromLTWH(
-    -66,
-    414,
-    glowWidth,
-    glowHeight,
-  );
+  static const Rect defaultUpperBounds = Rect.fromLTWH(186, 0, 204, 452);
+  static const Rect defaultLowerBounds = Rect.fromLTWH(0, 320, 222, 476);
+  static const Rect authUpperBounds = Rect.fromLTWH(226.52, 0.34, 204, 452);
+  static const Rect authLowerBounds = Rect.fromLTWH(-31.83, 320.34, 222, 476);
+
+  final Rect upperBounds;
+  final Rect lowerBounds;
 
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final w = constraints.maxWidth;
-        final s = w / referenceWidth;
-        final sigma = blurSigma * s;
-        final pad = sigma * 3;
+        final scale = constraints.maxWidth / referenceWidth;
 
         Widget glow({
           required Key key,
-          required double left,
-          required double top,
+          required Rect bounds,
+          required String asset,
         }) {
-          final gw = glowWidth * s;
-          final gh = glowHeight * s;
           return Positioned(
             key: key,
-            left: left - pad,
-            top: top - pad,
-            width: gw + pad * 2,
-            height: gh + pad * 2,
-            child: ClipRect(
-              child: ImageFiltered(
-                imageFilter: ImageFilter.blur(sigmaX: sigma, sigmaY: sigma),
-                child: Padding(
-                  padding: EdgeInsets.all(pad),
-                  child: const DecoratedBox(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.all(
-                        Radius.elliptical(glowWidth / 2, glowHeight / 2),
-                      ),
-                      color: glowColor,
-                    ),
-                  ),
-                ),
-              ),
-            ),
+            left: bounds.left * scale,
+            top: bounds.top * scale,
+            width: bounds.width * scale,
+            height: bounds.height * scale,
+            child: Image.asset(asset, fit: BoxFit.fill, gaplessPlayback: true),
           );
         }
 
-        return ClipRect(
-          child: Stack(
-            children: [
-              glow(
-                key: upperKey,
-                left: upperBounds.left * s,
-                top: upperBounds.top * s,
+        return ExcludeSemantics(
+          excluding: true,
+          child: IgnorePointer(
+            ignoring: true,
+            child: ClipRect(
+              child: Stack(
+                children: [
+                  glow(key: upperKey, bounds: upperBounds, asset: upperAsset),
+                  glow(key: lowerKey, bounds: lowerBounds, asset: lowerAsset),
+                ],
               ),
-              glow(
-                key: lowerKey,
-                left: lowerBounds.left * s,
-                top: lowerBounds.top * s,
-              ),
-            ],
+            ),
           ),
         );
       },

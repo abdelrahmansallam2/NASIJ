@@ -181,5 +181,72 @@
     "emailAddress":  "Email address",
     "enterEmailAddress":  "Enter your email address",
     "mobileNumber":  "Mobile number",
-    "enterMobileNumber":  "Enter your mobile number"
+    "enterMobileNumber":  "Enter your mobile number",
+    "registrationStep3Of3":  "Step 3 of 3",
+    "createPasswordTitle":  "Create a password.",
+    "createPasswordSubtitle":  "Use a strong, unique password.",
+    "passwordLabel":  "Password",
+    "enterPassword":  "Enter your password",
+    "confirmPasswordLabel":  "Confirm password",
+    "enterConfirmPassword":  "Re-enter your password",
+    "showPassword":  "Show password",
+    "hidePassword":  "Hide password",
+    "showConfirmPassword":  "Show confirm password",
+    "hideConfirmPassword":  "Hide confirm password",
+    "iAgreeTo":  "I agree to the",
+    "termsOfService":  "Terms of Service",
+    "andTerms":  "and",
+    "privacyPolicy":  "Privacy Policy",
+    "passwordRequired":  "Password is required",
+    "confirmPasswordRequired":  "Confirm password is required",
+    "passwordsDoNotMatch":  "Passwords do not match",
+    "termsRequired":  "Please accept the Terms of Service and Privacy Policy",
+    "verifyEmailTitle":  "Verify your email.",
+    "verifyEmailSubtitleLine1":  "Enter the six-digit code sent",
+    "verifyEmailSubtitleLine2":  "to your email.",
+    "editEmail":  "Edit",
+    "verifyEmailAction":  "Verify email",
+    "resendCodeIn":  "Resend code in {seconds}",
+    "@resendCodeIn":  {
+                           "description":  "Resend countdown label",
+                           "placeholders":  {
+                                                 "seconds":  {
+                                                                 "type":  "String",
+                                                                 "description":  "Remaining time in mm:ss format"
+                                                             }
+                                             }
+                       },
+    "resendCode":  "Resend code",
+    "accountReadyTitleLine1":  "Your account",
+    "@accountReadyTitleLine1":  {
+                                    "description":  "Account ready title first line"
+                                },
+    "accountReadyTitleLine2":  "is ready.",
+    "@accountReadyTitleLine2":  {
+                                    "description":  "Account ready title second line"
+                                },
+    "accountReadySubtitle":  "Let your next creation begin.",
+    "@accountReadySubtitle":  {
+                                  "description":  "Account ready subtitle"
+                              },
+    "goToHome":  "Go to home",
+    "@goToHome":  {
+                      "description":  "Go to home action"
+                  },
+    "signInTitle":  "Welcome back.",
+    "@signInTitle":  {
+                         "description":  "Sign in screen title"
+                     },
+    "signInSubtitle":  "Pick up where your ideas left off.",
+    "@signInSubtitle":  {
+                            "description":  "Sign in screen subtitle"
+                        },
+    "forgotPassword":  "Forgot password?",
+    "@forgotPassword":  {
+                            "description":  "Forgot password action"
+                        },
+    "newToNasijCreateAccount":  "New to NASIJ? Create account",
+    "@newToNasijCreateAccount":  {
+                                     "description":  "Sign in screen create account prompt"
+                                 }
 }

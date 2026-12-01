@@ -8,6 +8,8 @@ class RegistrationDraft {
     this.email = '',
     this.callingCode = '+20',
     this.mobileNumber = '',
+    this.password = '',
+    this.acceptedTerms = false,
   });
 
   final ChooseRoleOption role;
@@ -16,6 +18,8 @@ class RegistrationDraft {
   final String email;
   final String callingCode;
   final String mobileNumber;
+  final String password;
+  final bool acceptedTerms;
 
   RegistrationDraft copyWith({
     ChooseRoleOption? role,
@@ -24,6 +28,8 @@ class RegistrationDraft {
     String? email,
     String? callingCode,
     String? mobileNumber,
+    String? password,
+    bool? acceptedTerms,
   }) {
     return RegistrationDraft(
       role: role ?? this.role,
@@ -32,6 +38,8 @@ class RegistrationDraft {
       email: email ?? this.email,
       callingCode: callingCode ?? this.callingCode,
       mobileNumber: mobileNumber ?? this.mobileNumber,
+      password: password ?? this.password,
+      acceptedTerms: acceptedTerms ?? this.acceptedTerms,
     );
   }
 }

@@ -194,4 +194,109 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get enterMobileNumber => 'Enter your mobile number';
+
+  @override
+  String get registrationStep3Of3 => 'Step 3 of 3';
+
+  @override
+  String get createPasswordTitle => 'Create a password.';
+
+  @override
+  String get createPasswordSubtitle => 'Use a strong, unique password.';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get enterPassword => 'Enter your password';
+
+  @override
+  String get confirmPasswordLabel => 'Confirm password';
+
+  @override
+  String get enterConfirmPassword => 'Re-enter your password';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get showConfirmPassword => 'Show confirm password';
+
+  @override
+  String get hideConfirmPassword => 'Hide confirm password';
+
+  @override
+  String get iAgreeTo => 'I agree to the';
+
+  @override
+  String get termsOfService => 'Terms of Service';
+
+  @override
+  String get andTerms => 'and';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get passwordRequired => 'Password is required';
+
+  @override
+  String get confirmPasswordRequired => 'Confirm password is required';
+
+  @override
+  String get passwordsDoNotMatch => 'Passwords do not match';
+
+  @override
+  String get termsRequired =>
+      'Please accept the Terms of Service and Privacy Policy';
+
+  @override
+  String get verifyEmailTitle => 'Verify your email.';
+
+  @override
+  String get verifyEmailSubtitleLine1 => 'Enter the six-digit code sent';
+
+  @override
+  String get verifyEmailSubtitleLine2 => 'to your email.';
+
+  @override
+  String get editEmail => 'Edit';
+
+  @override
+  String get verifyEmailAction => 'Verify email';
+
+  @override
+  String resendCodeIn(String seconds) {
+    return 'Resend code in $seconds';
+  }
+
+  @override
+  String get resendCode => 'Resend code';
+
+  @override
+  String get accountReadyTitleLine1 => 'Your account';
+
+  @override
+  String get accountReadyTitleLine2 => 'is ready.';
+
+  @override
+  String get accountReadySubtitle => 'Let your next creation begin.';
+
+  @override
+  String get goToHome => 'Go to home';
+
+  @override
+  String get signInTitle => 'Welcome back.';
+
+  @override
+  String get signInSubtitle => 'Pick up where your ideas left off.';
+
+  @override
+  String get forgotPassword => 'Forgot password?';
+
+  @override
+  String get newToNasijCreateAccount => 'New to NASIJ? Create account';
 }

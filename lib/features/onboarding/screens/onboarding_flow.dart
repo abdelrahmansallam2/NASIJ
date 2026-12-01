@@ -4,9 +4,13 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:nasij/features/auth/registration/models/choose_role_option.dart';
 import 'package:nasij/features/auth/registration/models/registration_draft.dart';
+import 'package:nasij/features/auth/registration/screens/account_ready_screen.dart';
 import 'package:nasij/features/auth/registration/screens/choose_role_screen.dart';
 import 'package:nasij/features/auth/registration/screens/registration_contact_screen.dart';
 import 'package:nasij/features/auth/registration/screens/registration_name_screen.dart';
+import 'package:nasij/features/auth/registration/screens/registration_password_screen.dart';
+import 'package:nasij/features/auth/registration/screens/verify_email_screen.dart';
+import 'package:nasij/features/auth/sign_in/screens/sign_in_screen.dart';
 import 'package:nasij/features/onboarding/screens/create_screen.dart';
 import 'package:nasij/features/onboarding/screens/preview_screen.dart';
 import 'package:nasij/features/onboarding/screens/splash_screen.dart';
@@ -34,6 +38,23 @@ class OnboardingFlow extends StatefulWidget {
   static const Key registrationContactKey = Key(
     'onboarding-registration-contact',
   );
+  @visibleForTesting
+  static const Key registrationPasswordKey = Key(
+    'onboarding-registration-password',
+  );
+  @visibleForTesting
+  static const Key registrationVerifyEmailKey = Key(
+    'onboarding-registration-verify-email',
+  );
+  @visibleForTesting
+  static const Key registrationAccountReadyKey = Key(
+    'onboarding-registration-account-ready',
+  );
+  @visibleForTesting
+  static const Key signInKey = Key('onboarding-sign-in');
+
+  static const String welcomeRouteName = 'onboarding/welcome';
+  static const String signInRouteName = 'auth/sign-in';
 
   @override
   State<OnboardingFlow> createState() => _OnboardingFlowState();
@@ -45,22 +66,57 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
   RegistrationDraft _registrationDraft = const RegistrationDraft(
     role: ChooseRoleOption.customer,
   );
+  bool _signInOpenedFromRegistration = false;
 
   void _handleSplashFinished() {
     if (!mounted || _showCreate) return;
     setState(() => _showCreate = true);
   }
 
-  void _pushOnce(Widget page) {
+  void _pushOnce(Widget page, {String? routeName}) {
     if (_navigating) return;
     _navigating = true;
-    Navigator.of(context).push<void>(MaterialPageRoute(builder: (_) => page));
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        settings: RouteSettings(name: routeName),
+        builder: (_) => page,
+      ),
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _navigating = false;
     });
   }
 
+  void _openSignIn({RegistrationDraft? draft}) {
+    if (draft != null) _registrationDraft = draft;
+    _signInOpenedFromRegistration = draft != null;
+    _pushOnce(
+      SignInScreen(
+        key: OnboardingFlow.signInKey,
+        onSignIn: null, // TODO(api): Connect the real sign-in request.
+        onForgotPassword: null, // TODO(api): Open password recovery.
+        onCreateAccount: _openChooseRoleFromSignIn,
+      ),
+      routeName: OnboardingFlow.signInRouteName,
+    );
+  }
+
+  void _openChooseRoleFromSignIn() {
+    final navigator = Navigator.of(context);
+    if (_signInOpenedFromRegistration) {
+      navigator.popUntil(
+        (route) =>
+            route.isFirst ||
+            route.settings.name == OnboardingFlow.welcomeRouteName,
+      );
+    } else {
+      navigator.pop();
+    }
+    _openChooseRole();
+  }
+
   void _openChooseRole() {
+    _signInOpenedFromRegistration = false;
     _pushOnce(
       ChooseRoleScreen(
         key: OnboardingFlow.chooseRoleKey,
@@ -74,8 +130,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
                 initialDraft: _registrationDraft,
                 onBack: () => Navigator.of(context).pop(),
                 onContinue: _openContact,
-                onSignIn:
-                    null, // Missing exact route: sign-in screen/route not present.
+                onSignIn: (draft) => _openSignIn(draft: draft),
               ),
             ),
           );
@@ -98,15 +153,90 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
           _registrationDraft = contactDraft;
           Navigator.of(context).pop();
         },
-        onContinue: (contactDraft) {
-          _registrationDraft = contactDraft;
-          // Missing exact route/screen in lib: registration step 3 (password),
-          // planned lib/features/auth/registration/screens/registration_password_screen.dart (Frame 09).
-        },
-        onSignIn:
-            null, // Missing exact route: sign-in screen/route not present.
+        onContinue: _openPassword,
+        onSignIn: (draft) => _openSignIn(draft: draft),
       ),
     );
+  }
+
+  void _openPassword(RegistrationDraft draft) {
+    _registrationDraft = draft;
+    _pushOnce(
+      RegistrationPasswordScreen(
+        key: OnboardingFlow.registrationPasswordKey,
+        initialDraft: _registrationDraft,
+        onBack: (passwordDraft) {
+          _registrationDraft = passwordDraft;
+          Navigator.of(context).pop();
+        },
+        onContinue: _openVerifyEmail,
+        onSignIn: (draft) => _openSignIn(draft: draft),
+      ),
+    );
+  }
+
+  void _openVerifyEmail(RegistrationDraft draft) {
+    _registrationDraft = draft;
+    _pushOnce(
+      VerifyEmailScreen(
+        key: OnboardingFlow.registrationVerifyEmailKey,
+        initialDraft: _registrationDraft,
+        onBack: (verifyDraft) {
+          _registrationDraft = verifyDraft;
+          Navigator.of(context).pop();
+        },
+        onEditEmail: (verifyDraft) {
+          _registrationDraft = verifyDraft;
+          Navigator.of(context).pop();
+          Navigator.of(context).pop();
+        },
+        onVerified: (_) => _openAccountReady(_registrationDraft),
+      ),
+    );
+  }
+
+  void _openAccountReady(RegistrationDraft draft) {
+    _registrationDraft = draft;
+    _pushOnce(
+      AccountReadyScreen(
+        key: OnboardingFlow.registrationAccountReadyKey,
+        onContinue: _openSignInAfterRegistration,
+      ),
+    );
+  }
+
+  void _openSignInAfterRegistration() {
+    if (_navigating) return;
+    _navigating = true;
+    _registrationDraft = const RegistrationDraft(
+      role: ChooseRoleOption.customer,
+    );
+    _signInOpenedFromRegistration = false;
+    // TODO(home-auth): Revisit this temporary Sign in destination once Home
+    // and real authentication are available.
+    Navigator.of(context).pushAndRemoveUntil<void>(
+      MaterialPageRoute(
+        settings: const RouteSettings(name: OnboardingFlow.signInRouteName),
+        builder: (_) => SignInScreen(
+          key: OnboardingFlow.signInKey,
+          onSignIn: null, // TODO(api): Connect the real sign-in request.
+          onForgotPassword: null, // TODO(api): Open password recovery.
+          onCreateAccount: _openFreshRegistrationFromSignIn,
+        ),
+      ),
+      (route) => route.isFirst,
+    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _navigating = false;
+    });
+  }
+
+  void _openFreshRegistrationFromSignIn() {
+    if (_navigating) return;
+    _registrationDraft = const RegistrationDraft(
+      role: ChooseRoleOption.customer,
+    );
+    _openChooseRole();
   }
 
   void _openWelcome() {
@@ -114,8 +244,9 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
       WelcomeScreen(
         key: OnboardingFlow.welcomeKey,
         onCreateAccount: _openChooseRole,
-        // onSignIn: no approved sign-in route/screen in lib
+        onSignIn: () => _openSignIn(),
       ),
+      routeName: OnboardingFlow.welcomeRouteName,
     );
   }
 
@@ -125,7 +256,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         key: OnboardingFlow.previewKey,
         onContinue: _openTogether,
         onSkip: _openWelcome,
-        onSignIn: null, // no approved sign-in destination
+        onSignIn: () => _openSignIn(),
       ),
     );
   }
@@ -136,7 +267,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         key: OnboardingFlow.togetherKey,
         onContinue: _openWelcome,
         onSkip: _openWelcome,
-        onSignIn: null, // no approved sign-in destination
+        onSignIn: () => _openSignIn(),
       ),
     );
   }
@@ -148,7 +279,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         key: OnboardingFlow.createKey,
         onContinue: _openPreview,
         onSkip: _openWelcome,
-        onSignIn: null, // no approved sign-in destination
+        onSignIn: () => _openSignIn(),
       );
     }
     return SplashScreen(

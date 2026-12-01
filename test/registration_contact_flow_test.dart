@@ -10,6 +10,7 @@ import 'package:nasij/features/auth/registration/models/registration_draft.dart'
 import 'package:nasij/features/auth/registration/screens/choose_role_screen.dart';
 import 'package:nasij/features/auth/registration/screens/registration_contact_screen.dart';
 import 'package:nasij/features/auth/registration/screens/registration_name_screen.dart';
+import 'package:nasij/features/auth/registration/screens/registration_password_screen.dart';
 import 'package:nasij/features/onboarding/screens/create_screen.dart';
 import 'package:nasij/features/onboarding/screens/welcome_screen.dart';
 
@@ -259,9 +260,7 @@ void main() {
         tester,
         find.byKey(RegistrationContactScreen.continueKey),
       );
-      // Frame 09 not implemented: successful submit should call onContinue/callback path;
-      // in flow this currently stores draft and stays on contact (no route).
-      expect(find.byType(RegistrationContactScreen), findsOneWidget);
+      expect(find.byType(RegistrationPasswordScreen), findsOneWidget);
       expect(find.text('Enter a valid email address'), findsNothing);
       expect(find.text('Enter a valid mobile number'), findsNothing);
     },
@@ -277,7 +276,11 @@ void main() {
         tester.view.resetDevicePixelRatio();
       });
 
-      Future<void> run(Locale locale, String emailError, String mobileError) async {
+      Future<void> run(
+        Locale locale,
+        String emailError,
+        String mobileError,
+      ) async {
         await tester.pumpWidget(
           MaterialApp(
             locale: locale,
@@ -295,27 +298,59 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        await tester.enterText(find.byKey(RegistrationContactScreen.emailKey), 'bad-email');
-        await tester.enterText(find.byKey(RegistrationContactScreen.mobileKey), '123');
-        await _tapVisible(tester, find.byKey(RegistrationContactScreen.continueKey));
+        await tester.enterText(
+          find.byKey(RegistrationContactScreen.emailKey),
+          'bad-email',
+        );
+        await tester.enterText(
+          find.byKey(RegistrationContactScreen.mobileKey),
+          '123',
+        );
+        await _tapVisible(
+          tester,
+          find.byKey(RegistrationContactScreen.continueKey),
+        );
 
         expect(find.text(emailError), findsOneWidget);
         expect(find.text(mobileError), findsOneWidget);
-        final helper = tester.getRect(find.byKey(RegistrationContactScreen.helperTextKey));
+        final helper = tester.getRect(
+          find.byKey(RegistrationContactScreen.helperTextKey),
+        );
         final mobileErr = tester.getRect(find.text(mobileError).last);
         expect(helper.top, greaterThan(mobileErr.bottom));
 
-        await tester.enterText(find.byKey(RegistrationContactScreen.emailKey), 'ok@example.com');
-        await _tapVisible(tester, find.byKey(RegistrationContactScreen.continueKey));
+        await tester.enterText(
+          find.byKey(RegistrationContactScreen.emailKey),
+          'ok@example.com',
+        );
+        await _tapVisible(
+          tester,
+          find.byKey(RegistrationContactScreen.continueKey),
+        );
         expect(find.text(emailError), findsNothing);
         expect(find.text(mobileError), findsOneWidget);
-        final helperAfterEmailFix = tester.getRect(find.byKey(RegistrationContactScreen.helperTextKey));
-        final mobileErrAfterEmailFix = tester.getRect(find.text(mobileError).last);
-        expect(helperAfterEmailFix.top, greaterThan(mobileErrAfterEmailFix.bottom));
+        final helperAfterEmailFix = tester.getRect(
+          find.byKey(RegistrationContactScreen.helperTextKey),
+        );
+        final mobileErrAfterEmailFix = tester.getRect(
+          find.text(mobileError).last,
+        );
+        expect(
+          helperAfterEmailFix.top,
+          greaterThan(mobileErrAfterEmailFix.bottom),
+        );
       }
 
-      await run(const Locale('en'), 'Enter a valid email address', 'Enter a valid mobile number');
-      await run(const Locale('ar'), 'أدخل بريدًا إلكترونيًا صالحًا', 'أدخل رقم جوال صالحًا');
+      await run(
+        const Locale('en'),
+        'Enter a valid email address',
+        'Enter a valid mobile number',
+      );
+      await run(
+        const Locale('ar'),
+        'أدخل بريدًا إلكترونيًا صالحًا',
+        'أدخل رقم جوال صالحًا',
+      );
     },
   );
 }

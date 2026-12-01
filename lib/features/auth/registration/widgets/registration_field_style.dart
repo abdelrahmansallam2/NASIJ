@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nasij/shared/styles/nasij_text_styles.dart';
 
 class RegistrationFieldStyle {
   static const Color background = Color(0xFFF7F5F0);
@@ -15,10 +16,8 @@ class RegistrationFieldStyle {
 
   static TextStyle textStyle({required double s, required Color fill}) {
     final color = foregroundFor(fill);
-    return TextStyle(
-      fontFamily: 'Inter',
+    return NasijTextStyles.inter(
       fontSize: 16 * s,
-      fontWeight: FontWeight.w400,
       height: 24 / 16,
       color: color,
     );
@@ -39,10 +38,8 @@ class RegistrationFieldStyle {
     );
     return InputDecoration(
       hintText: hintText,
-      hintStyle: TextStyle(
-        fontFamily: 'Inter',
+      hintStyle: NasijTextStyles.inter(
         fontSize: 16 * s,
-        fontWeight: FontWeight.w400,
         height: 24 / 16,
         color: hint,
       ),
@@ -63,8 +60,7 @@ class RegistrationFieldStyle {
         borderRadius: BorderRadius.circular(12 * s),
         borderSide: BorderSide(color: error, width: 1.5 * s),
       ),
-      errorStyle: TextStyle(
-        fontFamily: 'Inter',
+      errorStyle: NasijTextStyles.inter(
         fontSize: 12 * s,
         height: 16 / 12,
         color: error,
