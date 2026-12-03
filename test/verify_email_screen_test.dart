@@ -18,6 +18,8 @@ Future<void> _pumpScreen(
   Size size = const Size(390, 844),
   double bottomInset = 0,
   ValueChanged<String>? onVerified,
+  Future<bool> Function(String)? onVerifyRequest,
+  Future<bool> Function()? onResendRequest,
 }) {
   return tester.pumpWidget(
     MaterialApp(
@@ -35,6 +37,8 @@ Future<void> _pumpScreen(
           initialDraft: draft,
           controller: controller,
           onVerified: onVerified,
+          onVerifyRequest: onVerifyRequest,
+          onResendRequest: onResendRequest,
         ),
       ),
     ),
@@ -214,7 +218,10 @@ void main() {
   ) async {
     _setViewport(tester, const Size(390, 844));
     final verified = <String>[];
-    final controller = VerifyEmailController(onVerified: verified.add);
+    final controller = VerifyEmailController(
+      verifyRequest: (_) async => true,
+      onVerified: verified.add,
+    );
     addTearDown(controller.dispose);
     await _pumpScreen(tester, controller: controller, onVerified: verified.add);
     await tester.pump();
@@ -255,7 +262,10 @@ void main() {
     tester,
   ) async {
     _setViewport(tester, const Size(390, 844));
-    final controller = VerifyEmailController(resendSeconds: 1);
+    final controller = VerifyEmailController(
+      resendSeconds: 1,
+      resendRequest: () async => true,
+    );
     addTearDown(controller.dispose);
     await _pumpScreen(tester, controller: controller);
     await tester.pump();
@@ -308,5 +318,31 @@ void main() {
     expect(button.top, greaterThanOrEqualTo(-2));
     expect(button.bottom, lessThanOrEqualTo(size.height + 2));
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Arabic RTL keeps OTP wire order and leading zeros', (
+    tester,
+  ) async {
+    _setViewport(tester, const Size(390, 844));
+    String? submittedCode;
+    await _pumpScreen(
+      tester,
+      locale: const Locale('ar'),
+      onVerified: (code) => submittedCode = code,
+      onVerifyRequest: (_) async => true,
+    );
+    await tester.enterText(find.byKey(VerifyEmailScreen.otpKey(0)), '000042');
+    await tester.pump();
+
+    expect(
+      Directionality.of(
+        tester.element(find.byKey(VerifyEmailScreen.otpKey(0))),
+      ),
+      TextDirection.ltr,
+    );
+    await tester.tap(find.byKey(VerifyEmailScreen.verifyKey));
+    await tester.pumpAndSettle();
+
+    expect(submittedCode, '000042');
   });
 }

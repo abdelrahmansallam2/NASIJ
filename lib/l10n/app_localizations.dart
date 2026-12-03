@@ -206,6 +206,12 @@ abstract class AppLocalizations {
   /// **'makers in one place.'**
   String get togetherDescriptionLine2;
 
+  /// Administrator role badge
+  ///
+  /// In en, this message translates to:
+  /// **'Administrator'**
+  String get roleAdmin;
+
   /// Customer role badge
   ///
   /// In en, this message translates to:
@@ -295,6 +301,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bring your ideas\nto life.'**
   String get roleCardCustomerDescription;
+
+  /// No description provided for @customerTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer type'**
+  String get customerTypeLabel;
+
+  /// No description provided for @customerTypeIndividual.
+  ///
+  /// In en, this message translates to:
+  /// **'Individual'**
+  String get customerTypeIndividual;
+
+  /// No description provided for @customerTypeBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get customerTypeBusiness;
 
   /// No description provided for @roleCardDesignerTitle.
   ///
@@ -584,6 +608,330 @@ abstract class AppLocalizations {
   /// **'Please accept the Terms of Service and Privacy Policy'**
   String get termsRequired;
 
+  /// No description provided for @registrationConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with these details already exists. Check your details or sign in.'**
+  String get registrationConflict;
+
+  /// No description provided for @registrationEmailConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is already registered. Sign in or use a different email address.'**
+  String get registrationEmailConflict;
+
+  /// No description provided for @registrationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t create your account. Please try again.'**
+  String get registrationFailed;
+
+  /// No description provided for @registrationCustomerTypeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Individual or Business to continue as a customer.'**
+  String get registrationCustomerTypeRequired;
+
+  /// No description provided for @reviewCustomerType.
+  ///
+  /// In en, this message translates to:
+  /// **'Review customer type'**
+  String get reviewCustomerType;
+
+  /// No description provided for @registrationTimedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration took too long. Check your connection and try again.'**
+  String get registrationTimedOut;
+
+  /// No description provided for @registrationResponseInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t read the registration response. You can try again.'**
+  String get registrationResponseInvalid;
+
+  /// No description provided for @registrationNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Name is too long. Use 100 characters or fewer.'**
+  String get registrationNameTooLong;
+
+  /// No description provided for @registrationPhoneConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This mobile number is already registered. Sign in or use a different number.'**
+  String get registrationPhoneConflict;
+
+  /// No description provided for @registrationUnauthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session expired. Sign in and try again.'**
+  String get registrationUnauthorized;
+
+  /// No description provided for @registrationServerError.
+  ///
+  /// In en, this message translates to:
+  /// **'The server couldn\'t create your account. Please try again.'**
+  String get registrationServerError;
+
+  /// No description provided for @registrationNetworkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t connect. Check your connection and try again.'**
+  String get registrationNetworkFailed;
+
+  /// No description provided for @reviewDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Review your details'**
+  String get reviewDetails;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters.'**
+  String get passwordTooShort;
+
+  /// No description provided for @passwordTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be 128 characters or fewer.'**
+  String get passwordTooLong;
+
+  /// No description provided for @passwordNeedsUppercase.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must include an uppercase letter.'**
+  String get passwordNeedsUppercase;
+
+  /// No description provided for @passwordNeedsLowercase.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must include a lowercase letter.'**
+  String get passwordNeedsLowercase;
+
+  /// No description provided for @passwordNeedsDigit.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must include a number.'**
+  String get passwordNeedsDigit;
+
+  /// No description provided for @passwordNeedsSpecial.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must include a special character.'**
+  String get passwordNeedsSpecial;
+
+  /// No description provided for @passwordRequirements.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a password with at least 8 characters, upper and lower case letters, a number, and a special character.'**
+  String get passwordRequirements;
+
+  /// No description provided for @designerDetailsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Designer details'**
+  String get designerDetailsSection;
+
+  /// No description provided for @specializationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Specialization'**
+  String get specializationLabel;
+
+  /// No description provided for @enterSpecialization.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Fashion design'**
+  String get enterSpecialization;
+
+  /// No description provided for @specializationRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Specialization is required.'**
+  String get specializationRequired;
+
+  /// No description provided for @specializationTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Specialization must be 150 characters or fewer.'**
+  String get specializationTooLong;
+
+  /// No description provided for @bioLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Bio (optional)'**
+  String get bioLabel;
+
+  /// No description provided for @enterBio.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell clients about your work'**
+  String get enterBio;
+
+  /// No description provided for @bioTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Bio must be 2000 characters or fewer.'**
+  String get bioTooLong;
+
+  /// No description provided for @experienceYearsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Years of experience'**
+  String get experienceYearsLabel;
+
+  /// No description provided for @enterExperienceYears.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 3'**
+  String get enterExperienceYears;
+
+  /// No description provided for @experienceYearsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Years of experience is required.'**
+  String get experienceYearsRequired;
+
+  /// No description provided for @experienceYearsInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter years of experience as a whole number of 0 or more.'**
+  String get experienceYearsInvalid;
+
+  /// No description provided for @factoryDetailsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Factory details'**
+  String get factoryDetailsSection;
+
+  /// No description provided for @factoryNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Factory / business name'**
+  String get factoryNameLabel;
+
+  /// No description provided for @enterFactoryName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your factory or business name'**
+  String get enterFactoryName;
+
+  /// No description provided for @factoryNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Factory name is required.'**
+  String get factoryNameRequired;
+
+  /// No description provided for @factoryNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Factory name must be 150 characters or fewer.'**
+  String get factoryNameTooLong;
+
+  /// No description provided for @countryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get countryLabel;
+
+  /// No description provided for @enterCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your country'**
+  String get enterCountry;
+
+  /// No description provided for @countryRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Country is required.'**
+  String get countryRequired;
+
+  /// No description provided for @countryTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Country must be 100 characters or fewer.'**
+  String get countryTooLong;
+
+  /// No description provided for @cityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get cityLabel;
+
+  /// No description provided for @enterCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your city'**
+  String get enterCity;
+
+  /// No description provided for @cityRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'City is required.'**
+  String get cityRequired;
+
+  /// No description provided for @cityTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'City must be 100 characters or fewer.'**
+  String get cityTooLong;
+
+  /// No description provided for @addressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Address (optional)'**
+  String get addressLabel;
+
+  /// No description provided for @enterAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your factory address'**
+  String get enterAddress;
+
+  /// No description provided for @addressTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Address must be 300 characters or fewer.'**
+  String get addressTooLong;
+
+  /// No description provided for @productionCapacityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly production capacity'**
+  String get productionCapacityLabel;
+
+  /// No description provided for @enterProductionCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 500'**
+  String get enterProductionCapacity;
+
+  /// No description provided for @productionCapacityRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly production capacity is required.'**
+  String get productionCapacityRequired;
+
+  /// No description provided for @productionCapacityInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter monthly capacity as a whole number of 0 or more.'**
+  String get productionCapacityInvalid;
+
+  /// No description provided for @dashboardProfileLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your profile…'**
+  String get dashboardProfileLoading;
+
+  /// No description provided for @dashboardRefreshProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh profile'**
+  String get dashboardRefreshProfile;
+
   /// No description provided for @verifyEmailTitle.
   ///
   /// In en, this message translates to:
@@ -662,17 +1010,287 @@ abstract class AppLocalizations {
   /// **'Pick up where your ideas left off.'**
   String get signInSubtitle;
 
+  /// No description provided for @signInFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t sign you in. Please try again.'**
+  String get signInFailed;
+
+  /// No description provided for @invalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'The email or password is incorrect.'**
+  String get invalidCredentials;
+
+  /// No description provided for @signInTimedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in timed out. Please try again.'**
+  String get signInTimedOut;
+
+  /// No description provided for @signInNetworkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t connect. Check your connection and try again.'**
+  String get signInNetworkFailed;
+
+  /// No description provided for @signInResponseInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t verify the sign-in response. Please try again.'**
+  String get signInResponseInvalid;
+
+  /// Sign in error when the account email is not verified
+  ///
+  /// In en, this message translates to:
+  /// **'Your email address isn\'t verified yet. Check your inbox for the verification code.'**
+  String get signInEmailNotVerified;
+
+  /// Action to resend the email verification code
+  ///
+  /// In en, this message translates to:
+  /// **'Resend verification code'**
+  String get resendVerificationCode;
+
+  /// No description provided for @verifyEmailFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t verify your email. Check the code and try again.'**
+  String get verifyEmailFailed;
+
+  /// No description provided for @verifyEmailTimedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Email verification timed out. Please try again.'**
+  String get verifyEmailTimedOut;
+
+  /// No description provided for @verifyEmailNetworkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t connect. Check your connection and try again.'**
+  String get verifyEmailNetworkFailed;
+
+  /// No description provided for @verifyEmailResponseInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t verify the response. Please try again.'**
+  String get verifyEmailResponseInvalid;
+
+  /// No description provided for @resendVerificationAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification email sent.'**
+  String get resendVerificationAccepted;
+
+  /// No description provided for @resendVerificationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t resend the verification code. Please try again.'**
+  String get resendVerificationFailed;
+
   /// Forgot password action
   ///
   /// In en, this message translates to:
   /// **'Forgot password?'**
   String get forgotPassword;
 
+  /// Forgot password screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Reset your password.'**
+  String get forgotPasswordTitle;
+
+  /// Forgot password subtitle first line
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the email linked'**
+  String get forgotPasswordSubtitleLine1;
+
+  /// Forgot password subtitle second line
+  ///
+  /// In en, this message translates to:
+  /// **'to your account.'**
+  String get forgotPasswordSubtitleLine2;
+
+  /// Forgot password send code action
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get sendCode;
+
+  /// Forgot password back action
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get backToSignIn;
+
   /// Sign in screen create account prompt
   ///
   /// In en, this message translates to:
   /// **'New to NASIJ? Create account'**
   String get newToNasijCreateAccount;
+
+  /// Password recovery verify code context pill
+  ///
+  /// In en, this message translates to:
+  /// **'Password reset'**
+  String get passwordResetPill;
+
+  /// Password recovery verify code screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Check your inbox.'**
+  String get recoveryVerifyTitle;
+
+  /// Password recovery verify code action
+  ///
+  /// In en, this message translates to:
+  /// **'Verify code'**
+  String get verifyCodeAction;
+
+  /// New password screen title first line
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new'**
+  String get newPasswordTitleLine1;
+
+  /// New password screen title second line
+  ///
+  /// In en, this message translates to:
+  /// **'password.'**
+  String get newPasswordTitleLine2;
+
+  /// New password field label
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get newPasswordLabel;
+
+  /// Confirm new password field label
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get confirmNewPasswordLabel;
+
+  /// New password field hint
+  ///
+  /// In en, this message translates to:
+  /// **'Enter new password'**
+  String get enterNewPassword;
+
+  /// Confirm new password field hint
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enter new password'**
+  String get reenterNewPassword;
+
+  /// Update password action
+  ///
+  /// In en, this message translates to:
+  /// **'Update password'**
+  String get updatePassword;
+
+  /// No description provided for @recoveryCodeRequestFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not request a recovery code. Please try again.'**
+  String get recoveryCodeRequestFailed;
+
+  /// No description provided for @recoveryCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is incorrect. Check it and try again.'**
+  String get recoveryCodeInvalid;
+
+  /// No description provided for @recoveryCodeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'That code has expired. Request a new code and try again.'**
+  String get recoveryCodeExpired;
+
+  /// No description provided for @recoveryOtpFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t verify this code. Please try again.'**
+  String get recoveryOtpFailed;
+
+  /// No description provided for @recoveryOtpTimedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Code verification timed out. Please try again.'**
+  String get recoveryOtpTimedOut;
+
+  /// No description provided for @recoveryOtpNetworkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect to verify the code. Check your connection and try again.'**
+  String get recoveryOtpNetworkFailed;
+
+  /// No description provided for @recoveryOtpResponseInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The verification response was invalid. Please try again.'**
+  String get recoveryOtpResponseInvalid;
+
+  /// No description provided for @recoveryTicketExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your recovery session expired. Request a new code to continue.'**
+  String get recoveryTicketExpired;
+
+  /// No description provided for @passwordResetFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t complete the password reset. Check the recovery details and try again.'**
+  String get passwordResetFailed;
+
+  /// No description provided for @passwordResetUnconfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t confirm whether your password changed. Try signing in with your new password.'**
+  String get passwordResetUnconfirmed;
+
+  /// Password updated confirmation title
+  ///
+  /// In en, this message translates to:
+  /// **'Password updated.'**
+  String get passwordUpdatedTitle;
+
+  /// Password updated confirmation subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with your new password.'**
+  String get passwordUpdatedSubtitle;
+
+  /// Dashboard greeting for the signed-in user
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome, {name}'**
+  String dashboardGreeting(String name);
+
+  /// No description provided for @dashboardAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account'**
+  String get dashboardAccount;
+
+  /// No description provided for @dashboardRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get dashboardRole;
+
+  /// No description provided for @dashboardOtherRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get dashboardOtherRole;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
 }
 
 class _AppLocalizationsDelegate

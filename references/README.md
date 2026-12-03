@@ -14,10 +14,10 @@ This folder is the single home for source material. It is **not** bundled into t
 Keep the original Figma frame number as the prefix so any screen is easy to find:
 
 - `references/figma/mobile-frames/01_splash.png`
-- `references/figma/mobile-frames/02_onboarding_create.png`
-- `references/figma/mobile-frames/10_verify_email.png`
+- `references/figma/mobile-frames/02_Create.png`
+- `references/figma/mobile-frames/10_Verify_Email.png`
 
-Use lowercase `snake_case`, keep the two-digit frame number, and describe what the user sees.
+Keep the two-digit frame number and describe what the user sees.
 
 ## What goes where
 

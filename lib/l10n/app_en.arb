@@ -1,4 +1,4 @@
-﻿{
+{
     "@@locale":  "en",
     "appTitle":  "NASIJ",
     "@appTitle":  {
@@ -72,6 +72,10 @@
     "@togetherDescriptionLine2":  {
                                       "description":  "Second line of the together onboarding description"
                                   },
+    "roleAdmin":  "Administrator",
+    "@roleAdmin":  {
+                       "description":  "Administrator role badge"
+                   },
     "roleCustomer":  "Customer",
     "@roleCustomer":  {
                           "description":  "Customer role badge"
@@ -117,6 +121,9 @@
     "chooseRoleSubtitle":  "Choose how you\u0027ll use the platform.",
     "roleCardCustomerTitle":  "Customer",
     "roleCardCustomerDescription":  "Bring your ideas\nto life.",
+    "customerTypeLabel": "Customer type",
+    "customerTypeIndividual": "Individual",
+    "customerTypeBusiness": "Business",
     "roleCardDesignerTitle":  "Designer",
     "roleCardDesignerDescription":  "Review here.\nCreate on the web.",
     "roleCardFactoryTitle":  "Factory / Tailor",
@@ -201,6 +208,60 @@
     "confirmPasswordRequired":  "Confirm password is required",
     "passwordsDoNotMatch":  "Passwords do not match",
     "termsRequired":  "Please accept the Terms of Service and Privacy Policy",
+    "registrationConflict": "An account with these details already exists. Check your details or sign in.",
+    "registrationEmailConflict": "This email is already registered. Sign in or use a different email address.",
+    "registrationFailed": "We couldn't create your account. Please try again.",
+    "registrationCustomerTypeRequired": "Choose Individual or Business to continue as a customer.",
+    "reviewCustomerType": "Review customer type",
+    "registrationTimedOut": "Registration took too long. Check your connection and try again.",
+    "registrationResponseInvalid": "We couldn't read the registration response. You can try again.",
+    "registrationNameTooLong": "Name is too long. Use 100 characters or fewer.",
+    "registrationPhoneConflict": "This mobile number is already registered. Sign in or use a different number.",
+    "registrationUnauthorized": "Your session expired. Sign in and try again.",
+    "registrationServerError": "The server couldn't create your account. Please try again.",
+    "registrationNetworkFailed": "Couldn't connect. Check your connection and try again.",
+    "reviewDetails": "Review your details",
+    "passwordTooShort": "Password must be at least 8 characters.",
+    "passwordTooLong": "Password must be 128 characters or fewer.",
+    "passwordNeedsUppercase": "Password must include an uppercase letter.",
+    "passwordNeedsLowercase": "Password must include a lowercase letter.",
+    "passwordNeedsDigit": "Password must include a number.",
+    "passwordNeedsSpecial": "Password must include a special character.",
+    "passwordRequirements": "Use a password with at least 8 characters, upper and lower case letters, a number, and a special character.",
+    "designerDetailsSection": "Designer details",
+    "specializationLabel": "Specialization",
+    "enterSpecialization": "e.g. Fashion design",
+    "specializationRequired": "Specialization is required.",
+    "specializationTooLong": "Specialization must be 150 characters or fewer.",
+    "bioLabel": "Bio (optional)",
+    "enterBio": "Tell clients about your work",
+    "bioTooLong": "Bio must be 2000 characters or fewer.",
+    "experienceYearsLabel": "Years of experience",
+    "enterExperienceYears": "e.g. 3",
+    "experienceYearsRequired": "Years of experience is required.",
+    "experienceYearsInvalid": "Enter years of experience as a whole number of 0 or more.",
+    "factoryDetailsSection": "Factory details",
+    "factoryNameLabel": "Factory / business name",
+    "enterFactoryName": "Enter your factory or business name",
+    "factoryNameRequired": "Factory name is required.",
+    "factoryNameTooLong": "Factory name must be 150 characters or fewer.",
+    "countryLabel": "Country",
+    "enterCountry": "Enter your country",
+    "countryRequired": "Country is required.",
+    "countryTooLong": "Country must be 100 characters or fewer.",
+    "cityLabel": "City",
+    "enterCity": "Enter your city",
+    "cityRequired": "City is required.",
+    "cityTooLong": "City must be 100 characters or fewer.",
+    "addressLabel": "Address (optional)",
+    "enterAddress": "Enter your factory address",
+    "addressTooLong": "Address must be 300 characters or fewer.",
+    "productionCapacityLabel": "Monthly production capacity",
+    "enterProductionCapacity": "e.g. 500",
+    "productionCapacityRequired": "Monthly production capacity is required.",
+    "productionCapacityInvalid": "Enter monthly capacity as a whole number of 0 or more.",
+    "dashboardProfileLoading": "Loading your profile…",
+    "dashboardRefreshProfile": "Refresh profile",
     "verifyEmailTitle":  "Verify your email.",
     "verifyEmailSubtitleLine1":  "Enter the six-digit code sent",
     "verifyEmailSubtitleLine2":  "to your email.",
@@ -238,6 +299,25 @@
                          "description":  "Sign in screen title"
                      },
     "signInSubtitle":  "Pick up where your ideas left off.",
+    "signInFailed":  "We couldn't sign you in. Please try again.",
+    "invalidCredentials":  "The email or password is incorrect.",
+    "signInTimedOut":  "Sign in timed out. Please try again.",
+    "signInNetworkFailed":  "Couldn't connect. Check your connection and try again.",
+    "signInResponseInvalid":  "We couldn't verify the sign-in response. Please try again.",
+    "signInEmailNotVerified":  "Your email address isn't verified yet. Check your inbox for the verification code.",
+    "@signInEmailNotVerified":  {
+                                    "description":  "Sign in error when the account email is not verified"
+                                },
+    "resendVerificationCode":  "Resend verification code",
+    "@resendVerificationCode":  {
+                                     "description":  "Action to resend the email verification code"
+                                 },
+    "verifyEmailFailed":  "We couldn't verify your email. Check the code and try again.",
+    "verifyEmailTimedOut":  "Email verification timed out. Please try again.",
+    "verifyEmailNetworkFailed":  "Couldn't connect. Check your connection and try again.",
+    "verifyEmailResponseInvalid":  "We couldn't verify the response. Please try again.",
+    "resendVerificationAccepted":  "Verification email sent.",
+    "resendVerificationFailed":  "Couldn't resend the verification code. Please try again.",
     "@signInSubtitle":  {
                             "description":  "Sign in screen subtitle"
                         },
@@ -245,8 +325,95 @@
     "@forgotPassword":  {
                             "description":  "Forgot password action"
                         },
+    "forgotPasswordTitle":  "Reset your password.",
+    "@forgotPasswordTitle":  {
+                                 "description":  "Forgot password screen title"
+                             },
+    "forgotPasswordSubtitleLine1":  "Enter the email linked",
+    "@forgotPasswordSubtitleLine1":  {
+                                         "description":  "Forgot password subtitle first line"
+                                     },
+    "forgotPasswordSubtitleLine2":  "to your account.",
+    "@forgotPasswordSubtitleLine2":  {
+                                         "description":  "Forgot password subtitle second line"
+                                     },
+    "sendCode":  "Send code",
+    "@sendCode":  {
+                      "description":  "Forgot password send code action"
+                  },
+    "backToSignIn":  "Back to sign in",
+    "@backToSignIn":  {
+                          "description":  "Forgot password back action"
+                      },
     "newToNasijCreateAccount":  "New to NASIJ? Create account",
     "@newToNasijCreateAccount":  {
                                      "description":  "Sign in screen create account prompt"
-                                 }
+                                 },
+    "passwordResetPill":  "Password reset",
+    "@passwordResetPill":  {
+                               "description":  "Password recovery verify code context pill"
+                           },
+    "recoveryVerifyTitle":  "Check your inbox.",
+    "@recoveryVerifyTitle":  {
+                                 "description":  "Password recovery verify code screen title"
+                             },
+    "verifyCodeAction":  "Verify code",
+    "@verifyCodeAction":  {
+                              "description":  "Password recovery verify code action"
+                          },
+    "newPasswordTitleLine1":  "Create a new",
+    "@newPasswordTitleLine1":  {
+                                   "description":  "New password screen title first line"
+                               },
+    "newPasswordTitleLine2":  "password.",
+    "@newPasswordTitleLine2":  {
+                                   "description":  "New password screen title second line"
+                               },
+    "newPasswordLabel":  "New password",
+    "@newPasswordLabel":  {
+                              "description":  "New password field label"
+                          },
+    "confirmNewPasswordLabel":  "Confirm new password",
+    "@confirmNewPasswordLabel":  {
+                                     "description":  "Confirm new password field label"
+                                 },
+    "enterNewPassword":  "Enter new password",
+    "@enterNewPassword":  {
+                              "description":  "New password field hint"
+                          },
+    "reenterNewPassword":  "Re-enter new password",
+    "@reenterNewPassword":  {
+                                "description":  "Confirm new password field hint"
+                            },
+    "updatePassword":  "Update password",
+    "@updatePassword":  {
+                            "description":  "Update password action"
+                        },
+    "recoveryCodeRequestFailed": "Could not request a recovery code. Please try again.",
+    "recoveryCodeInvalid": "That code is incorrect. Check it and try again.",
+    "recoveryCodeExpired": "That code has expired. Request a new code and try again.",
+    "recoveryOtpFailed": "We couldn't verify this code. Please try again.",
+    "recoveryOtpTimedOut": "Code verification timed out. Please try again.",
+    "recoveryOtpNetworkFailed": "Could not connect to verify the code. Check your connection and try again.",
+    "recoveryOtpResponseInvalid": "The verification response was invalid. Please try again.",
+    "recoveryTicketExpired": "Your recovery session expired. Request a new code to continue.",
+  "passwordResetFailed": "We couldn't complete the password reset. Check the recovery details and try again.",
+    "passwordResetUnconfirmed": "We couldn't confirm whether your password changed. Try signing in with your new password.",
+    "passwordUpdatedTitle":  "Password updated.",
+    "@passwordUpdatedTitle":  {
+                                  "description":  "Password updated confirmation title"
+                              },
+    "passwordUpdatedSubtitle":  "Sign in with your new password.",
+    "@passwordUpdatedSubtitle":  {
+                                     "description":  "Password updated confirmation subtitle"
+                                 },
+    "dashboardGreeting": "Welcome, {name}",
+    "@dashboardGreeting": {
+        "description": "Dashboard greeting for the signed-in user",
+        "placeholders": { "name": { "type": "String" } }
+    },
+    "dashboardAccount": "Your account",
+    "dashboardRole": "Role",
+    "dashboardOtherRole": "Account",
+    "signOut": "Sign out"
 }

@@ -80,6 +80,10 @@ Future<void> _openName(WidgetTester tester) async {
   await _tapVisible(tester, find.byKey(CreateScreen.skipKey));
   await _tapVisible(tester, find.byKey(WelcomeScreen.createAccountKey));
   await _tapVisible(tester, find.byKey(ChooseRoleScreen.customerKey));
+  await _tapVisible(
+    tester,
+    find.byKey(ChooseRoleScreen.individualCustomerTypeKey),
+  );
   await _tapVisible(tester, find.byKey(ChooseRoleScreen.continueKey));
   expect(find.byType(RegistrationNameScreen), findsOneWidget);
 }

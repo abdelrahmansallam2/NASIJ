@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nasij/app/theme/app_theme.dart';
+import 'package:nasij/features/auth/sign_in/services/login_api_client.dart';
 import 'package:nasij/features/auth/sign_in/screens/sign_in_screen.dart';
 import 'package:nasij/features/onboarding/widgets/nasij_background_glows.dart';
 import 'package:nasij/features/onboarding/widgets/nasij_header_logo.dart';
@@ -10,8 +11,13 @@ import 'package:nasij/l10n/app_localizations.dart';
 
 Widget _app({
   Locale locale = const Locale('en'),
-  Future<void> Function(String email, String password)? onSignIn,
-  VoidCallback? onForgotPassword,
+  Future<void> Function(
+    String email,
+    String password,
+    bool Function() isRequestCurrent,
+  )?
+  onSignIn,
+  ValueChanged<String>? onForgotPassword,
   VoidCallback? onCreateAccount,
   Size size = const Size(390, 844),
   double topInset = 44,
@@ -145,7 +151,7 @@ void main() {
     String? submittedPassword;
     await tester.pumpWidget(
       _app(
-        onSignIn: (email, password) async {
+        onSignIn: (email, password, _) async {
           calls++;
           submittedEmail = email;
           submittedPassword = password;
@@ -158,6 +164,20 @@ void main() {
     await tester.pump();
     expect(find.text('Email is required'), findsOneWidget);
     expect(find.text('Password is required'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(SignInScreen.emailKey),
+        matching: find.text('Email is required'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(SignInScreen.passwordKey),
+        matching: find.text('Password is required'),
+      ),
+      findsOneWidget,
+    );
     expect(calls, 0);
 
     await tester.enterText(find.byKey(SignInScreen.emailKey), 'not-an-email');
@@ -179,13 +199,90 @@ void main() {
     expect(submittedPassword, 'secret');
   });
 
+  testWidgets('401 credentials error is localized and clears when corrected', (
+    tester,
+  ) async {
+    _setViewport(tester);
+    await tester.pumpWidget(
+      _app(
+        locale: const Locale('ar'),
+        onSignIn: (_, _, _) async {
+          throw const LoginApiException(LoginFailureKind.unauthorized);
+        },
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byKey(SignInScreen.emailKey), 'a@example.com');
+    await tester.enterText(find.byKey(SignInScreen.passwordKey), 'secret');
+    await tester.tap(find.byKey(SignInScreen.signInKey));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('البريد الإلكتروني أو كلمة المرور غير صحيحة.'),
+      findsOneWidget,
+    );
+    expect(
+      Directionality.of(
+        tester.element(find.byKey(SignInScreen.credentialsErrorKey)),
+      ),
+      TextDirection.rtl,
+    );
+
+    await tester.enterText(find.byKey(SignInScreen.passwordKey), 'secret2');
+    await tester.pump();
+    expect(find.byKey(SignInScreen.credentialsErrorKey), findsNothing);
+  });
+
+  testWidgets('late sign-in error is ignored after an input changes', (
+    tester,
+  ) async {
+    _setViewport(tester);
+    final response = Completer<void>();
+    await tester.pumpWidget(_app(onSignIn: (_, _, _) => response.future));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byKey(SignInScreen.emailKey), 'a@example.com');
+    await tester.enterText(find.byKey(SignInScreen.passwordKey), 'secret');
+    await tester.tap(find.byKey(SignInScreen.signInKey));
+    await tester.pump();
+
+    await tester.enterText(
+      find.byKey(SignInScreen.emailKey),
+      'new@example.com',
+    );
+    response.completeError(
+      const LoginApiException(LoginFailureKind.unauthorized),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(SignInScreen.credentialsErrorKey), findsNothing);
+    expect(find.byType(SnackBar), findsNothing);
+    expect(
+      tester
+          .widget<TextField>(
+            find.descendant(
+              of: find.byKey(SignInScreen.emailKey),
+              matching: find.byType(TextField),
+            ),
+          )
+          .controller!
+          .text,
+      'new@example.com',
+    );
+  });
+
   testWidgets('sign in password visibility and links work', (tester) async {
     _setViewport(tester);
     var forgotCalls = 0;
+    String? forgotEmail;
     var createCalls = 0;
     await tester.pumpWidget(
       _app(
-        onForgotPassword: () => forgotCalls++,
+        onForgotPassword: (email) {
+          forgotCalls++;
+          forgotEmail = email;
+        },
         onCreateAccount: () => createCalls++,
       ),
     );
@@ -211,11 +308,16 @@ void main() {
     );
     expect(emailField.textDirection, TextDirection.ltr);
 
+    await tester.enterText(
+      find.byKey(SignInScreen.emailKey),
+      ' alex@example.com ',
+    );
     await tester.tap(find.byKey(SignInScreen.forgotPasswordKey));
     await tester.pump();
     await tester.tap(find.byKey(SignInScreen.createAccountKey));
     await tester.pump();
     expect(forgotCalls, 1);
+    expect(forgotEmail, 'alex@example.com');
     expect(createCalls, 1);
   });
 
@@ -227,7 +329,7 @@ void main() {
     var calls = 0;
     await tester.pumpWidget(
       _app(
-        onSignIn: (email, password) {
+        onSignIn: (email, password, _) {
           calls++;
           return completer.future;
         },
