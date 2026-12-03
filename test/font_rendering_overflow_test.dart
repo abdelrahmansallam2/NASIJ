@@ -4,10 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nasij/app/theme/app_theme.dart';
-import 'package:nasij/features/auth/password_recovery/screens/forgot_password_screen.dart';
-import 'package:nasij/features/auth/password_recovery/screens/new_password_screen.dart';
-import 'package:nasij/features/auth/password_recovery/screens/password_updated_screen.dart';
-import 'package:nasij/features/auth/password_recovery/screens/recovery_verify_code_screen.dart';
 import 'package:nasij/features/auth/registration/models/choose_role_option.dart';
 import 'package:nasij/features/auth/registration/models/registration_draft.dart';
 import 'package:nasij/features/auth/registration/screens/account_ready_screen.dart';
@@ -109,13 +105,6 @@ final _screens = <_ScreenSpec>[
   ),
   _ScreenSpec('Account ready', () => const AccountReadyScreen()),
   _ScreenSpec('Sign in', () => const SignInScreen()),
-  _ScreenSpec('Forgot password', () => const ForgotPasswordScreen()),
-  _ScreenSpec(
-    'Recovery verify',
-    () => const RecoveryVerifyCodeScreen(initialEmail: 'alex@example.com'),
-  ),
-  _ScreenSpec('New password', () => const NewPasswordScreen()),
-  _ScreenSpec('Password updated', () => const PasswordUpdatedScreen()),
 ];
 
 Future<void> _pumpScreen(

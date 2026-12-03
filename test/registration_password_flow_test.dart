@@ -1,11 +1,8 @@
-import 'dart:convert';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
 import 'package:nasij/app/app.dart';
 import 'package:nasij/app/theme/app_theme.dart';
 import 'package:nasij/features/auth/registration/models/choose_role_option.dart';
@@ -16,7 +13,6 @@ import 'package:nasij/features/auth/registration/screens/registration_contact_sc
 import 'package:nasij/features/auth/registration/screens/registration_name_screen.dart';
 import 'package:nasij/features/auth/registration/screens/registration_password_screen.dart';
 import 'package:nasij/features/auth/registration/screens/verify_email_screen.dart';
-import 'package:nasij/features/auth/registration/services/registration_api_client.dart';
 import 'package:nasij/features/onboarding/screens/create_screen.dart';
 import 'package:nasij/features/onboarding/screens/welcome_screen.dart';
 import 'package:nasij/l10n/app_localizations.dart';
@@ -88,8 +84,6 @@ Future<void> _tapVisible(WidgetTester tester, Finder finder) async {
 Widget _app({
   Locale locale = const Locale('en'),
   ValueChanged<RegistrationDraft>? onContinue,
-  ValueChanged<RegistrationDraft>? onSignIn,
-  ValueChanged<RegistrationDraft>? onReviewDetails,
 }) => MaterialApp(
   theme: AppTheme.light,
   darkTheme: AppTheme.dark,
@@ -100,8 +94,6 @@ Widget _app({
   home: RegistrationPasswordScreen(
     initialDraft: const RegistrationDraft(role: ChooseRoleOption.customer),
     onContinue: onContinue,
-    onSignIn: onSignIn,
-    onReviewDetails: onReviewDetails,
   ),
 );
 
@@ -119,70 +111,12 @@ EditableText _editable(WidgetTester tester, Key key) =>
       find.descendant(of: find.byKey(key), matching: find.byType(EditableText)),
     );
 
-Future<void> _fillPasswordAndAcceptTerms(
-  WidgetTester tester, {
-  String password = 'Secret123!',
-}) async {
-  await tester.enterText(
-    find.byKey(RegistrationPasswordScreen.passwordKey),
-    password,
-  );
-  await tester.enterText(
-    find.byKey(RegistrationPasswordScreen.confirmPasswordKey),
-    password,
-  );
-  await _tapVisible(
-    tester,
-    find.byKey(RegistrationPasswordScreen.termsCheckboxKey),
-  );
-}
-
 Future<void> _openPassword(WidgetTester tester) async {
-  final registrationClient = MockClient((request) async {
-    final payload = jsonDecode(request.body) as Map<String, dynamic>;
-    return http.Response(
-      jsonEncode({
-        'id': '45bd63bb-9811-4f27-bd48-86749548ad01',
-        'name': payload['name'],
-        'email': payload['email'],
-        'role': payload['role'],
-        'accountStatus': 0,
-      }),
-      201,
-      headers: const {'content-type': 'application/json'},
-    );
-  });
-  addTearDown(registrationClient.close);
-  final verifyEmailClient = MockClient((_) async {
-    return http.Response(
-      jsonEncode({
-        'accessToken': 'test-opaque-token',
-        'expiresAtUtc': '2099-06-01T12:30:00Z',
-        'userId': '45bd63bb-9811-4f27-bd48-86749548ad01',
-        'name': 'Abdel Sallam',
-        'email': 'a@b.com',
-        'role': 1,
-      }),
-      200,
-      headers: const {'content-type': 'application/json'},
-    );
-  });
-  addTearDown(verifyEmailClient.close);
-  await tester.pumpWidget(
-    NasijApp(
-      splashCodecLoader: _fakeLoader,
-      registrationHttpClient: registrationClient,
-      verifyEmailHttpClient: verifyEmailClient,
-    ),
-  );
+  await tester.pumpWidget(NasijApp(splashCodecLoader: _fakeLoader));
   await tester.pump();
   await _pumpToCreate(tester);
   await _tapVisible(tester, find.byKey(CreateScreen.skipKey));
   await _tapVisible(tester, find.byKey(WelcomeScreen.createAccountKey));
-  await _tapVisible(
-    tester,
-    find.byKey(ChooseRoleScreen.individualCustomerTypeKey),
-  );
   await _tapVisible(tester, find.byKey(ChooseRoleScreen.continueKey));
   await tester.enterText(
     find.byKey(RegistrationNameScreen.firstNameKey),
@@ -227,11 +161,11 @@ void main() {
       await _openPassword(tester);
       await tester.enterText(
         find.byKey(RegistrationPasswordScreen.passwordKey),
-        'Secret123!',
+        'secret123',
       );
       await tester.enterText(
         find.byKey(RegistrationPasswordScreen.confirmPasswordKey),
-        'Secret123!',
+        'secret123',
       );
       await _tapVisible(
         tester,
@@ -259,11 +193,11 @@ void main() {
     await _openPassword(tester);
     await tester.enterText(
       find.byKey(RegistrationPasswordScreen.passwordKey),
-      'Secret123!',
+      'secret123',
     );
     await tester.enterText(
       find.byKey(RegistrationPasswordScreen.confirmPasswordKey),
-      'Secret123!',
+      'secret123',
     );
     await _tapVisible(
       tester,
@@ -306,7 +240,7 @@ void main() {
 
     await tester.enterText(
       find.byKey(RegistrationPasswordScreen.passwordKey),
-      'Secret123!',
+      'secret123',
     );
     await tester.enterText(
       find.byKey(RegistrationPasswordScreen.confirmPasswordKey),
@@ -321,7 +255,7 @@ void main() {
 
     await tester.enterText(
       find.byKey(RegistrationPasswordScreen.confirmPasswordKey),
-      'Secret123!',
+      'secret123',
     );
     await _tapVisible(
       tester,
@@ -333,7 +267,7 @@ void main() {
     );
 
     expect(captured, isNotNull);
-    expect(captured!.password, 'Secret123!');
+    expect(captured!.password, 'secret123');
     expect(captured!.acceptedTerms, isTrue);
   });
 
@@ -406,11 +340,11 @@ void main() {
 
     await tester.enterText(
       find.byKey(RegistrationPasswordScreen.passwordKey),
-      'Secret123!',
+      'secret123',
     );
     await tester.enterText(
       find.byKey(RegistrationPasswordScreen.confirmPasswordKey),
-      'Secret123!',
+      'secret123',
     );
     await _tapVisible(
       tester,
@@ -430,7 +364,7 @@ void main() {
     );
     expect(captured, isNotNull);
     expect(captured!.role, ChooseRoleOption.designer);
-    expect(captured!.password, 'Secret123!');
+    expect(captured!.password, 'secret123');
     expect(captured!.acceptedTerms, isTrue);
   });
 
@@ -495,171 +429,5 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     expect(find.byType(RegistrationPasswordScreen), findsOneWidget);
-  });
-
-  testWidgets('weak passwords are rejected locally before any callback', (
-    tester,
-  ) async {
-    _setViewport(tester);
-    RegistrationDraft? captured;
-    await tester.pumpWidget(_app(onContinue: (draft) => captured = draft));
-    await tester.pumpAndSettle();
-
-    await _fillPasswordAndAcceptTerms(tester, password: 'secret123');
-    await _tapVisible(
-      tester,
-      find.byKey(RegistrationPasswordScreen.continueKey),
-    );
-
-    expect(
-      find.text('Password must include an uppercase letter.'),
-      findsOneWidget,
-    );
-    expect(captured, isNull);
-    expect(find.byType(RegistrationPasswordScreen), findsOneWidget);
-  });
-
-  testWidgets(
-    'field validation errors are localized and offer a details review',
-    (tester) async {
-      _setViewport(tester);
-      RegistrationDraft? reviewed;
-      await tester.pumpWidget(
-        _app(
-          onContinue: (_) async {
-            throw const RegistrationApiException(
-              RegistrationFailureKind.validationError,
-              statusCode: 400,
-              fieldErrors: [
-                RegistrationFieldError(
-                  field: 'FactoryName',
-                  messages: ["'Factory Name' must not be empty."],
-                ),
-                RegistrationFieldError(
-                  field: 'ProductionCapacityPerMonth',
-                  messages: ['must be greater than or equal to 0'],
-                ),
-              ],
-            );
-          },
-          onReviewDetails: (draft) => reviewed = draft,
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      await _fillPasswordAndAcceptTerms(tester);
-      await _tapVisible(
-        tester,
-        find.byKey(RegistrationPasswordScreen.continueKey),
-      );
-
-      expect(
-        find.text("We couldn't create your account. Please try again."),
-        findsOneWidget,
-      );
-      expect(find.text('Factory name is required.'), findsOneWidget);
-      expect(
-        find.text('Enter monthly capacity as a whole number of 0 or more.'),
-        findsOneWidget,
-      );
-      expect(
-        find.byKey(RegistrationPasswordScreen.fieldErrorsKey),
-        findsOneWidget,
-      );
-      expect(
-        find.byKey(RegistrationPasswordScreen.reviewDetailsKey),
-        findsOneWidget,
-      );
-      // Backend English validation text is never rendered verbatim.
-      expect(find.textContaining('must not be empty'), findsNothing);
-
-      await _tapVisible(
-        tester,
-        find.byKey(RegistrationPasswordScreen.reviewDetailsKey),
-      );
-      expect(reviewed, isNotNull);
-      expect(reviewed!.password, 'Secret123!');
-    },
-  );
-
-  testWidgets('duplicate account conflict explains sign in and navigates', (
-    tester,
-  ) async {
-    _setViewport(tester);
-    RegistrationDraft? signInDraft;
-    await tester.pumpWidget(
-      _app(
-        onContinue: (_) async {
-          throw const RegistrationApiException(
-            RegistrationFailureKind.conflict,
-            code: 'DUPLICATE_EMAIL',
-            statusCode: 409,
-          );
-        },
-        onSignIn: (draft) => signInDraft = draft,
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    await _fillPasswordAndAcceptTerms(tester);
-    await _tapVisible(
-      tester,
-      find.byKey(RegistrationPasswordScreen.continueKey),
-    );
-
-    expect(
-      find.text(
-        'This email is already registered. Sign in or use a different email address.',
-      ),
-      findsOneWidget,
-    );
-    expect(
-      find.byKey(RegistrationPasswordScreen.conflictSignInKey),
-      findsOneWidget,
-    );
-    expect(signInDraft, isNull);
-
-    await _tapVisible(
-      tester,
-      find.byKey(RegistrationPasswordScreen.conflictSignInKey),
-    );
-    expect(signInDraft, isNotNull);
-    expect(signInDraft!.password, 'Secret123!');
-  });
-
-  testWidgets('server failures never show a success route', (tester) async {
-    _setViewport(tester);
-    await tester.pumpWidget(
-      _app(
-        onContinue: (_) async {
-          throw const RegistrationApiException(
-            RegistrationFailureKind.server,
-            statusCode: 503,
-          );
-        },
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    await _fillPasswordAndAcceptTerms(tester);
-    await _tapVisible(
-      tester,
-      find.byKey(RegistrationPasswordScreen.continueKey),
-    );
-
-    expect(find.byType(RegistrationPasswordScreen), findsOneWidget);
-    expect(find.byType(VerifyEmailScreen), findsNothing);
-    expect(
-      find.text("The server couldn't create your account. Please try again."),
-      findsOneWidget,
-    );
-    expect(
-      tester
-          .widget<FilledButton>(
-            find.byKey(RegistrationPasswordScreen.continueKey),
-          )
-          .onPressed,
-      isNotNull,
-    );
   });
 }

@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nasij/features/auth/password_recovery/screens/forgot_password_screen.dart';
-import 'package:nasij/features/auth/password_recovery/screens/new_password_screen.dart';
-import 'package:nasij/features/auth/password_recovery/screens/password_updated_screen.dart';
-import 'package:nasij/features/auth/password_recovery/screens/recovery_verify_code_screen.dart';
 import 'package:nasij/features/auth/registration/controllers/verify_email_controller.dart';
 import 'package:nasij/features/auth/registration/models/choose_role_option.dart';
 import 'package:nasij/features/auth/registration/models/registration_draft.dart';
@@ -163,10 +159,6 @@ void main() {
       VerifyEmailScreen(initialDraft: _draft, controller: verifyController),
       const AccountReadyScreen(),
       const SignInScreen(),
-      const ForgotPasswordScreen(),
-      const RecoveryVerifyCodeScreen(initialEmail: 'alex@example.com'),
-      const NewPasswordScreen(),
-      const PasswordUpdatedScreen(),
     ];
 
     for (final screen in screens) {

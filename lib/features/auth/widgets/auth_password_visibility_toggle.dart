@@ -9,14 +9,12 @@ class AuthPasswordVisibilityToggle extends StatelessWidget {
     required this.obscure,
     required this.onPressed,
     required this.tooltip,
-    this.color,
   });
 
   final double scale;
   final bool obscure;
   final VoidCallback onPressed;
   final String tooltip;
-  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +29,7 @@ class AuthPasswordVisibilityToggle extends StatelessWidget {
         icon: Icon(
           obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined,
           size: 24 * scale,
-          color: color ?? RegistrationFieldStyle.hint,
+          color: RegistrationFieldStyle.hint,
         ),
       ),
     );
