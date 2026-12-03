@@ -12,7 +12,8 @@ Widget _app({
   Locale locale = const Locale('en'),
   String initialEmail = '',
   VoidCallback? onBack,
-  Future<void> Function(String email)? onSendCode,
+  Future<void> Function(String email, bool Function() isRequestCurrent)?
+  onSendCode,
   Size size = const Size(390, 844),
   double topInset = 44,
   double bottomInset = 0,
@@ -169,7 +170,7 @@ void main() {
     String? submittedEmail;
     await tester.pumpWidget(
       _app(
-        onSendCode: (email) async {
+        onSendCode: (email, _) async {
           calls++;
           submittedEmail = email;
         },
@@ -211,7 +212,7 @@ void main() {
     await tester.pumpWidget(
       _app(
         initialEmail: 'alex@example.com',
-        onSendCode: (_) {
+        onSendCode: (_, _) {
           calls++;
           return completer.future;
         },

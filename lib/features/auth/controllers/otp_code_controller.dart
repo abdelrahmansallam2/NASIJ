@@ -34,7 +34,7 @@ class OtpCodeController extends ChangeNotifier {
   bool get isSubmitting => _submitting;
   bool get isResending => _resending;
   bool get isCodeComplete => _digits.every((d) => d.isNotEmpty);
-  bool get canResend => _remainingSeconds <= 0 && !_resending;
+  bool get canResend => _remainingSeconds <= 0 && !_resending && !_submitting;
 
   String digitAt(int index) => _digits[index];
 
@@ -90,19 +90,14 @@ class OtpCodeController extends ChangeNotifier {
   }
 
   Future<void> verify() async {
-    if (_disposed || _submitting || !isCodeComplete) return;
+    if (_disposed || _submitting || _resending || !isCodeComplete) return;
+    final request = verifyRequest;
+    if (request == null) return;
     _submitting = true;
     _notify();
     try {
-      final request = verifyRequest;
-      if (request != null) {
-        // TODO(api): replace the injected request with the real verification endpoint.
-        final success = await request(code);
-        if (success && !_disposed) onVerified?.call(code);
-      } else {
-        // TODO(api): temporary mock success until verification has an approved flow.
-        if (!_disposed) onVerified?.call(code);
-      }
+      final success = await request(code);
+      if (success && !_disposed) onVerified?.call(code);
     } finally {
       if (!_disposed) {
         _submitting = false;
@@ -112,18 +107,13 @@ class OtpCodeController extends ChangeNotifier {
   }
 
   Future<void> resend() async {
-    if (_disposed || _resending || !canResend) return;
+    if (_disposed || !canResend) return;
+    final request = resendRequest;
+    if (request == null) return;
     _resending = true;
     _notify();
     try {
-      final request = resendRequest;
-      var success = true;
-      if (request != null) {
-        // TODO(api): replace the injected request with the real resend endpoint.
-        success = await request();
-      } else {
-        // TODO(api): temporary mock resend; no "code sent" message in static phase.
-      }
+      final success = await request();
       if (!_disposed && success) {
         clearDigits();
         _startCountdown();

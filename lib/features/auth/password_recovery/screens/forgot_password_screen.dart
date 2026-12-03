@@ -18,7 +18,8 @@ class ForgotPasswordScreen extends StatefulWidget {
 
   final String initialEmail;
   final VoidCallback? onBack;
-  final Future<void> Function(String email)? onSendCode;
+  final Future<void> Function(String email, bool Function() isRequestCurrent)?
+  onSendCode;
 
   static const String illustrationAsset =
       'assets/icons/forgot_password_padlock.png';
@@ -49,6 +50,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool _submitted = false;
   bool _submitting = false;
+  int _requestGeneration = 0;
 
   @override
   void initState() {
@@ -58,6 +60,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   @override
   void dispose() {
+    _requestGeneration++;
     _emailController.dispose();
     _emailFocus.dispose();
     super.dispose();
@@ -76,13 +79,27 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     final callback = widget.onSendCode;
     if (callback == null) return;
 
+    final email = _emailController.text.trim();
+    final generation = ++_requestGeneration;
+    bool isRequestCurrent() =>
+        mounted &&
+        generation == _requestGeneration &&
+        _emailController.text.trim() == email;
+
     setState(() => _submitting = true);
     try {
-      // TODO(api): Connect the real password-recovery request.
-      await callback(_emailController.text.trim());
+      await callback(email, isRequestCurrent);
     } finally {
-      if (mounted) setState(() => _submitting = false);
+      if (mounted && isRequestCurrent()) {
+        setState(() => _submitting = false);
+      }
     }
+  }
+
+  void _handleEmailChanged(String _) {
+    if (!_submitting) return;
+    _requestGeneration++;
+    setState(() => _submitting = false);
   }
 
   void _goBack() {
@@ -220,6 +237,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               hintText: l10n.enterEmailAddress,
               fill: _background,
             ),
+            onChanged: _handleEmailChanged,
             onFieldSubmitted: (_) => _submit(),
             validator: (value) => _validateEmail(value, l10n),
           ),

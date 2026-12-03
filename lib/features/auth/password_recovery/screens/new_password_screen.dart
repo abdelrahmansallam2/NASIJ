@@ -7,13 +7,19 @@ import '../../../onboarding/widgets/nasij_background_glows.dart';
 import '../../../onboarding/widgets/nasij_header_logo.dart';
 import '../../validators/auth_validators.dart';
 import '../../widgets/auth_password_field.dart';
+import '../services/reset_password_api_client.dart';
 import 'forgot_password_screen.dart';
 
 class NewPasswordScreen extends StatefulWidget {
   const NewPasswordScreen({super.key, this.onBack, this.onUpdatePassword});
 
   final VoidCallback? onBack;
-  final Future<void> Function(String password)? onUpdatePassword;
+  final Future<void> Function(
+    String password,
+    String confirmPassword,
+    bool Function() isRequestCurrent,
+  )?
+  onUpdatePassword;
 
   static const String padlockAsset = ForgotPasswordScreen.illustrationAsset;
 
@@ -56,6 +62,7 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
   bool _submitted = false;
   bool _submitting = false;
   String? _submitError;
+  int _requestGeneration = 0;
 
   @override
   void initState() {
@@ -66,6 +73,7 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
 
   @override
   void dispose() {
+    _requestGeneration++;
     _passwordController.dispose();
     _confirmController.dispose();
     _passwordFocus.dispose();
@@ -75,7 +83,7 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
 
   String? _validatePassword(String? value, AppLocalizations l10n) {
     if (!_submitted) return null;
-    return AuthValidators.password(value, l10n);
+    return AuthValidators.registrationPassword(value, l10n);
   }
 
   String? _validateConfirm(String? value, AppLocalizations l10n) {
@@ -87,9 +95,17 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
     );
   }
 
-  void _handlePasswordChanged(String _) {
-    if (_submitError != null) {
-      setState(() => _submitError = null);
+  void _handlePasswordChanged(String _) => _handleInputsChanged();
+
+  void _handleConfirmChanged(String _) => _handleInputsChanged();
+
+  void _handleInputsChanged() {
+    if (_submitting || _submitError != null) {
+      if (_submitting) _requestGeneration++;
+      setState(() {
+        _submitting = false;
+        _submitError = null;
+      });
     }
     if (!_submitted) return;
     _formKey.currentState?.validate();
@@ -104,17 +120,44 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
     final callback = widget.onUpdatePassword;
     if (callback == null) return;
 
+    final password = _passwordController.text;
+    final confirmation = _confirmController.text;
+    final generation = ++_requestGeneration;
+    bool isRequestCurrent() =>
+        mounted &&
+        generation == _requestGeneration &&
+        _passwordController.text == password &&
+        _confirmController.text == confirmation;
+
     setState(() {
       _submitting = true;
       _submitError = null;
     });
     try {
-      await callback(_passwordController.text);
-    } catch (_) {
-      if (!mounted) return;
-      setState(() => _submitError = AppLocalizations.of(context)!.updatePasswordFailed);
+      await callback(password, confirmation, isRequestCurrent);
+    } catch (error) {
+      if (!mounted ||
+          !isRequestCurrent() ||
+          !(ModalRoute.of(context)?.isCurrent ?? true)) {
+        return;
+      }
+      final l10n = AppLocalizations.of(context)!;
+      final uncertain =
+          error is ResetPasswordApiException &&
+          (error.kind == ResetPasswordFailureKind.timeout ||
+              error.kind == ResetPasswordFailureKind.network ||
+              error.kind == ResetPasswordFailureKind.unreadable);
+      setState(
+        () => _submitError = uncertain
+            ? l10n.passwordResetUnconfirmed
+            : l10n.passwordResetFailed,
+      );
     } finally {
-      if (mounted) setState(() => _submitting = false);
+      if (mounted &&
+          isRequestCurrent() &&
+          (ModalRoute.of(context)?.isCurrent ?? true)) {
+        setState(() => _submitting = false);
+      }
     }
   }
 
@@ -255,9 +298,8 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                       ? l10n.showPassword
                       : l10n.hidePassword,
                   toggleColor: _ink,
-                  onToggle: () => setState(
-                    () => _obscurePassword = !_obscurePassword,
-                  ),
+                  onToggle: () =>
+                      setState(() => _obscurePassword = !_obscurePassword),
                   textInputAction: TextInputAction.next,
                   textDirection: TextDirection.ltr,
                   onChanged: _handlePasswordChanged,
@@ -285,11 +327,11 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                       ? l10n.showConfirmPassword
                       : l10n.hideConfirmPassword,
                   toggleColor: _ink,
-                  onToggle: () => setState(
-                    () => _obscureConfirm = !_obscureConfirm,
-                  ),
+                  onToggle: () =>
+                      setState(() => _obscureConfirm = !_obscureConfirm),
                   textInputAction: TextInputAction.done,
                   textDirection: TextDirection.ltr,
+                  onChanged: _handleConfirmChanged,
                   onFieldSubmitted: (_) => _submit(),
                   validator: (value) => _validateConfirm(value, l10n),
                 ),
@@ -311,7 +353,7 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                   height: 56 * scale,
                   child: FilledButton(
                     key: NewPasswordScreen.updateKey,
-                    onPressed: _submit,
+                    onPressed: _submitting ? null : _submit,
                     style: ButtonStyle(
                       backgroundColor: const WidgetStatePropertyAll(_green),
                       foregroundColor: const WidgetStatePropertyAll(_cream),
@@ -333,7 +375,16 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                       ),
                       elevation: const WidgetStatePropertyAll(0),
                     ),
-                    child: Text(l10n.updatePassword),
+                    child: _submitting
+                        ? SizedBox(
+                            width: 22 * scale,
+                            height: 22 * scale,
+                            child: const CircularProgressIndicator(
+                              strokeWidth: 2,
+                              valueColor: AlwaysStoppedAnimation(_cream),
+                            ),
+                          )
+                        : Text(l10n.updatePassword),
                   ),
                 ),
               ],

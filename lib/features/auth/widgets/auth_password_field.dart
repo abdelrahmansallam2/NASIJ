@@ -17,6 +17,7 @@ class AuthPasswordField extends StatelessWidget {
     required this.onToggle,
     required this.validator,
     required this.textInputAction,
+    this.enabled = true,
     this.onChanged,
     this.onFieldSubmitted,
     this.textDirection,
@@ -34,6 +35,7 @@ class AuthPasswordField extends StatelessWidget {
   final VoidCallback onToggle;
   final FormFieldValidator<String> validator;
   final TextInputAction textInputAction;
+  final bool enabled;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onFieldSubmitted;
   final TextDirection? textDirection;
@@ -46,6 +48,7 @@ class AuthPasswordField extends StatelessWidget {
       controller: controller,
       focusNode: focusNode,
       obscureText: obscure,
+      enabled: enabled,
       autofillHints: const [AutofillHints.newPassword],
       textInputAction: textInputAction,
       textDirection: textDirection,
@@ -54,21 +57,24 @@ class AuthPasswordField extends StatelessWidget {
         s: scale,
         fill: RegistrationFieldStyle.background,
       ),
-      decoration: RegistrationFieldStyle.decoration(
-        s: scale,
-        hintText: hintText,
-        fill: RegistrationFieldStyle.background,
-      ).copyWith(
-        suffixIcon: AuthPasswordVisibilityToggle(
-          key: toggleKey,
-          scale: scale,
-          obscure: obscure,
-          tooltip: toggleTooltip,
-          color: toggleColor,
-          onPressed: onToggle,
-        ),
-        suffixIconConstraints: BoxConstraints.tight(Size(48 * scale, 48 * scale)),
-      ),
+      decoration:
+          RegistrationFieldStyle.decoration(
+            s: scale,
+            hintText: hintText,
+            fill: RegistrationFieldStyle.background,
+          ).copyWith(
+            suffixIcon: AuthPasswordVisibilityToggle(
+              key: toggleKey,
+              scale: scale,
+              obscure: obscure,
+              tooltip: toggleTooltip,
+              color: toggleColor,
+              onPressed: onToggle,
+            ),
+            suffixIconConstraints: BoxConstraints.tight(
+              Size(48 * scale, 48 * scale),
+            ),
+          ),
       onChanged: onChanged,
       onFieldSubmitted: onFieldSubmitted,
       validator: validator,

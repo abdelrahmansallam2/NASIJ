@@ -39,6 +39,21 @@ class ResendCodeArea extends StatelessWidget {
       key: areaKey,
       animation: controller,
       builder: (context, _) {
+        if (controller.isResending) {
+          return SizedBox(
+            height: height,
+            child: Center(
+              child: SizedBox(
+                width: 16 * scale,
+                height: 16 * scale,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2 * scale,
+                  color: accentColor,
+                ),
+              ),
+            ),
+          );
+        }
         if (!controller.canResend) {
           return SizedBox(
             height: height,
@@ -62,7 +77,7 @@ class ResendCodeArea extends StatelessWidget {
           height: height,
           child: TextButton(
             key: resendKey,
-            onPressed: controller.isResending ? null : controller.resend,
+            onPressed: controller.resend,
             style: ButtonStyle(
               foregroundColor: WidgetStatePropertyAll(accentColor),
               overlayColor: WidgetStatePropertyAll(

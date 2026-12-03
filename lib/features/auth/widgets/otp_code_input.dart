@@ -14,6 +14,7 @@ class OtpCodeInput extends StatefulWidget {
     this.inactiveColor = const Color(0xFF164B3F),
     this.textColor = const Color(0xFF202020),
     this.fillColor = const Color(0xFFF7F5F0),
+    this.onCodeChanged,
     this.height = 56,
     this.gap = 8,
     this.borderRadius = 10,
@@ -27,6 +28,7 @@ class OtpCodeInput extends StatefulWidget {
   final Color inactiveColor;
   final Color textColor;
   final Color fillColor;
+  final ValueChanged<String>? onCodeChanged;
   final double height;
   final double gap;
   final double borderRadius;
@@ -97,6 +99,7 @@ class _OtpCodeInputState extends State<OtpCodeInput> {
     if (event is KeyDownEvent &&
         event.logicalKey == LogicalKeyboardKey.backspace) {
       final target = widget.controller.deleteBackward(index);
+      widget.onCodeChanged?.call(widget.controller.code);
       _focus(target);
       return KeyEventResult.handled;
     }
@@ -129,6 +132,7 @@ class _OtpCodeInputState extends State<OtpCodeInput> {
 
   void _handleChanged(int index, String value) {
     final target = widget.controller.setDigit(index, value);
+    widget.onCodeChanged?.call(widget.controller.code);
     _focus(target);
   }
 

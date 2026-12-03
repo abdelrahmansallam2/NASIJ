@@ -16,7 +16,8 @@ Future<void> _pumpScreen(
   double topInset = 44,
   double bottomInset = 0,
   double textScale = 1,
-  ValueChanged<String>? onVerified,
+  Future<void> Function(String)? onCodeSubmitted,
+  Future<bool> Function()? onResendRequest,
   VoidCallback? onBack,
   VoidCallback? onEditEmail,
   VoidCallback? onBackToSignIn,
@@ -37,7 +38,8 @@ Future<void> _pumpScreen(
         child: RecoveryVerifyCodeScreen(
           initialEmail: email,
           controller: controller,
-          onVerified: onVerified,
+          onCodeSubmitted: onCodeSubmitted,
+          onResendRequest: onResendRequest,
           onBack: onBack,
           onEditEmail: onEditEmail,
           onBackToSignIn: onBackToSignIn,
@@ -228,10 +230,14 @@ void main() {
     tester,
   ) async {
     _setViewport(tester, const Size(390, 844));
-    final verified = <String>[];
-    final controller = OtpCodeController(onVerified: verified.add);
+    final submitted = <String>[];
+    final controller = OtpCodeController();
     addTearDown(controller.dispose);
-    await _pumpScreen(tester, controller: controller, onVerified: verified.add);
+    await _pumpScreen(
+      tester,
+      controller: controller,
+      onCodeSubmitted: (code) async => submitted.add(code),
+    );
     await tester.pump();
 
     FilledButton button = tester.widget<FilledButton>(
@@ -251,7 +257,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(RecoveryVerifyCodeScreen.verifyKey));
     await tester.pump();
-    expect(verified, isEmpty);
+    expect(submitted, isEmpty);
 
     await tester.enterText(
       find.byKey(RecoveryVerifyCodeScreen.otpKey(0)),
@@ -265,13 +271,16 @@ void main() {
 
     await tester.tap(find.byKey(RecoveryVerifyCodeScreen.verifyKey));
     await tester.pump();
-    expect(verified, ['123456']);
+    expect(submitted, ['123456']);
     controller.dispose();
   });
 
   testWidgets('resend countdown clears the code and restarts', (tester) async {
     _setViewport(tester, const Size(390, 844));
-    final controller = OtpCodeController(resendSeconds: 1);
+    final controller = OtpCodeController(
+      resendSeconds: 1,
+      resendRequest: () async => true,
+    );
     addTearDown(controller.dispose);
     await _pumpScreen(tester, controller: controller);
     await tester.pump();

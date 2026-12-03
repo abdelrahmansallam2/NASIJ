@@ -17,9 +17,9 @@ class RecoveryVerifyCodeScreen extends StatefulWidget {
     this.onBack,
     this.onEditEmail,
     this.onBackToSignIn,
-    this.onVerified,
+    this.onCodeSubmitted,
+    this.onCodeChanged,
     this.controller,
-    this.onVerifyRequest,
     this.onResendRequest,
   });
 
@@ -27,9 +27,9 @@ class RecoveryVerifyCodeScreen extends StatefulWidget {
   final VoidCallback? onBack;
   final VoidCallback? onEditEmail;
   final VoidCallback? onBackToSignIn;
-  final ValueChanged<String>? onVerified;
+  final Future<void> Function(String code)? onCodeSubmitted;
+  final ValueChanged<String>? onCodeChanged;
   final OtpCodeController? controller;
-  final VerifyEmailRequest? onVerifyRequest;
   final ResendCodeRequest? onResendRequest;
 
   static const String envelopeAsset = 'assets/icons/verify_email_envelope.png';
@@ -71,6 +71,7 @@ class _RecoveryVerifyCodeScreenState extends State<RecoveryVerifyCodeScreen> {
 
   late final OtpCodeController _controller;
   late final String _email;
+  bool _advancing = false;
 
   @override
   void initState() {
@@ -80,11 +81,7 @@ class _RecoveryVerifyCodeScreenState extends State<RecoveryVerifyCodeScreen> {
         : widget.initialEmail.trim();
     _controller =
         widget.controller ??
-        OtpCodeController(
-          verifyRequest: widget.onVerifyRequest,
-          resendRequest: widget.onResendRequest,
-          onVerified: widget.onVerified,
-        );
+        OtpCodeController(resendRequest: widget.onResendRequest);
   }
 
   @override
@@ -122,9 +119,19 @@ class _RecoveryVerifyCodeScreenState extends State<RecoveryVerifyCodeScreen> {
     Navigator.of(context).maybePop();
   }
 
-  void _handleVerify() {
-    if (!_controller.isCodeComplete || _controller.isSubmitting) return;
-    _controller.verify();
+  Future<void> _handleVerify() async {
+    if (!_controller.isCodeComplete || _controller.isResending || _advancing) {
+      return;
+    }
+    final callback = widget.onCodeSubmitted;
+    if (callback == null) return;
+    final code = _controller.code;
+    setState(() => _advancing = true);
+    try {
+      await callback(code);
+    } finally {
+      if (mounted) setState(() => _advancing = false);
+    }
   }
 
   @override
@@ -268,6 +275,7 @@ class _RecoveryVerifyCodeScreenState extends State<RecoveryVerifyCodeScreen> {
             inactiveColor: _green,
             textColor: _ink,
             fillColor: _background,
+            onCodeChanged: widget.onCodeChanged,
           ),
         ),
         SizedBox(height: 28 * scale),
@@ -292,7 +300,7 @@ class _RecoveryVerifyCodeScreenState extends State<RecoveryVerifyCodeScreen> {
               builder: (context, _) {
                 return FilledButton(
                   key: RecoveryVerifyCodeScreen.verifyKey,
-                  onPressed: _handleVerify,
+                  onPressed: _advancing ? null : _handleVerify,
                   style: ButtonStyle(
                     backgroundColor: const WidgetStatePropertyAll(_green),
                     foregroundColor: const WidgetStatePropertyAll(_cream),
@@ -314,7 +322,16 @@ class _RecoveryVerifyCodeScreenState extends State<RecoveryVerifyCodeScreen> {
                     ),
                     elevation: const WidgetStatePropertyAll(0),
                   ),
-                  child: Text(l10n.verifyCodeAction),
+                  child: _advancing
+                      ? SizedBox(
+                          width: 20 * scale,
+                          height: 20 * scale,
+                          child: const CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: _cream,
+                          ),
+                        )
+                      : Text(l10n.verifyCodeAction),
                 );
               },
             ),

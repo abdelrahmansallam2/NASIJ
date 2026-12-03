@@ -279,7 +279,8 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                                 builder: (context, _) {
                                   final enabled =
                                       _controller.isCodeComplete &&
-                                      !_controller.isSubmitting;
+                                      !_controller.isSubmitting &&
+                                      !_controller.isResending;
                                   return FilledButton(
                                     key: VerifyEmailScreen.verifyKey,
                                     onPressed: enabled
@@ -317,7 +318,19 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                                         0,
                                       ),
                                     ),
-                                    child: Text(l10n.verifyEmailAction),
+                                    child: _controller.isSubmitting
+                                        ? SizedBox(
+                                            width: 22 * s,
+                                            height: 22 * s,
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 2 * s,
+                                              valueColor:
+                                                  const AlwaysStoppedAnimation(
+                                                    _continueFg,
+                                                  ),
+                                            ),
+                                          )
+                                        : Text(l10n.verifyEmailAction),
                                   );
                                 },
                               ),
