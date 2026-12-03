@@ -30,10 +30,12 @@ dependencies:
   flutter:
     sdk: flutter
 
+  # The following adds the Cupertino Icons font to your application.
+  # Use with the CupertinoIcons class for iOS style icons.
+  cupertino_icons: ^1.0.8
   flutter_localizations:
     sdk: flutter
   intl: ^0.20.2
-  http: ^1.6.0
   shared_preferences: ^2.5.6
   flutter_svg: ^2.5.0
   path_parsing: ^1.1.0
@@ -64,6 +66,7 @@ flutter:
 
   assets:
     - assets/logos/nasig_logo_transparent.gif
+    - assets/logos/nasig_logo_transparent.png
     - assets/images/onboarding_create_sketch.png
     - assets/images/onboarding_create_shirt.png
     - assets/images/onboarding_preview_model.png
@@ -75,7 +78,6 @@ flutter:
     - assets/images/role_factory_tailor_dress_form.png
     - assets/icons/verify_email_envelope.png
     - assets/icons/account_ready_badge.png
-    - assets/icons/forgot_password_padlock.png
     - assets/images/nasij_glow_upper.png
     - assets/images/nasij_glow_lower.png
 

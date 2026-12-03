@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 
 import '../../../../shared/widgets/nasij_back_button.dart';
@@ -34,20 +33,6 @@ class RegistrationContactScreen extends StatefulWidget {
   static const Key signInKey = Key('registration-contact-sign-in');
   static const Key rolePillKey = Key('registration-contact-role-pill');
   static const Key helperTextKey = Key('registration-contact-helper');
-  static const Key specializationKey = Key(
-    'registration-contact-specialization',
-  );
-  static const Key bioKey = Key('registration-contact-bio');
-  static const Key experienceYearsKey = Key(
-    'registration-contact-experience-years',
-  );
-  static const Key factoryNameKey = Key('registration-contact-factory-name');
-  static const Key countryKey = Key('registration-contact-country');
-  static const Key cityKey = Key('registration-contact-city');
-  static const Key addressKey = Key('registration-contact-address');
-  static const Key productionCapacityKey = Key(
-    'registration-contact-production-capacity',
-  );
 
   @override
   State<RegistrationContactScreen> createState() =>
@@ -80,14 +65,6 @@ class _RegistrationContactScreenState extends State<RegistrationContactScreen> {
   late RegistrationDraft _draft;
   late final TextEditingController _emailController;
   late final TextEditingController _mobileController;
-  late final TextEditingController _specializationController;
-  late final TextEditingController _bioController;
-  late final TextEditingController _experienceYearsController;
-  late final TextEditingController _factoryNameController;
-  late final TextEditingController _countryController;
-  late final TextEditingController _cityController;
-  late final TextEditingController _addressController;
-  late final TextEditingController _productionCapacityController;
   final FocusNode _emailFocus = FocusNode();
   final FocusNode _mobileFocus = FocusNode();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
@@ -100,34 +77,12 @@ class _RegistrationContactScreenState extends State<RegistrationContactScreen> {
     _draft = widget.initialDraft;
     _emailController = TextEditingController(text: _draft.email);
     _mobileController = TextEditingController(text: _draft.mobileNumber);
-    _specializationController = TextEditingController(
-      text: _draft.specialization,
-    );
-    _bioController = TextEditingController(text: _draft.bio);
-    _experienceYearsController = TextEditingController(
-      text: _draft.experienceYears,
-    );
-    _factoryNameController = TextEditingController(text: _draft.factoryName);
-    _countryController = TextEditingController(text: _draft.country);
-    _cityController = TextEditingController(text: _draft.city);
-    _addressController = TextEditingController(text: _draft.address);
-    _productionCapacityController = TextEditingController(
-      text: _draft.productionCapacityPerMonth,
-    );
   }
 
   @override
   void dispose() {
     _emailController.dispose();
     _mobileController.dispose();
-    _specializationController.dispose();
-    _bioController.dispose();
-    _experienceYearsController.dispose();
-    _factoryNameController.dispose();
-    _countryController.dispose();
-    _cityController.dispose();
-    _addressController.dispose();
-    _productionCapacityController.dispose();
     _emailFocus.dispose();
     _mobileFocus.dispose();
     super.dispose();
@@ -153,26 +108,7 @@ class _RegistrationContactScreenState extends State<RegistrationContactScreen> {
     _draft = _draft.copyWith(
       email: _emailController.text,
       mobileNumber: _mobileController.text,
-      specialization: _specializationController.text,
-      bio: _bioController.text,
-      experienceYears: _experienceYearsController.text,
-      factoryName: _factoryNameController.text,
-      country: _countryController.text,
-      city: _cityController.text,
-      address: _addressController.text,
-      productionCapacityPerMonth: _productionCapacityController.text,
     );
-  }
-
-  void _syncRoleControllers() {
-    _specializationController.text = _draft.specialization;
-    _bioController.text = _draft.bio;
-    _experienceYearsController.text = _draft.experienceYears;
-    _factoryNameController.text = _draft.factoryName;
-    _countryController.text = _draft.country;
-    _cityController.text = _draft.city;
-    _addressController.text = _draft.address;
-    _productionCapacityController.text = _draft.productionCapacityPerMonth;
   }
 
   void _handleBack() {
@@ -189,15 +125,12 @@ class _RegistrationContactScreenState extends State<RegistrationContactScreen> {
     if (_changingRole) return;
     _changingRole = true;
     _syncDraftFromFields();
-    var selectedCustomerType = _draft.customerType;
     Navigator.of(context)
         .push<ChooseRoleOption>(
           MaterialPageRoute(
             builder: (_) => ChooseRoleScreen(
               key: const Key('registration-contact-edit-role'),
               initialSelection: _draft.role,
-              initialCustomerType: _draft.customerType,
-              onCustomerTypeChanged: (type) => selectedCustomerType = type,
               onBack: () => Navigator.of(context).pop(),
               onContinue: (role) => Navigator.of(context).pop(role),
             ),
@@ -206,23 +139,7 @@ class _RegistrationContactScreenState extends State<RegistrationContactScreen> {
         .then((selected) {
           if (!mounted) return;
           if (selected != null) {
-            setState(
-              () => _draft = _draft.copyWith(
-                role: selected,
-                customerType: selectedCustomerType,
-                clearCustomerType: selectedCustomerType == null,
-              ),
-            );
-            // copyWith clears role-specific values on a role change, so the
-            // text controllers must mirror that cleanup.
-            _syncRoleControllers();
-          } else if (selectedCustomerType != _draft.customerType) {
-            setState(
-              () => _draft = _draft.copyWith(
-                customerType: selectedCustomerType,
-                clearCustomerType: selectedCustomerType == null,
-              ),
-            );
+            setState(() => _draft = _draft.copyWith(role: selected));
           }
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (mounted) _changingRole = false;
@@ -316,82 +233,6 @@ class _RegistrationContactScreenState extends State<RegistrationContactScreen> {
     return null;
   }
 
-  String? _validateSpecialization(String? value, AppLocalizations l10n) {
-    if (!_submitted) return null;
-    return AuthValidators.requiredText(
-      value,
-      requiredMessage: l10n.specializationRequired,
-      tooLongMessage: l10n.specializationTooLong,
-      maxLength: AuthValidators.specializationMaxLength,
-    );
-  }
-
-  String? _validateBio(String? value, AppLocalizations l10n) {
-    if (!_submitted) return null;
-    return AuthValidators.optionalText(
-      value,
-      tooLongMessage: l10n.bioTooLong,
-      maxLength: AuthValidators.bioMaxLength,
-    );
-  }
-
-  String? _validateExperience(String? value, AppLocalizations l10n) {
-    if (!_submitted) return null;
-    return AuthValidators.wholeNumber(
-      value,
-      requiredMessage: l10n.experienceYearsRequired,
-      invalidMessage: l10n.experienceYearsInvalid,
-    );
-  }
-
-  String? _validateFactoryName(String? value, AppLocalizations l10n) {
-    if (!_submitted) return null;
-    return AuthValidators.requiredText(
-      value,
-      requiredMessage: l10n.factoryNameRequired,
-      tooLongMessage: l10n.factoryNameTooLong,
-      maxLength: AuthValidators.factoryNameMaxLength,
-    );
-  }
-
-  String? _validateCountry(String? value, AppLocalizations l10n) {
-    if (!_submitted) return null;
-    return AuthValidators.requiredText(
-      value,
-      requiredMessage: l10n.countryRequired,
-      tooLongMessage: l10n.countryTooLong,
-      maxLength: AuthValidators.countryMaxLength,
-    );
-  }
-
-  String? _validateCity(String? value, AppLocalizations l10n) {
-    if (!_submitted) return null;
-    return AuthValidators.requiredText(
-      value,
-      requiredMessage: l10n.cityRequired,
-      tooLongMessage: l10n.cityTooLong,
-      maxLength: AuthValidators.cityMaxLength,
-    );
-  }
-
-  String? _validateAddress(String? value, AppLocalizations l10n) {
-    if (!_submitted) return null;
-    return AuthValidators.optionalText(
-      value,
-      tooLongMessage: l10n.addressTooLong,
-      maxLength: AuthValidators.addressMaxLength,
-    );
-  }
-
-  String? _validateProductionCapacity(String? value, AppLocalizations l10n) {
-    if (!_submitted) return null;
-    return AuthValidators.wholeNumber(
-      value,
-      requiredMessage: l10n.productionCapacityRequired,
-      invalidMessage: l10n.productionCapacityInvalid,
-    );
-  }
-
   void _submit() {
     setState(() => _submitted = true);
     final valid = _formKey.currentState?.validate() ?? false;
@@ -399,14 +240,6 @@ class _RegistrationContactScreenState extends State<RegistrationContactScreen> {
     final next = _draft.copyWith(
       email: _emailController.text.trim(),
       mobileNumber: _mobileController.text.trim(),
-      specialization: _specializationController.text.trim(),
-      bio: _bioController.text.trim(),
-      experienceYears: _experienceYearsController.text.trim(),
-      factoryName: _factoryNameController.text.trim(),
-      country: _countryController.text.trim(),
-      city: _cityController.text.trim(),
-      address: _addressController.text.trim(),
-      productionCapacityPerMonth: _productionCapacityController.text.trim(),
     );
     _draft = next;
     widget.onContinue?.call(next);
@@ -449,53 +282,6 @@ class _RegistrationContactScreenState extends State<RegistrationContactScreen> {
         color: _green,
       ),
     );
-
-    Widget sectionTitle(String text) => Text(
-      text,
-      style: TextStyle(
-        fontFamily: 'Inter',
-        fontSize: 16 * s,
-        fontWeight: FontWeight.w600,
-        height: 22 / 16,
-        color: _green,
-      ),
-    );
-
-    Widget roleTextField({
-      required Key key,
-      required TextEditingController controller,
-      required String label,
-      required String hint,
-      required String? Function(String?) validator,
-      TextInputType? keyboardType,
-      List<TextInputFormatter>? inputFormatters,
-      int maxLines = 1,
-      TextInputAction textInputAction = TextInputAction.next,
-    }) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          fieldLabel(label),
-          SizedBox(height: 8 * s),
-          SizedBox(
-            width: 342 * s,
-            child: TextFormField(
-              key: key,
-              controller: controller,
-              keyboardType: keyboardType,
-              inputFormatters: inputFormatters,
-              maxLines: maxLines,
-              textInputAction: textInputAction,
-              cursorColor: RegistrationFieldStyle.labelGreen,
-              style: RegistrationFieldStyle.textStyle(s: s, fill: _bg),
-              decoration: decoration(hint),
-              validator: validator,
-            ),
-          ),
-          SizedBox(height: 24 * s),
-        ],
-      );
-    }
 
     final canvas = SizedBox(
       width: w,
@@ -754,87 +540,6 @@ class _RegistrationContactScreenState extends State<RegistrationContactScreen> {
                               ),
                             ),
                             SizedBox(height: 24 * s),
-                            if (_draft.isDesigner) ...[
-                              sectionTitle(l10n.designerDetailsSection),
-                              SizedBox(height: 12 * s),
-                              roleTextField(
-                                key:
-                                    RegistrationContactScreen.specializationKey,
-                                controller: _specializationController,
-                                label: l10n.specializationLabel,
-                                hint: l10n.enterSpecialization,
-                                validator: (v) =>
-                                    _validateSpecialization(v, l10n),
-                              ),
-                              roleTextField(
-                                key: RegistrationContactScreen
-                                    .experienceYearsKey,
-                                controller: _experienceYearsController,
-                                label: l10n.experienceYearsLabel,
-                                hint: l10n.enterExperienceYears,
-                                keyboardType: TextInputType.number,
-                                inputFormatters: [
-                                  FilteringTextInputFormatter.digitsOnly,
-                                ],
-                                validator: (v) => _validateExperience(v, l10n),
-                              ),
-                              roleTextField(
-                                key: RegistrationContactScreen.bioKey,
-                                controller: _bioController,
-                                label: l10n.bioLabel,
-                                hint: l10n.enterBio,
-                                maxLines: 3,
-                                textInputAction: TextInputAction.newline,
-                                validator: (v) => _validateBio(v, l10n),
-                              ),
-                            ],
-                            if (_draft.isFactoryTailor) ...[
-                              sectionTitle(l10n.factoryDetailsSection),
-                              SizedBox(height: 12 * s),
-                              roleTextField(
-                                key: RegistrationContactScreen.factoryNameKey,
-                                controller: _factoryNameController,
-                                label: l10n.factoryNameLabel,
-                                hint: l10n.enterFactoryName,
-                                validator: (v) => _validateFactoryName(v, l10n),
-                              ),
-                              roleTextField(
-                                key: RegistrationContactScreen.countryKey,
-                                controller: _countryController,
-                                label: l10n.countryLabel,
-                                hint: l10n.enterCountry,
-                                validator: (v) => _validateCountry(v, l10n),
-                              ),
-                              roleTextField(
-                                key: RegistrationContactScreen.cityKey,
-                                controller: _cityController,
-                                label: l10n.cityLabel,
-                                hint: l10n.enterCity,
-                                validator: (v) => _validateCity(v, l10n),
-                              ),
-                              roleTextField(
-                                key: RegistrationContactScreen
-                                    .productionCapacityKey,
-                                controller: _productionCapacityController,
-                                label: l10n.productionCapacityLabel,
-                                hint: l10n.enterProductionCapacity,
-                                keyboardType: TextInputType.number,
-                                inputFormatters: [
-                                  FilteringTextInputFormatter.digitsOnly,
-                                ],
-                                validator: (v) =>
-                                    _validateProductionCapacity(v, l10n),
-                              ),
-                              roleTextField(
-                                key: RegistrationContactScreen.addressKey,
-                                controller: _addressController,
-                                label: l10n.addressLabel,
-                                hint: l10n.enterAddress,
-                                maxLines: 3,
-                                textInputAction: TextInputAction.newline,
-                                validator: (v) => _validateAddress(v, l10n),
-                              ),
-                            ],
                             const Spacer(),
                             SizedBox(
                               width: 342 * s,

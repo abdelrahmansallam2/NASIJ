@@ -1,15 +1,10 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 
 import '../../../../shared/widgets/nasij_back_button.dart';
 import '../../../onboarding/widgets/nasij_background_glows.dart';
 import '../../../onboarding/widgets/nasij_header_logo.dart';
-import '../../validators/auth_validators.dart';
-import '../services/registration_api_client.dart';
-import '../services/registration_error_messages.dart';
-import '../../widgets/auth_password_field.dart';
+import '../../widgets/auth_password_visibility_toggle.dart';
 import '../models/choose_role_option.dart';
 import '../models/registration_draft.dart';
 import '../widgets/registration_field_style.dart';
@@ -22,22 +17,12 @@ class RegistrationPasswordScreen extends StatefulWidget {
     this.onBack,
     this.onSignIn,
     this.onContinue,
-    this.onRoleSelected,
-    this.onReviewDetails,
   });
 
   final RegistrationDraft initialDraft;
   final ValueChanged<RegistrationDraft>? onBack;
   final ValueChanged<RegistrationDraft>? onSignIn;
-  final FutureOr<void> Function(RegistrationDraft draft)? onContinue;
-
-  /// Called after a role change to Designer or Factory. The onboarding flow
-  /// uses this to return to the details step so required role fields can be
-  /// collected and validated again.
-  final ValueChanged<RegistrationDraft>? onRoleSelected;
-
-  /// Returns to the contact/details step after backend field-level errors.
-  final ValueChanged<RegistrationDraft>? onReviewDetails;
+  final ValueChanged<RegistrationDraft>? onContinue;
 
   static const Key backKey = Key('registration-password-back');
   static const Key changeRoleKey = Key('registration-password-change-role');
@@ -55,19 +40,6 @@ class RegistrationPasswordScreen extends StatefulWidget {
   static const Key termsTextKey = Key('registration-password-terms-text');
   static const Key termsErrorKey = Key('registration-password-terms-error');
   static const Key continueKey = Key('registration-password-continue');
-  static const Key submissionErrorKey = Key(
-    'registration-password-submission-error',
-  );
-  static const Key customerTypeCorrectionKey = Key(
-    'registration-password-customer-type-correction',
-  );
-  static const Key reviewDetailsKey = Key(
-    'registration-password-review-details',
-  );
-  static const Key conflictSignInKey = Key(
-    'registration-password-conflict-sign-in',
-  );
-  static const Key fieldErrorsKey = Key('registration-password-field-errors');
   static const Key signInKey = Key('registration-password-sign-in');
 
   @override
@@ -95,12 +67,6 @@ class _RegistrationPasswordScreenState
   bool _obscurePassword = true;
   bool _obscureConfirm = true;
   bool _submitted = false;
-  bool _submitting = false;
-  String? _submissionError;
-  List<String> _fieldErrorMessages = const [];
-  bool _customerTypeCorrectionAvailable = false;
-  bool _reviewDetailsAvailable = false;
-  bool _showConflictSignIn = false;
   bool _changingRole = false;
 
   @override
@@ -132,11 +98,13 @@ class _RegistrationPasswordScreenState
   }
 
   void _syncDraftFromFields() {
-    _draft = _draft.copyWith(password: _passwordController.text);
+    _draft = _draft.copyWith(
+      password: _passwordController.text,
+      acceptedTerms: _draft.acceptedTerms,
+    );
   }
 
   void _handleBack() {
-    if (_submitting) return;
     _syncDraftFromFields();
     final onBack = widget.onBack;
     if (onBack != null) {
@@ -147,31 +115,20 @@ class _RegistrationPasswordScreenState
   }
 
   void _openSignIn() {
-    if (_submitting) return;
     _syncDraftFromFields();
     widget.onSignIn?.call(_draft);
   }
 
-  void _openReviewDetails() {
-    if (_submitting) return;
-    _syncDraftFromFields();
-    widget.onReviewDetails?.call(_draft);
-  }
-
   void _openChangeRole() {
-    if (_changingRole || _submitting) return;
+    if (_changingRole) return;
     _changingRole = true;
     _syncDraftFromFields();
-    final previousRole = _draft.role;
-    var selectedCustomerType = _draft.customerType;
     Navigator.of(context)
         .push<ChooseRoleOption>(
           MaterialPageRoute(
             builder: (_) => ChooseRoleScreen(
               key: const Key('registration-password-edit-role'),
               initialSelection: _draft.role,
-              initialCustomerType: _draft.customerType,
-              onCustomerTypeChanged: (type) => selectedCustomerType = type,
               onBack: () => Navigator.of(context).pop(),
               onContinue: (role) => Navigator.of(context).pop(role),
             ),
@@ -180,27 +137,7 @@ class _RegistrationPasswordScreenState
         .then((selected) {
           if (!mounted) return;
           if (selected != null) {
-            setState(
-              () => _draft = _draft.copyWith(
-                role: selected,
-                customerType: selectedCustomerType,
-                clearCustomerType: selectedCustomerType == null,
-              ),
-            );
-            // Designer and Factory profiles need required fields that live on
-            // the details step. Return there instead of submitting an empty
-            // role profile.
-            if (selected != previousRole &&
-                selected != ChooseRoleOption.customer) {
-              widget.onRoleSelected?.call(_draft);
-            }
-          } else if (selectedCustomerType != _draft.customerType) {
-            setState(
-              () => _draft = _draft.copyWith(
-                customerType: selectedCustomerType,
-                clearCustomerType: selectedCustomerType == null,
-              ),
-            );
+            setState(() => _draft = _draft.copyWith(role: selected));
           }
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (mounted) _changingRole = false;
@@ -210,89 +147,27 @@ class _RegistrationPasswordScreenState
 
   String? _validatePassword(String? value, AppLocalizations l10n) {
     if (!_submitted) return null;
-    return AuthValidators.registrationPassword(value, l10n);
+    if ((value ?? '').isEmpty) return l10n.passwordRequired;
+    return null;
   }
 
   String? _validateConfirm(String? value, AppLocalizations l10n) {
     if (!_submitted) return null;
-    return AuthValidators.confirmPassword(
-      value,
-      _passwordController.text,
-      l10n,
-    );
+    if ((value ?? '').isEmpty) return l10n.confirmPasswordRequired;
+    if (value != _passwordController.text) return l10n.passwordsDoNotMatch;
+    return null;
   }
 
-  static const Set<String> _detailsFields = {
-    'name',
-    'email',
-    'phonenumber',
-    'specialization',
-    'bio',
-    'experienceyears',
-    'factoryname',
-    'country',
-    'city',
-    'address',
-    'productioncapacitypermonth',
-  };
-
-  String _errorMessage(AppLocalizations l10n, RegistrationApiException error) {
-    return RegistrationErrorMessages.general(error, l10n);
-  }
-
-  Future<void> _submit() async {
-    if (_submitting) return;
+  void _submit() {
     setState(() => _submitted = true);
     final valid = _formKey.currentState?.validate() ?? false;
     if (!valid || !_draft.acceptedTerms) return;
     final next = _draft.copyWith(
       password: _passwordController.text,
-      confirmPassword: _confirmController.text,
+      acceptedTerms: true,
     );
     _draft = next;
-    final onContinue = widget.onContinue;
-    if (onContinue == null) return;
-
-    setState(() {
-      _submitting = true;
-      _submissionError = null;
-      _fieldErrorMessages = const [];
-      _customerTypeCorrectionAvailable = false;
-      _reviewDetailsAvailable = false;
-      _showConflictSignIn = false;
-    });
-    try {
-      await onContinue(next);
-    } on RegistrationApiException catch (error) {
-      if (mounted) {
-        final l10n = AppLocalizations.of(context)!;
-        setState(() {
-          _submissionError = _errorMessage(l10n, error);
-          _fieldErrorMessages = RegistrationErrorMessages.fieldMessages(
-            error,
-            l10n,
-          );
-          _customerTypeCorrectionAvailable = RegistrationErrorMessages.hasField(
-            error,
-            const {'customertype'},
-          );
-          _reviewDetailsAvailable =
-              error.kind == RegistrationFailureKind.validationError &&
-              RegistrationErrorMessages.hasField(error, _detailsFields);
-          _showConflictSignIn = error.isDuplicateAccount;
-        });
-      }
-    } catch (_) {
-      if (mounted) {
-        setState(
-          () => _submissionError = AppLocalizations.of(
-            context,
-          )!.registrationFailed,
-        );
-      }
-    } finally {
-      if (mounted) setState(() => _submitting = false);
-    }
+    widget.onContinue?.call(next);
   }
 
   @override
@@ -329,6 +204,16 @@ class _RegistrationPasswordScreenState
         color: _green,
       ),
     );
+
+    InputDecoration fieldDecoration(String hint, Widget suffix) =>
+        RegistrationFieldStyle.decoration(
+          s: s,
+          hintText: hint,
+          fill: _bg,
+        ).copyWith(
+          suffixIcon: suffix,
+          suffixIconConstraints: BoxConstraints.tight(Size(48 * s, 48 * s)),
+        );
 
     final canvas = SizedBox(
       width: w,
@@ -509,24 +394,36 @@ class _RegistrationPasswordScreenState
                             SizedBox(height: 8 * s),
                             SizedBox(
                               width: 342 * s,
-                              child: AuthPasswordField(
-                                fieldKey:
-                                    RegistrationPasswordScreen.passwordKey,
-                                toggleKey:
-                                    RegistrationPasswordScreen.showPasswordKey,
+                              child: TextFormField(
+                                key: RegistrationPasswordScreen.passwordKey,
                                 controller: _passwordController,
                                 focusNode: _passwordFocus,
-                                enabled: !_submitting,
-                                scale: s,
-                                hintText: l10n.enterPassword,
-                                obscure: _obscurePassword,
-                                toggleTooltip: _obscurePassword
-                                    ? l10n.showPassword
-                                    : l10n.hidePassword,
-                                onToggle: () => setState(
-                                  () => _obscurePassword = !_obscurePassword,
-                                ),
+                                obscureText: _obscurePassword,
+                                autofillHints: const [
+                                  AutofillHints.newPassword,
+                                ],
                                 textInputAction: TextInputAction.next,
+                                cursorColor: RegistrationFieldStyle.labelGreen,
+                                style: RegistrationFieldStyle.textStyle(
+                                  s: s,
+                                  fill: _bg,
+                                ),
+                                decoration: fieldDecoration(
+                                  l10n.enterPassword,
+                                  AuthPasswordVisibilityToggle(
+                                    key: RegistrationPasswordScreen
+                                        .showPasswordKey,
+                                    scale: s,
+                                    obscure: _obscurePassword,
+                                    tooltip: _obscurePassword
+                                        ? l10n.showPassword
+                                        : l10n.hidePassword,
+                                    onPressed: () => setState(
+                                      () =>
+                                          _obscurePassword = !_obscurePassword,
+                                    ),
+                                  ),
+                                ),
                                 onFieldSubmitted: (_) =>
                                     _confirmFocus.requestFocus(),
                                 validator: (v) => _validatePassword(v, l10n),
@@ -537,25 +434,37 @@ class _RegistrationPasswordScreenState
                             SizedBox(height: 8 * s),
                             SizedBox(
                               width: 342 * s,
-                              child: AuthPasswordField(
-                                fieldKey: RegistrationPasswordScreen
+                              child: TextFormField(
+                                key: RegistrationPasswordScreen
                                     .confirmPasswordKey,
-                                toggleKey: RegistrationPasswordScreen
-                                    .showConfirmPasswordKey,
                                 controller: _confirmController,
                                 focusNode: _confirmFocus,
-                                enabled: !_submitting,
-                                scale: s,
-                                hintText: l10n.enterConfirmPassword,
-                                obscure: _obscureConfirm,
-                                toggleTooltip: _obscureConfirm
-                                    ? l10n.showConfirmPassword
-                                    : l10n.hideConfirmPassword,
-                                onToggle: () => setState(
-                                  () => _obscureConfirm = !_obscureConfirm,
-                                ),
+                                obscureText: _obscureConfirm,
+                                autofillHints: const [
+                                  AutofillHints.newPassword,
+                                ],
                                 textInputAction: TextInputAction.done,
                                 onFieldSubmitted: (_) => _submit(),
+                                cursorColor: RegistrationFieldStyle.labelGreen,
+                                style: RegistrationFieldStyle.textStyle(
+                                  s: s,
+                                  fill: _bg,
+                                ),
+                                decoration: fieldDecoration(
+                                  l10n.enterConfirmPassword,
+                                  AuthPasswordVisibilityToggle(
+                                    key: RegistrationPasswordScreen
+                                        .showConfirmPasswordKey,
+                                    scale: s,
+                                    obscure: _obscureConfirm,
+                                    tooltip: _obscureConfirm
+                                        ? l10n.showConfirmPassword
+                                        : l10n.hideConfirmPassword,
+                                    onPressed: () => setState(
+                                      () => _obscureConfirm = !_obscureConfirm,
+                                    ),
+                                  ),
+                                ),
                                 validator: (v) => _validateConfirm(v, l10n),
                               ),
                             ),
@@ -569,14 +478,11 @@ class _RegistrationPasswordScreenState
                                   child: InkWell(
                                     key: RegistrationPasswordScreen
                                         .termsCheckboxKey,
-                                    onTap: _submitting
-                                        ? null
-                                        : () => setState(
-                                            () => _draft = _draft.copyWith(
-                                              acceptedTerms:
-                                                  !_draft.acceptedTerms,
-                                            ),
-                                          ),
+                                    onTap: () => setState(
+                                      () => _draft = _draft.copyWith(
+                                        acceptedTerms: !_draft.acceptedTerms,
+                                      ),
+                                    ),
                                     child: Center(
                                       child: Container(
                                         width: 20 * s,
@@ -664,119 +570,6 @@ class _RegistrationPasswordScreenState
                                   ),
                                 ),
                               ),
-                            if (_submissionError != null)
-                              Padding(
-                                padding: EdgeInsets.only(top: 8 * s),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      key: RegistrationPasswordScreen
-                                          .submissionErrorKey,
-                                      _submissionError!,
-                                      textAlign: TextAlign.start,
-                                      style: TextStyle(
-                                        fontFamily: 'Inter',
-                                        fontSize: 12 * s,
-                                        height: 16 / 12,
-                                        color: RegistrationFieldStyle.error,
-                                      ),
-                                    ),
-                                    if (_fieldErrorMessages.isNotEmpty)
-                                      Padding(
-                                        key: RegistrationPasswordScreen
-                                            .fieldErrorsKey,
-                                        padding: EdgeInsets.only(top: 4 * s),
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            for (final message
-                                                in _fieldErrorMessages)
-                                              Text(
-                                                message,
-                                                textAlign: TextAlign.start,
-                                                style: TextStyle(
-                                                  fontFamily: 'Inter',
-                                                  fontSize: 12 * s,
-                                                  height: 16 / 12,
-                                                  color: RegistrationFieldStyle
-                                                      .error,
-                                                ),
-                                              ),
-                                          ],
-                                        ),
-                                      ),
-                                    if (_showConflictSignIn)
-                                      TextButton(
-                                        key: RegistrationPasswordScreen
-                                            .conflictSignInKey,
-                                        onPressed: _openSignIn,
-                                        style: TextButton.styleFrom(
-                                          foregroundColor: _green,
-                                          padding: EdgeInsets.symmetric(
-                                            horizontal: 4 * s,
-                                            vertical: 4 * s,
-                                          ),
-                                          visualDensity: VisualDensity.compact,
-                                        ),
-                                        child: Text(
-                                          l10n.signIn,
-                                          style: TextStyle(
-                                            fontFamily: 'Inter',
-                                            fontSize: 13 * s,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                      ),
-                                    if (_customerTypeCorrectionAvailable)
-                                      TextButton(
-                                        key: RegistrationPasswordScreen
-                                            .customerTypeCorrectionKey,
-                                        onPressed: _openChangeRole,
-                                        style: TextButton.styleFrom(
-                                          foregroundColor: _green,
-                                          padding: EdgeInsets.symmetric(
-                                            horizontal: 4 * s,
-                                            vertical: 4 * s,
-                                          ),
-                                          visualDensity: VisualDensity.compact,
-                                        ),
-                                        child: Text(
-                                          l10n.reviewCustomerType,
-                                          style: TextStyle(
-                                            fontFamily: 'Inter',
-                                            fontSize: 13 * s,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                      ),
-                                    if (_reviewDetailsAvailable &&
-                                        widget.onReviewDetails != null)
-                                      TextButton(
-                                        key: RegistrationPasswordScreen
-                                            .reviewDetailsKey,
-                                        onPressed: _openReviewDetails,
-                                        style: TextButton.styleFrom(
-                                          foregroundColor: _green,
-                                          padding: EdgeInsets.symmetric(
-                                            horizontal: 4 * s,
-                                            vertical: 4 * s,
-                                          ),
-                                          visualDensity: VisualDensity.compact,
-                                        ),
-                                        child: Text(
-                                          l10n.reviewDetails,
-                                          style: TextStyle(
-                                            fontFamily: 'Inter',
-                                            fontSize: 13 * s,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                      ),
-                                  ],
-                                ),
-                              ),
                             SizedBox(height: 24 * s),
                             const Spacer(),
                             SizedBox(
@@ -784,7 +577,7 @@ class _RegistrationPasswordScreenState
                               height: 56 * s,
                               child: FilledButton(
                                 key: RegistrationPasswordScreen.continueKey,
-                                onPressed: _submitting ? null : _submit,
+                                onPressed: _submit,
                                 style: ButtonStyle(
                                   backgroundColor:
                                       WidgetStateProperty.resolveWith(
@@ -817,19 +610,7 @@ class _RegistrationPasswordScreenState
                                   ),
                                   elevation: const WidgetStatePropertyAll(0),
                                 ),
-                                child: _submitting
-                                    ? SizedBox(
-                                        width: 22 * s,
-                                        height: 22 * s,
-                                        child: CircularProgressIndicator(
-                                          strokeWidth: 2 * s,
-                                          valueColor:
-                                              const AlwaysStoppedAnimation(
-                                                _continueFg,
-                                              ),
-                                        ),
-                                      )
-                                    : Text(l10n.createAccount),
+                                child: Text(l10n.createAccount),
                               ),
                             ),
                             SizedBox(height: 8 * s),
@@ -838,8 +619,7 @@ class _RegistrationPasswordScreenState
                               height: 48 * s,
                               child: TextButton(
                                 key: RegistrationPasswordScreen.signInKey,
-                                onPressed:
-                                    _submitting || widget.onSignIn == null
+                                onPressed: widget.onSignIn == null
                                     ? null
                                     : _openSignIn,
                                 style: ButtonStyle(
@@ -884,7 +664,7 @@ class _RegistrationPasswordScreenState
     );
 
     return PopScope(
-      canPop: !_submitting && widget.onBack == null,
+      canPop: widget.onBack == null,
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) return;
         _handleBack();

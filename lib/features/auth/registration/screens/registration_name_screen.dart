@@ -4,7 +4,6 @@ import 'package:nasij/l10n/app_localizations.dart';
 import '../../../../shared/widgets/nasij_back_button.dart';
 import '../../../onboarding/widgets/nasij_background_glows.dart';
 import '../../../onboarding/widgets/nasij_header_logo.dart';
-import '../../validators/auth_validators.dart';
 import '../models/choose_role_option.dart';
 import '../models/registration_draft.dart';
 import '../widgets/registration_field_style.dart';
@@ -99,15 +98,12 @@ class _RegistrationNameScreenState extends State<RegistrationNameScreen> {
     if (_changingRole) return;
     _changingRole = true;
     _syncDraftFromFields();
-    var selectedCustomerType = _draft.customerType;
     Navigator.of(context)
         .push<ChooseRoleOption>(
           MaterialPageRoute(
             builder: (_) => ChooseRoleScreen(
               key: const Key('registration-name-edit-role'),
               initialSelection: _draft.role,
-              initialCustomerType: _draft.customerType,
-              onCustomerTypeChanged: (type) => selectedCustomerType = type,
               onBack: () => Navigator.of(context).pop(),
               onContinue: (role) => Navigator.of(context).pop(role),
             ),
@@ -116,20 +112,7 @@ class _RegistrationNameScreenState extends State<RegistrationNameScreen> {
         .then((selected) {
           if (!mounted) return;
           if (selected != null) {
-            setState(
-              () => _draft = _draft.copyWith(
-                role: selected,
-                customerType: selectedCustomerType,
-                clearCustomerType: selectedCustomerType == null,
-              ),
-            );
-          } else if (selectedCustomerType != _draft.customerType) {
-            setState(
-              () => _draft = _draft.copyWith(
-                customerType: selectedCustomerType,
-                clearCustomerType: selectedCustomerType == null,
-              ),
-            );
+            setState(() => _draft = _draft.copyWith(role: selected));
           }
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (mounted) _changingRole = false;
@@ -137,15 +120,9 @@ class _RegistrationNameScreenState extends State<RegistrationNameScreen> {
         });
   }
 
-  String? _validateName(
-    String? value,
-    String requiredMessage,
-    String tooLongMessage,
-  ) {
+  String? _validateName(String? value, String requiredMessage) {
     if (!_submitted) return null;
-    final text = value?.trim() ?? '';
-    if (text.isEmpty) return requiredMessage;
-    if (text.length > AuthValidators.nameMaxLength) return tooLongMessage;
+    if (value == null || value.trim().isEmpty) return requiredMessage;
     return null;
   }
 
@@ -353,72 +330,56 @@ class _RegistrationNameScreenState extends State<RegistrationNameScreen> {
             24,
             356,
             342,
-            320,
+            240,
             Form(
               key: _formKey,
               autovalidateMode: _submitted
                   ? AutovalidateMode.always
                   : AutovalidateMode.disabled,
-              child: SingleChildScrollView(
-                primary: false,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    fieldLabel(l10n.firstName),
-                    SizedBox(height: 8 * s),
-                    SizedBox(
-                      width: 342 * s,
-                      child: TextFormField(
-                        key: RegistrationNameScreen.firstNameKey,
-                        controller: _firstController,
-                        focusNode: _firstFocus,
-                        textInputAction: TextInputAction.next,
-                        keyboardType: TextInputType.name,
-                        autofillHints: const [AutofillHints.givenName],
-                        textCapitalization: TextCapitalization.words,
-                        cursorColor: RegistrationFieldStyle.labelGreen,
-                        style: RegistrationFieldStyle.textStyle(
-                          s: s,
-                          fill: _bg,
-                        ),
-                        decoration: decoration(l10n.enterFirstName),
-                        onFieldSubmitted: (_) => _lastFocus.requestFocus(),
-                        validator: (v) => _validateName(
-                          v,
-                          l10n.firstNameRequired,
-                          l10n.registrationNameTooLong,
-                        ),
-                      ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  fieldLabel(l10n.firstName),
+                  SizedBox(height: 8 * s),
+                  SizedBox(
+                    width: 342 * s,
+                    child: TextFormField(
+                      key: RegistrationNameScreen.firstNameKey,
+                      controller: _firstController,
+                      focusNode: _firstFocus,
+                      textInputAction: TextInputAction.next,
+                      keyboardType: TextInputType.name,
+                      autofillHints: const [AutofillHints.givenName],
+                      textCapitalization: TextCapitalization.words,
+                      cursorColor: RegistrationFieldStyle.labelGreen,
+                      style: RegistrationFieldStyle.textStyle(s: s, fill: _bg),
+                      decoration: decoration(l10n.enterFirstName),
+                      onFieldSubmitted: (_) => _lastFocus.requestFocus(),
+                      validator: (v) =>
+                          _validateName(v, l10n.firstNameRequired),
                     ),
-                    SizedBox(height: 24 * s),
-                    fieldLabel(l10n.lastName),
-                    SizedBox(height: 8 * s),
-                    SizedBox(
-                      width: 342 * s,
-                      child: TextFormField(
-                        key: RegistrationNameScreen.lastNameKey,
-                        controller: _lastController,
-                        focusNode: _lastFocus,
-                        textInputAction: TextInputAction.done,
-                        keyboardType: TextInputType.name,
-                        autofillHints: const [AutofillHints.familyName],
-                        textCapitalization: TextCapitalization.words,
-                        cursorColor: RegistrationFieldStyle.labelGreen,
-                        style: RegistrationFieldStyle.textStyle(
-                          s: s,
-                          fill: _bg,
-                        ),
-                        decoration: decoration(l10n.enterLastName),
-                        onFieldSubmitted: (_) => _submit(),
-                        validator: (v) => _validateName(
-                          v,
-                          l10n.lastNameRequired,
-                          l10n.registrationNameTooLong,
-                        ),
-                      ),
+                  ),
+                  SizedBox(height: 24 * s),
+                  fieldLabel(l10n.lastName),
+                  SizedBox(height: 8 * s),
+                  SizedBox(
+                    width: 342 * s,
+                    child: TextFormField(
+                      key: RegistrationNameScreen.lastNameKey,
+                      controller: _lastController,
+                      focusNode: _lastFocus,
+                      textInputAction: TextInputAction.done,
+                      keyboardType: TextInputType.name,
+                      autofillHints: const [AutofillHints.familyName],
+                      textCapitalization: TextCapitalization.words,
+                      cursorColor: RegistrationFieldStyle.labelGreen,
+                      style: RegistrationFieldStyle.textStyle(s: s, fill: _bg),
+                      decoration: decoration(l10n.enterLastName),
+                      onFieldSubmitted: (_) => _submit(),
+                      validator: (v) => _validateName(v, l10n.lastNameRequired),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ),
