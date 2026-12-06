@@ -37,6 +37,8 @@ class NasijApp extends StatefulWidget {
 
   final AppSettingsController? settingsController;
   final Future<ui.Codec> Function(Uint8List bytes)? splashCodecLoader;
+  @visibleForTesting
+  static const String settingsStorageKeyPrefix = 'settings.';
   final RegistrationApiClient? registrationApiClient;
   final http.Client? registrationHttpClient;
   final LoginApiClient? loginApiClient;
