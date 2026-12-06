@@ -1,28 +1,40 @@
 import 'package:flutter/material.dart';
+import 'package:nasij/core/motion/nasij_motion_widgets.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 
 import '../../../../shared/widgets/nasij_back_button.dart';
 import '../../../onboarding/widgets/nasij_background_glows.dart';
 import '../../../onboarding/widgets/nasij_header_logo.dart';
 import '../models/choose_role_option.dart';
+import '../models/registration_draft.dart';
 
 class ChooseRoleScreen extends StatefulWidget {
   const ChooseRoleScreen({
     super.key,
     this.onBack,
     this.onContinue,
+    this.onCustomerTypeChanged,
     this.initialSelection = ChooseRoleOption.customer,
+    this.initialCustomerType,
   });
 
   final VoidCallback? onBack;
   final ValueChanged<ChooseRoleOption>? onContinue;
+  final ValueChanged<CustomerType?>? onCustomerTypeChanged;
   final ChooseRoleOption initialSelection;
+  final CustomerType? initialCustomerType;
 
   static const Key backKey = Key('choose-role-back');
   static const Key continueKey = Key('choose-role-continue');
   static const Key customerKey = Key('choose-role-customer');
   static const Key designerKey = Key('choose-role-designer');
   static const Key factoryKey = Key('choose-role-factory');
+  static const Key individualCustomerTypeKey = Key(
+    'choose-role-customer-type-individual',
+  );
+  static const Key businessCustomerTypeKey = Key(
+    'choose-role-customer-type-business',
+  );
 
   @override
   State<ChooseRoleScreen> createState() => _ChooseRoleScreenState();
@@ -38,11 +50,13 @@ class _ChooseRoleScreenState extends State<ChooseRoleScreen> {
   static const Color _primaryFg = Color(0xFFF7F5F0);
 
   late ChooseRoleOption _selected;
+  CustomerType? _customerType;
 
   @override
   void initState() {
     super.initState();
     _selected = widget.initialSelection;
+    _customerType = widget.initialCustomerType;
   }
 
   @override
@@ -50,6 +64,9 @@ class _ChooseRoleScreenState extends State<ChooseRoleScreen> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.initialSelection != widget.initialSelection) {
       _selected = widget.initialSelection;
+    }
+    if (oldWidget.initialCustomerType != widget.initialCustomerType) {
+      _customerType = widget.initialCustomerType;
     }
   }
 
@@ -194,38 +211,95 @@ class _ChooseRoleScreenState extends State<ChooseRoleScreen> {
             700,
             342,
             56,
-            FilledButton(
-              key: ChooseRoleScreen.continueKey,
-              onPressed: widget.onContinue == null
-                  ? null
-                  : () => widget.onContinue!(_selected),
-              style: ButtonStyle(
-                backgroundColor: WidgetStateProperty.resolveWith((_) => _green),
-                foregroundColor: WidgetStateProperty.resolveWith(
-                  (_) => _primaryFg,
-                ),
-                overlayColor: WidgetStatePropertyAll(
-                  Colors.white.withValues(alpha: 0.08),
-                ),
-                shape: WidgetStatePropertyAll(
-                  RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14 * s),
+            NasijPressScale(
+              enabled:
+                  widget.onContinue != null &&
+                  !(_selected == ChooseRoleOption.customer &&
+                      _customerType == null),
+              child: FilledButton(
+                key: ChooseRoleScreen.continueKey,
+                onPressed:
+                    widget.onContinue == null ||
+                        (_selected == ChooseRoleOption.customer &&
+                            _customerType == null)
+                    ? null
+                    : () => widget.onContinue!(_selected),
+                style: ButtonStyle(
+                  backgroundColor: WidgetStateProperty.resolveWith(
+                    (_) => _green,
                   ),
-                ),
-                padding: const WidgetStatePropertyAll(EdgeInsets.zero),
-                textStyle: WidgetStatePropertyAll(
-                  TextStyle(
-                    fontFamily: 'Inter',
-                    fontSize: 16 * s,
-                    fontWeight: FontWeight.w600,
-                    height: 24 / 16,
+                  foregroundColor: WidgetStateProperty.resolveWith(
+                    (_) => _primaryFg,
                   ),
+                  overlayColor: WidgetStatePropertyAll(
+                    Colors.white.withValues(alpha: 0.08),
+                  ),
+                  shape: WidgetStatePropertyAll(
+                    RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14 * s),
+                    ),
+                  ),
+                  padding: const WidgetStatePropertyAll(EdgeInsets.zero),
+                  textStyle: WidgetStatePropertyAll(
+                    TextStyle(
+                      fontFamily: 'Inter',
+                      fontSize: 16 * s,
+                      fontWeight: FontWeight.w600,
+                      height: 24 / 16,
+                    ),
+                  ),
+                  elevation: const WidgetStatePropertyAll(0),
                 ),
-                elevation: const WidgetStatePropertyAll(0),
+                child: Text(l10n.continueAction),
               ),
-              child: Text(l10n.continueAction),
             ),
           ),
+          if (_selected == ChooseRoleOption.customer) ...[
+            pos(
+              24,
+              622,
+              342,
+              18,
+              Text(
+                l10n.customerTypeLabel,
+                style: TextStyle(
+                  fontFamily: 'Inter',
+                  fontSize: 13 * s,
+                  fontWeight: FontWeight.w600,
+                  height: 18 / 13,
+                  color: _green,
+                ),
+              ),
+            ),
+            pos(
+              24,
+              644,
+              342,
+              42,
+              Row(
+                textDirection: Directionality.of(context),
+                children: [
+                  Expanded(
+                    child: _customerTypeOption(
+                      key: ChooseRoleScreen.individualCustomerTypeKey,
+                      type: CustomerType.individual,
+                      label: l10n.customerTypeIndividual,
+                      scale: s,
+                    ),
+                  ),
+                  SizedBox(width: 10 * s),
+                  Expanded(
+                    child: _customerTypeOption(
+                      key: ChooseRoleScreen.businessCustomerTypeKey,
+                      type: CustomerType.business,
+                      label: l10n.customerTypeBusiness,
+                      scale: s,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ],
       ),
     );
@@ -241,6 +315,53 @@ class _ChooseRoleScreenState extends State<ChooseRoleScreen> {
             const Positioned.fill(child: NasijBackgroundGlows()),
             if (contentH > h) SingleChildScrollView(child: canvas) else canvas,
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _customerTypeOption({
+    required Key key,
+    required CustomerType type,
+    required String label,
+    required double scale,
+  }) {
+    final selected = _customerType == type;
+    return Semantics(
+      key: key,
+      button: true,
+      selected: selected,
+      inMutuallyExclusiveGroup: true,
+      label: label,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: () {
+            setState(() => _customerType = type);
+            widget.onCustomerTypeChanged?.call(type);
+          },
+          borderRadius: BorderRadius.circular(12 * scale),
+          child: Ink(
+            decoration: BoxDecoration(
+              color: selected ? _green : _bg,
+              borderRadius: BorderRadius.circular(12 * scale),
+              border: Border.all(color: _green, width: 1.5 * scale),
+            ),
+            child: Center(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontFamily: 'Inter',
+                  fontSize: 14 * scale,
+                  fontWeight: FontWeight.w600,
+                  height: 20 / 14,
+                  color: selected ? _primaryFg : _green,
+                ),
+              ),
+            ),
+          ),
         ),
       ),
     );
@@ -265,7 +386,17 @@ class _ChooseRoleScreenState extends State<ChooseRoleScreen> {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          onTap: () => setState(() => _selected = option),
+          onTap: () {
+            setState(() {
+              _selected = option;
+              if (option != ChooseRoleOption.customer) {
+                _customerType = null;
+              }
+            });
+            if (option != ChooseRoleOption.customer) {
+              widget.onCustomerTypeChanged?.call(null);
+            }
+          },
           borderRadius: BorderRadius.circular(16 * s),
           child: Ink(
             decoration: BoxDecoration(

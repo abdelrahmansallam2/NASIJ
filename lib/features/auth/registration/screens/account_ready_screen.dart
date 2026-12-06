@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nasij/core/motion/nasij_motion_widgets.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 
 import '../../../../shared/styles/nasij_text_styles.dart';
@@ -138,39 +139,41 @@ class AccountReadyScreen extends StatelessWidget {
                           widthBox(
                             SizedBox(
                               height: 56 * s,
-                              child: FilledButton(
-                                key: AccountReadyScreen.continueKey,
-                                onPressed: onContinue,
-                                style: ButtonStyle(
-                                  backgroundColor: const WidgetStatePropertyAll(
-                                    green,
-                                  ),
-                                  foregroundColor: const WidgetStatePropertyAll(
-                                    continueFg,
-                                  ),
-                                  overlayColor: WidgetStatePropertyAll(
-                                    Colors.white.withValues(alpha: 0.08),
-                                  ),
-                                  shape: WidgetStatePropertyAll(
-                                    RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(
-                                        14 * s,
+                              child: NasijPressScale(
+                                child: FilledButton(
+                                  key: AccountReadyScreen.continueKey,
+                                  onPressed: onContinue,
+                                  style: ButtonStyle(
+                                    backgroundColor:
+                                        const WidgetStatePropertyAll(green),
+                                    foregroundColor:
+                                        const WidgetStatePropertyAll(
+                                          continueFg,
+                                        ),
+                                    overlayColor: WidgetStatePropertyAll(
+                                      Colors.white.withValues(alpha: 0.08),
+                                    ),
+                                    shape: WidgetStatePropertyAll(
+                                      RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(
+                                          14 * s,
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                  padding: const WidgetStatePropertyAll(
-                                    EdgeInsets.zero,
-                                  ),
-                                  textStyle: WidgetStatePropertyAll(
-                                    NasijTextStyles.inter(
-                                      fontSize: 16 * s,
-                                      fontWeight: FontWeight.w600,
-                                      height: 24 / 16,
+                                    padding: const WidgetStatePropertyAll(
+                                      EdgeInsets.zero,
                                     ),
+                                    textStyle: WidgetStatePropertyAll(
+                                      NasijTextStyles.inter(
+                                        fontSize: 16 * s,
+                                        fontWeight: FontWeight.w600,
+                                        height: 24 / 16,
+                                      ),
+                                    ),
+                                    elevation: const WidgetStatePropertyAll(0),
                                   ),
-                                  elevation: const WidgetStatePropertyAll(0),
+                                  child: Text(l10n.goToHome),
                                 ),
-                                child: Text(l10n.goToHome),
                               ),
                             ),
                           ),
