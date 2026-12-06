@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:nasij/core/motion/nasij_motion_widgets.dart';
+import 'package:nasij/core/motion/nasij_page_transitions.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 
 import '../../../../shared/widgets/nasij_back_button.dart';
@@ -13,6 +15,7 @@ import '../../widgets/auth_password_field.dart';
 import '../models/choose_role_option.dart';
 import '../models/registration_draft.dart';
 import '../widgets/registration_field_style.dart';
+import '../widgets/registration_progress_segment.dart';
 import 'choose_role_screen.dart';
 
 class RegistrationPasswordScreen extends StatefulWidget {
@@ -84,7 +87,6 @@ class _RegistrationPasswordScreenState
   static const Color _desc = Color(0xFF555555);
   static const Color _green = Color(0xFF164B3F);
   static const Color _continueFg = Color(0xFFF7F5F0);
-  static const Color _progressInactive = Color(0x1A164B3F);
 
   late RegistrationDraft _draft;
   late final TextEditingController _passwordController;
@@ -166,7 +168,7 @@ class _RegistrationPasswordScreenState
     var selectedCustomerType = _draft.customerType;
     Navigator.of(context)
         .push<ChooseRoleOption>(
-          MaterialPageRoute(
+          NasijPageRoute<ChooseRoleOption>(
             builder: (_) => ChooseRoleScreen(
               key: const Key('registration-password-edit-role'),
               initialSelection: _draft.role,
@@ -371,7 +373,7 @@ class _RegistrationPasswordScreenState
           ),
           pos(24, 124, 110, 4, _progress(true, s)),
           pos(140, 124, 110, 4, _progress(true, s)),
-          pos(256, 124, 110, 4, _progress(true, s)),
+          pos(256, 124, 110, 4, _progress(true, s, animateOnFirstFrame: true)),
           pos(
             24,
             144,
@@ -647,23 +649,27 @@ class _RegistrationPasswordScreenState
                                 ),
                               ],
                             ),
-                            if (showTermsError)
-                              Padding(
-                                padding: EdgeInsets.only(
-                                  left: 52 * s,
-                                  top: 8 * s,
-                                ),
-                                child: Text(
-                                  key: RegistrationPasswordScreen.termsErrorKey,
-                                  l10n.termsRequired,
-                                  style: TextStyle(
-                                    fontFamily: 'Inter',
-                                    fontSize: 12 * s,
-                                    height: 16 / 12,
-                                    color: RegistrationFieldStyle.error,
-                                  ),
-                                ),
-                              ),
+                            NasijAnimatedMessage(
+                              child: showTermsError
+                                  ? Padding(
+                                      padding: EdgeInsets.only(
+                                        left: 52 * s,
+                                        top: 8 * s,
+                                      ),
+                                      child: Text(
+                                        key: RegistrationPasswordScreen
+                                            .termsErrorKey,
+                                        l10n.termsRequired,
+                                        style: TextStyle(
+                                          fontFamily: 'Inter',
+                                          fontSize: 12 * s,
+                                          height: 16 / 12,
+                                          color: RegistrationFieldStyle.error,
+                                        ),
+                                      ),
+                                    )
+                                  : null,
+                            ),
                             if (_submissionError != null)
                               Padding(
                                 padding: EdgeInsets.only(top: 8 * s),
@@ -782,54 +788,67 @@ class _RegistrationPasswordScreenState
                             SizedBox(
                               width: 342 * s,
                               height: 56 * s,
-                              child: FilledButton(
-                                key: RegistrationPasswordScreen.continueKey,
-                                onPressed: _submitting ? null : _submit,
-                                style: ButtonStyle(
-                                  backgroundColor:
-                                      WidgetStateProperty.resolveWith(
-                                        (_) => _green,
-                                      ),
-                                  foregroundColor:
-                                      WidgetStateProperty.resolveWith(
-                                        (_) => _continueFg,
-                                      ),
-                                  overlayColor: WidgetStatePropertyAll(
-                                    Colors.white.withValues(alpha: 0.08),
-                                  ),
-                                  shape: WidgetStatePropertyAll(
-                                    RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(
-                                        14 * s,
-                                      ),
-                                    ),
-                                  ),
-                                  padding: const WidgetStatePropertyAll(
-                                    EdgeInsets.zero,
-                                  ),
-                                  textStyle: WidgetStatePropertyAll(
-                                    TextStyle(
-                                      fontFamily: 'Inter',
-                                      fontSize: 16 * s,
-                                      fontWeight: FontWeight.w600,
-                                      height: 24 / 16,
-                                    ),
-                                  ),
-                                  elevation: const WidgetStatePropertyAll(0),
-                                ),
-                                child: _submitting
-                                    ? SizedBox(
-                                        width: 22 * s,
-                                        height: 22 * s,
-                                        child: CircularProgressIndicator(
-                                          strokeWidth: 2 * s,
-                                          valueColor:
-                                              const AlwaysStoppedAnimation(
-                                                _continueFg,
-                                              ),
+                              child: NasijPressScale(
+                                enabled: !_submitting,
+                                child: FilledButton(
+                                  key: RegistrationPasswordScreen.continueKey,
+                                  onPressed: _submitting ? null : _submit,
+                                  style: ButtonStyle(
+                                    backgroundColor:
+                                        WidgetStateProperty.resolveWith(
+                                          (_) => _green,
                                         ),
-                                      )
-                                    : Text(l10n.createAccount),
+                                    foregroundColor:
+                                        WidgetStateProperty.resolveWith(
+                                          (_) => _continueFg,
+                                        ),
+                                    overlayColor: WidgetStatePropertyAll(
+                                      Colors.white.withValues(alpha: 0.08),
+                                    ),
+                                    shape: WidgetStatePropertyAll(
+                                      RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(
+                                          14 * s,
+                                        ),
+                                      ),
+                                    ),
+                                    padding: const WidgetStatePropertyAll(
+                                      EdgeInsets.zero,
+                                    ),
+                                    textStyle: WidgetStatePropertyAll(
+                                      TextStyle(
+                                        fontFamily: 'Inter',
+                                        fontSize: 16 * s,
+                                        fontWeight: FontWeight.w600,
+                                        height: 24 / 16,
+                                      ),
+                                    ),
+                                    elevation: const WidgetStatePropertyAll(0),
+                                  ),
+                                  child: NasijMotionSwitcher(
+                                    child: _submitting
+                                        ? SizedBox(
+                                            key: const ValueKey(
+                                              'registration-loading',
+                                            ),
+                                            width: 22 * s,
+                                            height: 22 * s,
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 2 * s,
+                                              valueColor:
+                                                  const AlwaysStoppedAnimation(
+                                                    _continueFg,
+                                                  ),
+                                            ),
+                                          )
+                                        : Text(
+                                            key: const ValueKey(
+                                              'registration-label',
+                                            ),
+                                            l10n.createAccount,
+                                          ),
+                                  ),
+                                ),
                               ),
                             ),
                             SizedBox(height: 8 * s),
@@ -902,10 +921,13 @@ class _RegistrationPasswordScreenState
     );
   }
 
-  static Widget _progress(bool active, double s) => Container(
-    decoration: BoxDecoration(
-      color: active ? _green : _progressInactive,
-      borderRadius: BorderRadius.circular(2 * s),
-    ),
+  static Widget _progress(
+    bool active,
+    double s, {
+    bool animateOnFirstFrame = false,
+  }) => RegistrationProgressSegment(
+    active: active,
+    scale: s,
+    animateOnFirstFrame: animateOnFirstFrame,
   );
 }

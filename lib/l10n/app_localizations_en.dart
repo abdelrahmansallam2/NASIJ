@@ -647,5 +647,352 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashboardOtherRole => 'Account';
 
   @override
+  String get customerHomeMenu => 'Menu';
+
+  @override
+  String get customerHomeMenuSubtitle => 'Your atelier account';
+
+  @override
+  String get customerHomeOpenMenu => 'Open menu';
+
+  @override
+  String get customerHomeOpenAccount => 'Open account';
+
+  @override
+  String get customerHomeClose => 'Close';
+
+  @override
+  String get customerHomeEyebrow => 'YOUR PERSONAL ATELIER';
+
+  @override
+  String get customerHomeHeroTitle => 'Your idea deserves to be worn.';
+
+  @override
+  String get customerHomeHeroSupport =>
+      'Bring your vision to life with the right designer.';
+
+  @override
+  String get customerHomeHero360 => '360°';
+
+  @override
+  String get customerHomeStartDesign => 'Start your design';
+
+  @override
+  String get customerHomeContinueTitle => 'Continue your project';
+
+  @override
+  String get customerHomeContinueProjectName => 'Olive linen shirt';
+
+  @override
+  String get customerHomeContinueSubtitle => 'Your 3D preview is ready';
+
+  @override
+  String get customerHomeDesignersHeading => 'Meet our designers';
+
+  @override
+  String get customerHomeViewAll => 'View all';
+
+  @override
+  String get customerHomeDesignerLaila => 'Laila Ahmed';
+
+  @override
+  String get customerHomeDesignerOmar => 'Omar Salim';
+
+  @override
+  String get customerHomeDesignerNour => 'Nour Khaled';
+
+  @override
+  String get customerHomeDesignerLailaSpecialty => 'Contemporary / Custom wear';
+
+  @override
+  String get customerHomeDesignerOmarSpecialty => 'Tailoring / Menswear';
+
+  @override
+  String get customerHomeDesignerNourSpecialty => 'Bridal / Eveningwear';
+
+  @override
+  String customerHomeReviews(int count) {
+    return '$count reviews';
+  }
+
+  @override
+  String get customerHomePortfolioQuote => 'Portfolio & quote';
+
+  @override
+  String get customerHomeViewProfile => 'View profile';
+
+  @override
+  String get customerHomeCategoriesHeading => 'Explore your style';
+
+  @override
+  String get customerHomeCategoryShirts => 'Shirts';
+
+  @override
+  String get customerHomeCategoryDresses => 'Dresses';
+
+  @override
+  String get customerHomeCategoryJackets => 'Jackets';
+
+  @override
+  String get customerHomeCategoryAbayas => 'Abayas';
+
+  @override
+  String get customerHomeCategoryTrousers => 'Trousers';
+
+  @override
+  String get customerHomeEditorialHeading => 'Made from imagination';
+
+  @override
+  String get customerHomeEditorialOliveTitle => 'Sculpted in olive';
+
+  @override
+  String get customerHomeEditorialTailoringTitle => 'A new take on tailoring';
+
+  @override
+  String customerHomeByDesigner(String name) {
+    return 'By $name';
+  }
+
+  @override
+  String get customerHomeStepsHeading => 'From idea to final stitch';
+
+  @override
+  String get customerHomeStepDesigner => 'Choose your designer';
+
+  @override
+  String get customerHomeStepVision => 'Define your vision';
+
+  @override
+  String get customerHomeStepReview => 'Review in 3D';
+
+  @override
+  String get customerHomeStepLife => 'Bring it to life';
+
+  @override
+  String get customerHomeClosingTitle => 'Something entirely yours.';
+
+  @override
+  String get customerHomeFindDesigner => 'Find your designer';
+
+  @override
+  String get customerHomeNavHome => 'Home';
+
+  @override
+  String get customerHomeNavDesigners => 'Designers';
+
+  @override
+  String get customerHomeNavProjects => 'Projects';
+
+  @override
+  String get customerHomeNavInbox => 'Inbox';
+
+  @override
+  String get customerHomeNavCreate => 'Start a new design';
+
+  @override
+  String get customerHomeAll => 'All';
+
+  @override
+  String get customerHomeWomenswear => 'Womenswear';
+
+  @override
+  String get customerHomeMenswear => 'Menswear';
+
+  @override
+  String get customerHomeContemporary => 'Contemporary';
+
+  @override
+  String get customerHomeCustomWear => 'Custom Wear';
+
+  @override
+  String get customerHomeTailoring => 'Tailoring';
+
+  @override
+  String get customerHomeNoResultsTitle => 'No results yet';
+
+  @override
+  String get customerHomeNoResultsBody => 'Try a different search or filter.';
+
+  @override
+  String get customerHomeSearchDesigners => 'Search by name or specialty';
+
+  @override
+  String get customerHomeClearSearch => 'Clear search';
+
+  @override
+  String get customerHomeAllDesignersTitle => 'Discover Designers';
+
+  @override
+  String get customerHomeAllDesignersDescription =>
+      'Meet the ateliers shaping the NASIJ wardrobe. Search by name or specialty, or narrow the roster by style.';
+
+  @override
+  String get customerHomeExploreStylesTitle => 'Explore All Styles';
+
+  @override
+  String get customerHomeExploreStylesDescription =>
+      'A considered wardrobe starts with a silhouette. Browse every category and find the designers who bring it to life.';
+
+  @override
+  String get customerHomeGarmentExamples => 'Garment examples';
+
+  @override
+  String get customerHomeDesignersForStyle => 'Designers for this style';
+
+  @override
+  String get customerHomeExploreDesigners => 'Explore designers';
+
+  @override
+  String get customerHomeCategoryDescriptionShirts =>
+      'Crisp lines and soft linen, cut for everyday ease.';
+
+  @override
+  String get customerHomeCategoryDescriptionDresses =>
+      'Fluid silhouettes that move between day and evening.';
+
+  @override
+  String get customerHomeCategoryDescriptionJackets =>
+      'Structured shoulders, softened with considered detail.';
+
+  @override
+  String get customerHomeCategoryDescriptionAbayas =>
+      'Layered modesty with a modern, editorial hand.';
+
+  @override
+  String get customerHomeCategoryDescriptionTrousers =>
+      'Precision pleating and generous, floor-skimming lines.';
+
+  @override
+  String get customerHomeStyleExampleShirts => 'Relaxed linen shirt';
+
+  @override
+  String get customerHomeStyleExampleDresses => 'Draped wrap dress';
+
+  @override
+  String get customerHomeStyleExampleJackets => 'Sculpted blazer';
+
+  @override
+  String get customerHomeStyleExampleAbayas => 'Layered abaya robe';
+
+  @override
+  String get customerHomeStyleExampleTrousers => 'Pleated wide-leg trousers';
+
+  @override
+  String get customerHomeStyleExampleLinen => 'Linen, reimagined';
+
+  @override
+  String get customerHomeStyleExampleWideLeg => 'The wide-leg edit';
+
+  @override
+  String get customerHomeInspirationTitle => 'Inspiration Gallery';
+
+  @override
+  String get customerHomeInspirationDescription =>
+      'Editorial stories, quiet details, and the silhouettes our designers are exploring now.';
+
+  @override
+  String get customerHomeSaveInspiration => 'Save inspiration';
+
+  @override
+  String get customerHomeSavedInspiration => 'Saved to your inspiration';
+
+  @override
+  String get customerHomeInspirationSave => 'Save';
+
+  @override
+  String get customerHomeInspirationSaved => 'Saved';
+
+  @override
+  String get customerHomeViewDesigner => 'View designer';
+
+  @override
+  String get customerHomeDesignerProfileTitle => 'Designer profile';
+
+  @override
+  String get customerHomeAboutDesigner => 'About the atelier';
+
+  @override
+  String get customerHomeSpecialties => 'Specialties';
+
+  @override
+  String get customerHomePortfolio => 'Portfolio';
+
+  @override
+  String get customerHomePortfolioQuoteTitle => 'Portfolio & quote';
+
+  @override
+  String get customerHomePortfolioQuoteDescription =>
+      'A closer look at the atelier\'s work and a starting point for your custom piece.';
+
+  @override
+  String get customerHomeQuoteEstimate => 'Estimate';
+
+  @override
+  String get customerHomeQuoteEstimateValue =>
+      'Custom pricing after a design consultation.';
+
+  @override
+  String get customerHomeLeadTime => 'Typical lead time';
+
+  @override
+  String get customerHomeLeadTimeValue => '2–4 weeks';
+
+  @override
+  String get customerHomeRequestQuote => 'Request a quote';
+
+  @override
+  String get customerHomeQuoteRequestedTitle => 'Quote request prepared';
+
+  @override
+  String get customerHomeQuoteRequestedBody =>
+      'Your request has been saved locally. A designer would continue the conversation from here.';
+
+  @override
+  String get customerHomeDone => 'Done';
+
+  @override
+  String get customerHomeEditorialLinenTitle => 'Linen in motion';
+
+  @override
+  String get customerHomeEditorialStructureTitle => 'Structure and ease';
+
+  @override
+  String get customerHomeEditorialEveningTitle => 'Evening, softened';
+
+  @override
+  String get customerHomeEditorialAtelierTitle => 'Inside the atelier';
+
+  @override
+  String get customerHomeDesignerLailaBio =>
+      'Laila works between structured tailoring and fluid drape, building a wardrobe of quietly sculptural pieces. Her studio is known for olive tones, hand-finished seams, and pieces that move with the body.';
+
+  @override
+  String get customerHomeDesignerOmarBio =>
+      'Omar approaches menswear through precision and restraint. Each garment begins with proportion, then opens into generous, modern tailoring made to be worn for years.';
+
+  @override
+  String get customerHomeDesignerNourBio =>
+      'Nour designs for the moments after dark, pairing clean lines with softness. Her atelier focuses on eveningwear and bridal pieces with a modern, understated hand.';
+
+  @override
+  String get customerHomeCityDubai => 'Dubai';
+
+  @override
+  String get customerHomeCityAmman => 'Amman';
+
+  @override
+  String get customerHomeCityRiyadh => 'Riyadh';
+
+  @override
+  String customerHomeBasedIn(String city) {
+    return 'Based in $city';
+  }
+
+  @override
+  String customerHomeOpenDesignerProfile(String name) {
+    return 'Open $name\'s profile';
+  }
+
+  @override
   String get signOut => 'Sign out';
 }

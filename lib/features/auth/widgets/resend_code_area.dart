@@ -39,43 +39,32 @@ class ResendCodeArea extends StatelessWidget {
       key: areaKey,
       animation: controller,
       builder: (context, _) {
+        final Widget content;
         if (controller.isResending) {
-          return SizedBox(
-            height: height,
-            child: Center(
-              child: SizedBox(
-                width: 16 * scale,
-                height: 16 * scale,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2 * scale,
-                  color: accentColor,
-                ),
-              ),
+          content = SizedBox(
+            key: const ValueKey('resend-loading'),
+            width: 16 * scale,
+            height: 16 * scale,
+            child: CircularProgressIndicator(
+              strokeWidth: 2 * scale,
+              color: accentColor,
             ),
           );
-        }
-        if (!controller.canResend) {
-          return SizedBox(
-            height: height,
-            child: Center(
-              child: Text(
-                key: textKey,
-                l10n.resendCodeIn(formatCountdown(controller.remainingSeconds)),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: 'Inter',
-                  fontSize: 14 * scale,
-                  fontWeight: FontWeight.w500,
-                  height: 20 / 14,
-                  color: textColor,
-                ),
-              ),
+        } else if (!controller.canResend) {
+          content = Text(
+            key: textKey ?? const ValueKey('resend-countdown'),
+            l10n.resendCodeIn(formatCountdown(controller.remainingSeconds)),
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontFamily: 'Inter',
+              fontSize: 14 * scale,
+              fontWeight: FontWeight.w500,
+              height: 20 / 14,
+              color: textColor,
             ),
           );
-        }
-        return SizedBox(
-          height: height,
-          child: TextButton(
+        } else {
+          content = TextButton(
             key: resendKey,
             onPressed: controller.resend,
             style: ButtonStyle(
@@ -96,7 +85,11 @@ class ResendCodeArea extends StatelessWidget {
               ),
             ),
             child: Text(l10n.resendCode),
-          ),
+          );
+        }
+        return SizedBox(
+          height: height,
+          child: Center(child: content),
         );
       },
     );

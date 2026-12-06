@@ -639,5 +639,351 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashboardOtherRole => 'الحساب';
 
   @override
+  String get customerHomeMenu => 'القائمة';
+
+  @override
+  String get customerHomeMenuSubtitle => 'حساب أتيليهك';
+
+  @override
+  String get customerHomeOpenMenu => 'افتح القائمة';
+
+  @override
+  String get customerHomeOpenAccount => 'افتح الحساب';
+
+  @override
+  String get customerHomeClose => 'إغلاق';
+
+  @override
+  String get customerHomeEyebrow => 'أتيليهك الشخصي';
+
+  @override
+  String get customerHomeHeroTitle => 'فكرتك تستحق أن تُرتدى.';
+
+  @override
+  String get customerHomeHeroSupport =>
+      'حوّل رؤيتك إلى واقع مع المصمم المناسب.';
+
+  @override
+  String get customerHomeHero360 => '360°';
+
+  @override
+  String get customerHomeStartDesign => 'ابدأ تصميمك';
+
+  @override
+  String get customerHomeContinueTitle => 'تابع مشروعك';
+
+  @override
+  String get customerHomeContinueProjectName => 'قميص كتان زيتوني';
+
+  @override
+  String get customerHomeContinueSubtitle => 'معاينتك ثلاثية الأبعاد جاهزة';
+
+  @override
+  String get customerHomeDesignersHeading => 'تعرّف على مصممينا';
+
+  @override
+  String get customerHomeViewAll => 'عرض الكل';
+
+  @override
+  String get customerHomeDesignerLaila => 'ليلى أحمد';
+
+  @override
+  String get customerHomeDesignerOmar => 'عمر سالم';
+
+  @override
+  String get customerHomeDesignerNour => 'نور خالد';
+
+  @override
+  String get customerHomeDesignerLailaSpecialty => 'معاصر / أزياء مخصصة';
+
+  @override
+  String get customerHomeDesignerOmarSpecialty => 'خياطة / أزياء رجالية';
+
+  @override
+  String get customerHomeDesignerNourSpecialty => 'أزياء العرائس / السهرات';
+
+  @override
+  String customerHomeReviews(int count) {
+    return '$count تقييم';
+  }
+
+  @override
+  String get customerHomePortfolioQuote => 'الأعمال وعرض السعر';
+
+  @override
+  String get customerHomeViewProfile => 'عرض الملف';
+
+  @override
+  String get customerHomeCategoriesHeading => 'استكشف أسلوبك';
+
+  @override
+  String get customerHomeCategoryShirts => 'قمصان';
+
+  @override
+  String get customerHomeCategoryDresses => 'فساتين';
+
+  @override
+  String get customerHomeCategoryJackets => 'سترات';
+
+  @override
+  String get customerHomeCategoryAbayas => 'عبايات';
+
+  @override
+  String get customerHomeCategoryTrousers => 'بناطيل';
+
+  @override
+  String get customerHomeEditorialHeading => 'من الخيال';
+
+  @override
+  String get customerHomeEditorialOliveTitle => 'منحوت بالزيتوني';
+
+  @override
+  String get customerHomeEditorialTailoringTitle => 'رؤية جديدة للخياطة';
+
+  @override
+  String customerHomeByDesigner(String name) {
+    return 'بقلم $name';
+  }
+
+  @override
+  String get customerHomeStepsHeading => 'من الفكرة إلى الغرزة الأخيرة';
+
+  @override
+  String get customerHomeStepDesigner => 'اختر مصممك';
+
+  @override
+  String get customerHomeStepVision => 'حدد رؤيتك';
+
+  @override
+  String get customerHomeStepReview => 'راجع ثلاثي الأبعاد';
+
+  @override
+  String get customerHomeStepLife => 'حوّلها إلى واقع';
+
+  @override
+  String get customerHomeClosingTitle => 'شيء خاص بك بالكامل.';
+
+  @override
+  String get customerHomeFindDesigner => 'اعثر على مصممك';
+
+  @override
+  String get customerHomeNavHome => 'الرئيسية';
+
+  @override
+  String get customerHomeNavDesigners => 'المصممون';
+
+  @override
+  String get customerHomeNavProjects => 'المشاريع';
+
+  @override
+  String get customerHomeNavInbox => 'الوارد';
+
+  @override
+  String get customerHomeNavCreate => 'أنشئ تصميماً';
+
+  @override
+  String get customerHomeAll => 'الكل';
+
+  @override
+  String get customerHomeWomenswear => 'أزياء نسائية';
+
+  @override
+  String get customerHomeMenswear => 'أزياء رجالية';
+
+  @override
+  String get customerHomeContemporary => 'معاصر';
+
+  @override
+  String get customerHomeCustomWear => 'أزياء مخصصة';
+
+  @override
+  String get customerHomeTailoring => 'خياطة';
+
+  @override
+  String get customerHomeNoResultsTitle => 'لا توجد نتائج بعد';
+
+  @override
+  String get customerHomeNoResultsBody => 'جرّب بحثاً أو تصفية مختلفة.';
+
+  @override
+  String get customerHomeSearchDesigners => 'ابحث بالاسم أو التخصص';
+
+  @override
+  String get customerHomeClearSearch => 'مسح البحث';
+
+  @override
+  String get customerHomeAllDesignersTitle => 'اكتشف المصممين';
+
+  @override
+  String get customerHomeAllDesignersDescription =>
+      'تعرّف على الأتيليهات التي تصوغ خزانة نسيج. ابحث بالاسم أو التخصص، أو صفِّ النتائج حسب الأسلوب.';
+
+  @override
+  String get customerHomeExploreStylesTitle => 'استكشف كل الأنماط';
+
+  @override
+  String get customerHomeExploreStylesDescription =>
+      'تبدأ الخزانة المدروسة من القوام. تصفّح كل فئة واكتشف المصممين الذين يمنحونها الحياة.';
+
+  @override
+  String get customerHomeGarmentExamples => 'أمثلة الأزياء';
+
+  @override
+  String get customerHomeDesignersForStyle => 'مصممون لهذا النمط';
+
+  @override
+  String get customerHomeExploreDesigners => 'استكشف المصممين';
+
+  @override
+  String get customerHomeCategoryDescriptionShirts =>
+      'خطوط نظيفة وكتان ناعم، مصمم لراحة كل يوم.';
+
+  @override
+  String get customerHomeCategoryDescriptionDresses =>
+      'قوام سلس ينتقل بين النهار والمساء.';
+
+  @override
+  String get customerHomeCategoryDescriptionJackets =>
+      'أكتاف منظمة بلمسات مدروسة ناعمة.';
+
+  @override
+  String get customerHomeCategoryDescriptionAbayas =>
+      'طيّات محتشمة بلمسة عصرية تحريرية.';
+
+  @override
+  String get customerHomeCategoryDescriptionTrousers =>
+      'طيّات دقيقة وخطوط واسعة تلامس الأرض.';
+
+  @override
+  String get customerHomeStyleExampleShirts => 'قميص كتان مريح';
+
+  @override
+  String get customerHomeStyleExampleDresses => 'فستان ملفوف';
+
+  @override
+  String get customerHomeStyleExampleJackets => 'بليزر منحوت';
+
+  @override
+  String get customerHomeStyleExampleAbayas => 'عباءة متعددة الطبقات';
+
+  @override
+  String get customerHomeStyleExampleTrousers => 'بنطال واسع بمطويات';
+
+  @override
+  String get customerHomeStyleExampleLinen => 'الكتان، برؤية جديدة';
+
+  @override
+  String get customerHomeStyleExampleWideLeg => 'اختيارات واسعة الساق';
+
+  @override
+  String get customerHomeInspirationTitle => 'معرض الإلهام';
+
+  @override
+  String get customerHomeInspirationDescription =>
+      'قصص تحريرية وتفاصيل هادئة وقوام يستكشفه مصممونا الآن.';
+
+  @override
+  String get customerHomeSaveInspiration => 'احفظ الإلهام';
+
+  @override
+  String get customerHomeSavedInspiration => 'محفوظ في إلهامك';
+
+  @override
+  String get customerHomeInspirationSave => 'احفظ';
+
+  @override
+  String get customerHomeInspirationSaved => 'محفوظ';
+
+  @override
+  String get customerHomeViewDesigner => 'عرض المصمم';
+
+  @override
+  String get customerHomeDesignerProfileTitle => 'ملف المصمم';
+
+  @override
+  String get customerHomeAboutDesigner => 'عن الأتيليه';
+
+  @override
+  String get customerHomeSpecialties => 'التخصصات';
+
+  @override
+  String get customerHomePortfolio => 'الأعمال';
+
+  @override
+  String get customerHomePortfolioQuoteTitle => 'الأعمال وعرض السعر';
+
+  @override
+  String get customerHomePortfolioQuoteDescription =>
+      'نظرة أقرب على أعمال الأتيليه ونقطة انطلاق لقطعتك المخصصة.';
+
+  @override
+  String get customerHomeQuoteEstimate => 'التقدير';
+
+  @override
+  String get customerHomeQuoteEstimateValue => 'سعر مخصص بعد استشارة التصميم.';
+
+  @override
+  String get customerHomeLeadTime => 'مدة التنفيذ المعتادة';
+
+  @override
+  String get customerHomeLeadTimeValue => '٢–٤ أسابيع';
+
+  @override
+  String get customerHomeRequestQuote => 'اطلب عرض سعر';
+
+  @override
+  String get customerHomeQuoteRequestedTitle => 'تم تجهيز طلب عرض السعر';
+
+  @override
+  String get customerHomeQuoteRequestedBody =>
+      'تم حفظ طلبك محلياً. سيكمل المصمم المحادثة من هنا.';
+
+  @override
+  String get customerHomeDone => 'تم';
+
+  @override
+  String get customerHomeEditorialLinenTitle => 'الكتان في حركة';
+
+  @override
+  String get customerHomeEditorialStructureTitle => 'البنية والخفة';
+
+  @override
+  String get customerHomeEditorialEveningTitle => 'مساء هادئ';
+
+  @override
+  String get customerHomeEditorialAtelierTitle => 'داخل الأتيليه';
+
+  @override
+  String get customerHomeDesignerLailaBio =>
+      'تعمل ليلى بين الخياطة المنظمة والانسدال المرن، لتبني خزانة من القطع الهادئة والنحتية. يشتهر أتيليها بدرجات الزيتون والحواشي المصنوعة يدوياً والقطع التي تتحرك مع الجسد.';
+
+  @override
+  String get customerHomeDesignerOmarBio =>
+      'يقارب عمر الأزياء الرجالية بالدقة والاتزان. تبدأ كل قطعة بالنسبة، ثم تنفتح على خياطة عصرية واسعة صُممت لتبقى لسنوات.';
+
+  @override
+  String get customerHomeDesignerNourBio =>
+      'تصمم نور لحظات ما بعد الغروب، بخطوط نظيفة ونعومة. يركز أتيليها على أزياء السهرة والزفاف بلمسة عصرية هادئة.';
+
+  @override
+  String get customerHomeCityDubai => 'دبي';
+
+  @override
+  String get customerHomeCityAmman => 'عمّان';
+
+  @override
+  String get customerHomeCityRiyadh => 'الرياض';
+
+  @override
+  String customerHomeBasedIn(String city) {
+    return 'مقرها في $city';
+  }
+
+  @override
+  String customerHomeOpenDesignerProfile(String name) {
+    return 'افتح ملف $name';
+  }
+
+  @override
   String get signOut => 'تسجيل الخروج';
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nasij/core/motion/nasij_motion_widgets.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 
 import '../../../../shared/styles/nasij_text_styles.dart';
@@ -298,40 +299,49 @@ class _RecoveryVerifyCodeScreenState extends State<RecoveryVerifyCodeScreen> {
             child: AnimatedBuilder(
               animation: _controller,
               builder: (context, _) {
-                return FilledButton(
-                  key: RecoveryVerifyCodeScreen.verifyKey,
-                  onPressed: _advancing ? null : _handleVerify,
-                  style: ButtonStyle(
-                    backgroundColor: const WidgetStatePropertyAll(_green),
-                    foregroundColor: const WidgetStatePropertyAll(_cream),
-                    overlayColor: WidgetStatePropertyAll(
-                      Colors.white.withValues(alpha: 0.08),
-                    ),
-                    shape: WidgetStatePropertyAll(
-                      RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14 * scale),
+                return NasijPressScale(
+                  enabled: !_advancing,
+                  child: FilledButton(
+                    key: RecoveryVerifyCodeScreen.verifyKey,
+                    onPressed: _advancing ? null : _handleVerify,
+                    style: ButtonStyle(
+                      backgroundColor: const WidgetStatePropertyAll(_green),
+                      foregroundColor: const WidgetStatePropertyAll(_cream),
+                      overlayColor: WidgetStatePropertyAll(
+                        Colors.white.withValues(alpha: 0.08),
                       ),
-                    ),
-                    padding: const WidgetStatePropertyAll(EdgeInsets.zero),
-                    textStyle: WidgetStatePropertyAll(
-                      NasijTextStyles.inter(
-                        fontSize: 16 * scale,
-                        fontWeight: FontWeight.w600,
-                        height: 24 / 16,
+                      shape: WidgetStatePropertyAll(
+                        RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14 * scale),
+                        ),
                       ),
+                      padding: const WidgetStatePropertyAll(EdgeInsets.zero),
+                      textStyle: WidgetStatePropertyAll(
+                        NasijTextStyles.inter(
+                          fontSize: 16 * scale,
+                          fontWeight: FontWeight.w600,
+                          height: 24 / 16,
+                        ),
+                      ),
+                      elevation: const WidgetStatePropertyAll(0),
                     ),
-                    elevation: const WidgetStatePropertyAll(0),
+                    child: NasijMotionSwitcher(
+                      child: _advancing
+                          ? SizedBox(
+                              key: const ValueKey('recovery-verify-loading'),
+                              width: 20 * scale,
+                              height: 20 * scale,
+                              child: const CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: _cream,
+                              ),
+                            )
+                          : Text(
+                              key: const ValueKey('recovery-verify-label'),
+                              l10n.verifyCodeAction,
+                            ),
+                    ),
                   ),
-                  child: _advancing
-                      ? SizedBox(
-                          width: 20 * scale,
-                          height: 20 * scale,
-                          child: const CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: _cream,
-                          ),
-                        )
-                      : Text(l10n.verifyCodeAction),
                 );
               },
             ),

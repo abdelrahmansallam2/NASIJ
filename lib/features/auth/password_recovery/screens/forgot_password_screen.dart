@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nasij/core/motion/nasij_motion_widgets.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 
 import '../../../../shared/styles/nasij_text_styles.dart';
@@ -246,31 +247,53 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         horizontal(
           SizedBox(
             height: 56 * scale,
-            child: FilledButton(
-              key: ForgotPasswordScreen.sendCodeKey,
-              onPressed: _submitting ? null : _submit,
-              style: ButtonStyle(
-                backgroundColor: WidgetStateProperty.resolveWith((_) => _green),
-                foregroundColor: WidgetStateProperty.resolveWith((_) => _cream),
-                overlayColor: WidgetStatePropertyAll(
-                  Colors.white.withValues(alpha: 0.08),
-                ),
-                shape: WidgetStatePropertyAll(
-                  RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14 * scale),
+            child: NasijPressScale(
+              enabled: !_submitting,
+              child: FilledButton(
+                key: ForgotPasswordScreen.sendCodeKey,
+                onPressed: _submitting ? null : _submit,
+                style: ButtonStyle(
+                  backgroundColor: WidgetStateProperty.resolveWith(
+                    (_) => _green,
                   ),
-                ),
-                padding: const WidgetStatePropertyAll(EdgeInsets.zero),
-                textStyle: WidgetStatePropertyAll(
-                  NasijTextStyles.inter(
-                    fontSize: 16 * scale,
-                    fontWeight: FontWeight.w600,
-                    height: 24 / 16,
+                  foregroundColor: WidgetStateProperty.resolveWith(
+                    (_) => _cream,
                   ),
+                  overlayColor: WidgetStatePropertyAll(
+                    Colors.white.withValues(alpha: 0.08),
+                  ),
+                  shape: WidgetStatePropertyAll(
+                    RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14 * scale),
+                    ),
+                  ),
+                  padding: const WidgetStatePropertyAll(EdgeInsets.zero),
+                  textStyle: WidgetStatePropertyAll(
+                    NasijTextStyles.inter(
+                      fontSize: 16 * scale,
+                      fontWeight: FontWeight.w600,
+                      height: 24 / 16,
+                    ),
+                  ),
+                  elevation: const WidgetStatePropertyAll(0),
                 ),
-                elevation: const WidgetStatePropertyAll(0),
+                child: NasijMotionSwitcher(
+                  child: _submitting
+                      ? SizedBox(
+                          key: const ValueKey('forgot-password-loading'),
+                          width: 22 * scale,
+                          height: 22 * scale,
+                          child: const CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: _cream,
+                          ),
+                        )
+                      : Text(
+                          key: const ValueKey('forgot-password-label'),
+                          l10n.sendCode,
+                        ),
+                ),
               ),
-              child: Text(l10n.sendCode),
             ),
           ),
         ),

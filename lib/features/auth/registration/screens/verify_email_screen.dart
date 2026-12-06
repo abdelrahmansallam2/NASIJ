@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nasij/core/motion/nasij_motion_widgets.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 
 import '../../../../shared/styles/nasij_text_styles.dart';
@@ -281,56 +282,71 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                                       _controller.isCodeComplete &&
                                       !_controller.isSubmitting &&
                                       !_controller.isResending;
-                                  return FilledButton(
-                                    key: VerifyEmailScreen.verifyKey,
-                                    onPressed: enabled
-                                        ? _controller.verify
-                                        : null,
-                                    style: ButtonStyle(
-                                      backgroundColor:
-                                          const WidgetStatePropertyAll(_green),
-                                      foregroundColor:
-                                          const WidgetStatePropertyAll(
-                                            _continueFg,
-                                          ),
-                                      overlayColor: WidgetStatePropertyAll(
-                                        Colors.white.withValues(alpha: 0.08),
-                                      ),
-                                      shape: WidgetStatePropertyAll(
-                                        RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            14 * s,
+                                  return NasijPressScale(
+                                    enabled: enabled,
+                                    child: FilledButton(
+                                      key: VerifyEmailScreen.verifyKey,
+                                      onPressed: enabled
+                                          ? _controller.verify
+                                          : null,
+                                      style: ButtonStyle(
+                                        backgroundColor:
+                                            const WidgetStatePropertyAll(
+                                              _green,
+                                            ),
+                                        foregroundColor:
+                                            const WidgetStatePropertyAll(
+                                              _continueFg,
+                                            ),
+                                        overlayColor: WidgetStatePropertyAll(
+                                          Colors.white.withValues(alpha: 0.08),
+                                        ),
+                                        shape: WidgetStatePropertyAll(
+                                          RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              14 * s,
+                                            ),
                                           ),
                                         ),
-                                      ),
-                                      padding: const WidgetStatePropertyAll(
-                                        EdgeInsets.zero,
-                                      ),
-                                      textStyle: WidgetStatePropertyAll(
-                                        TextStyle(
-                                          fontFamily: 'Inter',
-                                          fontSize: 16 * s,
-                                          fontWeight: FontWeight.w600,
-                                          height: 24 / 16,
+                                        padding: const WidgetStatePropertyAll(
+                                          EdgeInsets.zero,
+                                        ),
+                                        textStyle: WidgetStatePropertyAll(
+                                          TextStyle(
+                                            fontFamily: 'Inter',
+                                            fontSize: 16 * s,
+                                            fontWeight: FontWeight.w600,
+                                            height: 24 / 16,
+                                          ),
+                                        ),
+                                        elevation: const WidgetStatePropertyAll(
+                                          0,
                                         ),
                                       ),
-                                      elevation: const WidgetStatePropertyAll(
-                                        0,
+                                      child: NasijMotionSwitcher(
+                                        child: _controller.isSubmitting
+                                            ? SizedBox(
+                                                key: const ValueKey(
+                                                  'verify-email-loading',
+                                                ),
+                                                width: 22 * s,
+                                                height: 22 * s,
+                                                child: CircularProgressIndicator(
+                                                  strokeWidth: 2 * s,
+                                                  valueColor:
+                                                      const AlwaysStoppedAnimation(
+                                                        _continueFg,
+                                                      ),
+                                                ),
+                                              )
+                                            : Text(
+                                                key: const ValueKey(
+                                                  'verify-email-label',
+                                                ),
+                                                l10n.verifyEmailAction,
+                                              ),
                                       ),
                                     ),
-                                    child: _controller.isSubmitting
-                                        ? SizedBox(
-                                            width: 22 * s,
-                                            height: 22 * s,
-                                            child: CircularProgressIndicator(
-                                              strokeWidth: 2 * s,
-                                              valueColor:
-                                                  const AlwaysStoppedAnimation(
-                                                    _continueFg,
-                                                  ),
-                                            ),
-                                          )
-                                        : Text(l10n.verifyEmailAction),
                                   );
                                 },
                               ),

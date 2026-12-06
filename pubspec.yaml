@@ -78,6 +78,7 @@ flutter:
     - assets/icons/forgot_password_padlock.png
     - assets/images/nasij_glow_upper.png
     - assets/images/nasij_glow_lower.png
+    - assets/images/customer/
 
   fonts:
     - family: Inter

@@ -231,6 +231,7 @@ void main() {
 
     await tester.enterText(find.byKey(SignInScreen.passwordKey), 'secret2');
     await tester.pump();
+    await tester.pumpAndSettle();
     expect(find.byKey(SignInScreen.credentialsErrorKey), findsNothing);
   });
 

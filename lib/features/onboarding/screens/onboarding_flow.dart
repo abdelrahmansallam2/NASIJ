@@ -21,6 +21,9 @@ import 'package:nasij/features/auth/registration/screens/verify_email_screen.dar
 import 'package:nasij/features/auth/session/auth_session.dart';
 import 'package:nasij/features/auth/sign_in/screens/sign_in_screen.dart';
 import 'package:nasij/features/auth/sign_in/services/login_api_client.dart';
+import 'package:nasij/features/customer_home/customer_home_screen.dart';
+import 'package:nasij/core/motion/nasij_motion.dart';
+import 'package:nasij/core/motion/nasij_page_transitions.dart';
 import 'package:nasij/features/dashboard/dashboard_screen.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 import 'package:nasij/features/onboarding/screens/create_screen.dart';
@@ -159,7 +162,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     if (_navigating) return;
     _navigating = true;
     Navigator.of(context).push<void>(
-      MaterialPageRoute(
+      NasijPageRoute<void>(
         settings: RouteSettings(name: routeName),
         builder: (_) => page,
       ),
@@ -177,7 +180,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
 
   Route<void> _createSignInRoute({VoidCallback? onCreateAccount}) {
     late final ModalRoute<void> route;
-    route = MaterialPageRoute<void>(
+    route = NasijPageRoute<void>(
       settings: const RouteSettings(name: OnboardingFlow.signInRouteName),
       builder: (_) => SignInScreen(
         key: OnboardingFlow.signInKey,
@@ -267,7 +270,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     _recoveryEmail = email;
     _recoveryCode = '';
     late final ModalRoute<void> route;
-    route = MaterialPageRoute<void>(
+    route = NasijPageRoute<void>(
       settings: const RouteSettings(
         name: OnboardingFlow.recoveryVerifyCodeRouteName,
       ),
@@ -381,7 +384,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     _openingNewPassword = true;
     try {
       late final Route<void> route;
-      route = MaterialPageRoute<void>(
+      route = NasijPageRoute<void>(
         settings: const RouteSettings(
           name: OnboardingFlow.newPasswordRouteName,
         ),
@@ -443,7 +446,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
       _clearRecoveryState();
       if (!mounted) return;
       await Navigator.of(context).pushAndRemoveUntil<void>(
-        MaterialPageRoute(
+        NasijPageRoute<void>(
           settings: const RouteSettings(
             name: OnboardingFlow.passwordUpdatedRouteName,
           ),
@@ -576,7 +579,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         onContinue: (role) {
           _registrationDraft = _registrationDraft.copyWith(role: role);
           Navigator.of(context).pushReplacement<void, void>(
-            MaterialPageRoute(
+            NasijPageRoute<void>(
               settings: const RouteSettings(
                 name: OnboardingFlow.registrationNameRouteName,
               ),
@@ -645,7 +648,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     if (!mounted) return;
     _registrationDraft = draft;
     Navigator.of(context).pushAndRemoveUntil<void>(
-      MaterialPageRoute(
+      NasijPageRoute<void>(
         settings: const RouteSettings(
           name: OnboardingFlow.registrationContactRouteName,
         ),
@@ -666,7 +669,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     if (_navigating) return;
     _navigating = true;
     late final Route<void> route;
-    route = MaterialPageRoute<void>(
+    route = NasijPageRoute<void>(
       settings: const RouteSettings(
         name: OnboardingFlow.registrationVerifyEmailRouteName,
       ),
@@ -829,19 +832,31 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
       return;
     }
     _navigating = true;
-    Navigator.of(context).pushAndRemoveUntil<void>(
-      MaterialPageRoute<void>(
-        settings: const RouteSettings(name: 'signed-in/dashboard'),
-        builder: (_) => DashboardScreen(
-          key: OnboardingFlow.dashboardKey,
-          authSessionStore: widget.authSessionStore,
-          currentUserStore: widget.currentUserStore,
-          onSignOut: _signOut,
-          onSessionUnavailable: _navigateToSignInAfterSessionLoss,
-        ),
-      ),
-      (route) => route.isFirst,
-    );
+    final Widget destination = session.role == 1
+        ? CustomerHomeScreen(
+            key: OnboardingFlow.dashboardKey,
+            authSessionStore: widget.authSessionStore,
+            currentUserStore: widget.currentUserStore,
+            onSignOut: _signOut,
+            onSessionUnavailable: _navigateToSignInAfterSessionLoss,
+          )
+        : DashboardScreen(
+            key: OnboardingFlow.dashboardKey,
+            authSessionStore: widget.authSessionStore,
+            currentUserStore: widget.currentUserStore,
+            onSignOut: _signOut,
+            onSessionUnavailable: _navigateToSignInAfterSessionLoss,
+          );
+    final settings = const RouteSettings(name: 'signed-in/dashboard');
+    final Route<void> dashboardRoute = session.role == 1
+        ? NasijPageRoute<void>(settings: settings, builder: (_) => destination)
+        : MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => destination,
+          );
+    Navigator.of(
+      context,
+    ).pushAndRemoveUntil<void>(dashboardRoute, (route) => route.isFirst);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _navigating = false;
     });
@@ -910,17 +925,35 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
 
   @override
   Widget build(BuildContext context) {
-    if (_showCreate) {
-      return CreateScreen(
-        key: OnboardingFlow.createKey,
-        onContinue: _openPreview,
-        onSkip: _openWelcome,
-        onSignIn: () => _openSignIn(),
-      );
-    }
-    return SplashScreen(
-      onFinished: _handleSplashFinished,
-      codecLoader: widget.splashCodecLoader,
+    return AnimatedSwitcher(
+      duration: NasijMotion.reduced(context)
+          ? Duration.zero
+          : NasijMotion.element,
+      switchInCurve: NasijMotion.enter,
+      switchOutCurve: NasijMotion.standard,
+      transitionBuilder: (child, animation) => FadeTransition(
+        opacity: animation,
+        child: NasijMotion.reduced(context)
+            ? child
+            : SlideTransition(
+                position: Tween<Offset>(
+                  begin: const Offset(0, 0.018),
+                  end: Offset.zero,
+                ).animate(animation),
+                child: child,
+              ),
+      ),
+      child: _showCreate
+          ? CreateScreen(
+              key: OnboardingFlow.createKey,
+              onContinue: _openPreview,
+              onSkip: _openWelcome,
+              onSignIn: () => _openSignIn(),
+            )
+          : SplashScreen(
+              onFinished: _handleSplashFinished,
+              codecLoader: widget.splashCodecLoader,
+            ),
     );
   }
 }

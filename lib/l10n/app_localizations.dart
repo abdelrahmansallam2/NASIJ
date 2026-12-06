@@ -1286,6 +1286,654 @@ abstract class AppLocalizations {
   /// **'Account'**
   String get dashboardOtherRole;
 
+  /// No description provided for @customerHomeMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get customerHomeMenu;
+
+  /// No description provided for @customerHomeMenuSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your atelier account'**
+  String get customerHomeMenuSubtitle;
+
+  /// No description provided for @customerHomeOpenMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Open menu'**
+  String get customerHomeOpenMenu;
+
+  /// No description provided for @customerHomeOpenAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Open account'**
+  String get customerHomeOpenAccount;
+
+  /// No description provided for @customerHomeClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get customerHomeClose;
+
+  /// No description provided for @customerHomeEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'YOUR PERSONAL ATELIER'**
+  String get customerHomeEyebrow;
+
+  /// No description provided for @customerHomeHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your idea deserves to be worn.'**
+  String get customerHomeHeroTitle;
+
+  /// No description provided for @customerHomeHeroSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your vision to life with the right designer.'**
+  String get customerHomeHeroSupport;
+
+  /// No description provided for @customerHomeHero360.
+  ///
+  /// In en, this message translates to:
+  /// **'360°'**
+  String get customerHomeHero360;
+
+  /// No description provided for @customerHomeStartDesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Start your design'**
+  String get customerHomeStartDesign;
+
+  /// No description provided for @customerHomeContinueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue your project'**
+  String get customerHomeContinueTitle;
+
+  /// No description provided for @customerHomeContinueProjectName.
+  ///
+  /// In en, this message translates to:
+  /// **'Olive linen shirt'**
+  String get customerHomeContinueProjectName;
+
+  /// No description provided for @customerHomeContinueSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your 3D preview is ready'**
+  String get customerHomeContinueSubtitle;
+
+  /// No description provided for @customerHomeDesignersHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet our designers'**
+  String get customerHomeDesignersHeading;
+
+  /// No description provided for @customerHomeViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get customerHomeViewAll;
+
+  /// No description provided for @customerHomeDesignerLaila.
+  ///
+  /// In en, this message translates to:
+  /// **'Laila Ahmed'**
+  String get customerHomeDesignerLaila;
+
+  /// No description provided for @customerHomeDesignerOmar.
+  ///
+  /// In en, this message translates to:
+  /// **'Omar Salim'**
+  String get customerHomeDesignerOmar;
+
+  /// No description provided for @customerHomeDesignerNour.
+  ///
+  /// In en, this message translates to:
+  /// **'Nour Khaled'**
+  String get customerHomeDesignerNour;
+
+  /// No description provided for @customerHomeDesignerLailaSpecialty.
+  ///
+  /// In en, this message translates to:
+  /// **'Contemporary / Custom wear'**
+  String get customerHomeDesignerLailaSpecialty;
+
+  /// No description provided for @customerHomeDesignerOmarSpecialty.
+  ///
+  /// In en, this message translates to:
+  /// **'Tailoring / Menswear'**
+  String get customerHomeDesignerOmarSpecialty;
+
+  /// No description provided for @customerHomeDesignerNourSpecialty.
+  ///
+  /// In en, this message translates to:
+  /// **'Bridal / Eveningwear'**
+  String get customerHomeDesignerNourSpecialty;
+
+  /// Review count shown on a designer card
+  ///
+  /// In en, this message translates to:
+  /// **'{count} reviews'**
+  String customerHomeReviews(int count);
+
+  /// No description provided for @customerHomePortfolioQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Portfolio & quote'**
+  String get customerHomePortfolioQuote;
+
+  /// No description provided for @customerHomeViewProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'View profile'**
+  String get customerHomeViewProfile;
+
+  /// No description provided for @customerHomeCategoriesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore your style'**
+  String get customerHomeCategoriesHeading;
+
+  /// No description provided for @customerHomeCategoryShirts.
+  ///
+  /// In en, this message translates to:
+  /// **'Shirts'**
+  String get customerHomeCategoryShirts;
+
+  /// No description provided for @customerHomeCategoryDresses.
+  ///
+  /// In en, this message translates to:
+  /// **'Dresses'**
+  String get customerHomeCategoryDresses;
+
+  /// No description provided for @customerHomeCategoryJackets.
+  ///
+  /// In en, this message translates to:
+  /// **'Jackets'**
+  String get customerHomeCategoryJackets;
+
+  /// No description provided for @customerHomeCategoryAbayas.
+  ///
+  /// In en, this message translates to:
+  /// **'Abayas'**
+  String get customerHomeCategoryAbayas;
+
+  /// No description provided for @customerHomeCategoryTrousers.
+  ///
+  /// In en, this message translates to:
+  /// **'Trousers'**
+  String get customerHomeCategoryTrousers;
+
+  /// No description provided for @customerHomeEditorialHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Made from imagination'**
+  String get customerHomeEditorialHeading;
+
+  /// No description provided for @customerHomeEditorialOliveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sculpted in olive'**
+  String get customerHomeEditorialOliveTitle;
+
+  /// No description provided for @customerHomeEditorialTailoringTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A new take on tailoring'**
+  String get customerHomeEditorialTailoringTitle;
+
+  /// Editorial credit line
+  ///
+  /// In en, this message translates to:
+  /// **'By {name}'**
+  String customerHomeByDesigner(String name);
+
+  /// No description provided for @customerHomeStepsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'From idea to final stitch'**
+  String get customerHomeStepsHeading;
+
+  /// No description provided for @customerHomeStepDesigner.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your designer'**
+  String get customerHomeStepDesigner;
+
+  /// No description provided for @customerHomeStepVision.
+  ///
+  /// In en, this message translates to:
+  /// **'Define your vision'**
+  String get customerHomeStepVision;
+
+  /// No description provided for @customerHomeStepReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review in 3D'**
+  String get customerHomeStepReview;
+
+  /// No description provided for @customerHomeStepLife.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring it to life'**
+  String get customerHomeStepLife;
+
+  /// No description provided for @customerHomeClosingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something entirely yours.'**
+  String get customerHomeClosingTitle;
+
+  /// No description provided for @customerHomeFindDesigner.
+  ///
+  /// In en, this message translates to:
+  /// **'Find your designer'**
+  String get customerHomeFindDesigner;
+
+  /// No description provided for @customerHomeNavHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get customerHomeNavHome;
+
+  /// No description provided for @customerHomeNavDesigners.
+  ///
+  /// In en, this message translates to:
+  /// **'Designers'**
+  String get customerHomeNavDesigners;
+
+  /// No description provided for @customerHomeNavProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get customerHomeNavProjects;
+
+  /// No description provided for @customerHomeNavInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox'**
+  String get customerHomeNavInbox;
+
+  /// No description provided for @customerHomeNavCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new design'**
+  String get customerHomeNavCreate;
+
+  /// No description provided for @customerHomeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get customerHomeAll;
+
+  /// No description provided for @customerHomeWomenswear.
+  ///
+  /// In en, this message translates to:
+  /// **'Womenswear'**
+  String get customerHomeWomenswear;
+
+  /// No description provided for @customerHomeMenswear.
+  ///
+  /// In en, this message translates to:
+  /// **'Menswear'**
+  String get customerHomeMenswear;
+
+  /// No description provided for @customerHomeContemporary.
+  ///
+  /// In en, this message translates to:
+  /// **'Contemporary'**
+  String get customerHomeContemporary;
+
+  /// No description provided for @customerHomeCustomWear.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Wear'**
+  String get customerHomeCustomWear;
+
+  /// No description provided for @customerHomeTailoring.
+  ///
+  /// In en, this message translates to:
+  /// **'Tailoring'**
+  String get customerHomeTailoring;
+
+  /// No description provided for @customerHomeNoResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No results yet'**
+  String get customerHomeNoResultsTitle;
+
+  /// No description provided for @customerHomeNoResultsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different search or filter.'**
+  String get customerHomeNoResultsBody;
+
+  /// No description provided for @customerHomeSearchDesigners.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or specialty'**
+  String get customerHomeSearchDesigners;
+
+  /// No description provided for @customerHomeClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get customerHomeClearSearch;
+
+  /// No description provided for @customerHomeAllDesignersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover Designers'**
+  String get customerHomeAllDesignersTitle;
+
+  /// No description provided for @customerHomeAllDesignersDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet the ateliers shaping the NASIJ wardrobe. Search by name or specialty, or narrow the roster by style.'**
+  String get customerHomeAllDesignersDescription;
+
+  /// No description provided for @customerHomeExploreStylesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore All Styles'**
+  String get customerHomeExploreStylesTitle;
+
+  /// No description provided for @customerHomeExploreStylesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A considered wardrobe starts with a silhouette. Browse every category and find the designers who bring it to life.'**
+  String get customerHomeExploreStylesDescription;
+
+  /// No description provided for @customerHomeGarmentExamples.
+  ///
+  /// In en, this message translates to:
+  /// **'Garment examples'**
+  String get customerHomeGarmentExamples;
+
+  /// No description provided for @customerHomeDesignersForStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Designers for this style'**
+  String get customerHomeDesignersForStyle;
+
+  /// No description provided for @customerHomeExploreDesigners.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore designers'**
+  String get customerHomeExploreDesigners;
+
+  /// No description provided for @customerHomeCategoryDescriptionShirts.
+  ///
+  /// In en, this message translates to:
+  /// **'Crisp lines and soft linen, cut for everyday ease.'**
+  String get customerHomeCategoryDescriptionShirts;
+
+  /// No description provided for @customerHomeCategoryDescriptionDresses.
+  ///
+  /// In en, this message translates to:
+  /// **'Fluid silhouettes that move between day and evening.'**
+  String get customerHomeCategoryDescriptionDresses;
+
+  /// No description provided for @customerHomeCategoryDescriptionJackets.
+  ///
+  /// In en, this message translates to:
+  /// **'Structured shoulders, softened with considered detail.'**
+  String get customerHomeCategoryDescriptionJackets;
+
+  /// No description provided for @customerHomeCategoryDescriptionAbayas.
+  ///
+  /// In en, this message translates to:
+  /// **'Layered modesty with a modern, editorial hand.'**
+  String get customerHomeCategoryDescriptionAbayas;
+
+  /// No description provided for @customerHomeCategoryDescriptionTrousers.
+  ///
+  /// In en, this message translates to:
+  /// **'Precision pleating and generous, floor-skimming lines.'**
+  String get customerHomeCategoryDescriptionTrousers;
+
+  /// No description provided for @customerHomeStyleExampleShirts.
+  ///
+  /// In en, this message translates to:
+  /// **'Relaxed linen shirt'**
+  String get customerHomeStyleExampleShirts;
+
+  /// No description provided for @customerHomeStyleExampleDresses.
+  ///
+  /// In en, this message translates to:
+  /// **'Draped wrap dress'**
+  String get customerHomeStyleExampleDresses;
+
+  /// No description provided for @customerHomeStyleExampleJackets.
+  ///
+  /// In en, this message translates to:
+  /// **'Sculpted blazer'**
+  String get customerHomeStyleExampleJackets;
+
+  /// No description provided for @customerHomeStyleExampleAbayas.
+  ///
+  /// In en, this message translates to:
+  /// **'Layered abaya robe'**
+  String get customerHomeStyleExampleAbayas;
+
+  /// No description provided for @customerHomeStyleExampleTrousers.
+  ///
+  /// In en, this message translates to:
+  /// **'Pleated wide-leg trousers'**
+  String get customerHomeStyleExampleTrousers;
+
+  /// No description provided for @customerHomeStyleExampleLinen.
+  ///
+  /// In en, this message translates to:
+  /// **'Linen, reimagined'**
+  String get customerHomeStyleExampleLinen;
+
+  /// No description provided for @customerHomeStyleExampleWideLeg.
+  ///
+  /// In en, this message translates to:
+  /// **'The wide-leg edit'**
+  String get customerHomeStyleExampleWideLeg;
+
+  /// No description provided for @customerHomeInspirationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspiration Gallery'**
+  String get customerHomeInspirationTitle;
+
+  /// No description provided for @customerHomeInspirationDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Editorial stories, quiet details, and the silhouettes our designers are exploring now.'**
+  String get customerHomeInspirationDescription;
+
+  /// No description provided for @customerHomeSaveInspiration.
+  ///
+  /// In en, this message translates to:
+  /// **'Save inspiration'**
+  String get customerHomeSaveInspiration;
+
+  /// No description provided for @customerHomeSavedInspiration.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to your inspiration'**
+  String get customerHomeSavedInspiration;
+
+  /// No description provided for @customerHomeInspirationSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get customerHomeInspirationSave;
+
+  /// No description provided for @customerHomeInspirationSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get customerHomeInspirationSaved;
+
+  /// No description provided for @customerHomeViewDesigner.
+  ///
+  /// In en, this message translates to:
+  /// **'View designer'**
+  String get customerHomeViewDesigner;
+
+  /// No description provided for @customerHomeDesignerProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Designer profile'**
+  String get customerHomeDesignerProfileTitle;
+
+  /// No description provided for @customerHomeAboutDesigner.
+  ///
+  /// In en, this message translates to:
+  /// **'About the atelier'**
+  String get customerHomeAboutDesigner;
+
+  /// No description provided for @customerHomeSpecialties.
+  ///
+  /// In en, this message translates to:
+  /// **'Specialties'**
+  String get customerHomeSpecialties;
+
+  /// No description provided for @customerHomePortfolio.
+  ///
+  /// In en, this message translates to:
+  /// **'Portfolio'**
+  String get customerHomePortfolio;
+
+  /// No description provided for @customerHomePortfolioQuoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Portfolio & quote'**
+  String get customerHomePortfolioQuoteTitle;
+
+  /// No description provided for @customerHomePortfolioQuoteDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A closer look at the atelier\'s work and a starting point for your custom piece.'**
+  String get customerHomePortfolioQuoteDescription;
+
+  /// No description provided for @customerHomeQuoteEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate'**
+  String get customerHomeQuoteEstimate;
+
+  /// No description provided for @customerHomeQuoteEstimateValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom pricing after a design consultation.'**
+  String get customerHomeQuoteEstimateValue;
+
+  /// No description provided for @customerHomeLeadTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Typical lead time'**
+  String get customerHomeLeadTime;
+
+  /// No description provided for @customerHomeLeadTimeValue.
+  ///
+  /// In en, this message translates to:
+  /// **'2–4 weeks'**
+  String get customerHomeLeadTimeValue;
+
+  /// No description provided for @customerHomeRequestQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a quote'**
+  String get customerHomeRequestQuote;
+
+  /// No description provided for @customerHomeQuoteRequestedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quote request prepared'**
+  String get customerHomeQuoteRequestedTitle;
+
+  /// No description provided for @customerHomeQuoteRequestedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request has been saved locally. A designer would continue the conversation from here.'**
+  String get customerHomeQuoteRequestedBody;
+
+  /// No description provided for @customerHomeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get customerHomeDone;
+
+  /// No description provided for @customerHomeEditorialLinenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Linen in motion'**
+  String get customerHomeEditorialLinenTitle;
+
+  /// No description provided for @customerHomeEditorialStructureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Structure and ease'**
+  String get customerHomeEditorialStructureTitle;
+
+  /// No description provided for @customerHomeEditorialEveningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening, softened'**
+  String get customerHomeEditorialEveningTitle;
+
+  /// No description provided for @customerHomeEditorialAtelierTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Inside the atelier'**
+  String get customerHomeEditorialAtelierTitle;
+
+  /// No description provided for @customerHomeDesignerLailaBio.
+  ///
+  /// In en, this message translates to:
+  /// **'Laila works between structured tailoring and fluid drape, building a wardrobe of quietly sculptural pieces. Her studio is known for olive tones, hand-finished seams, and pieces that move with the body.'**
+  String get customerHomeDesignerLailaBio;
+
+  /// No description provided for @customerHomeDesignerOmarBio.
+  ///
+  /// In en, this message translates to:
+  /// **'Omar approaches menswear through precision and restraint. Each garment begins with proportion, then opens into generous, modern tailoring made to be worn for years.'**
+  String get customerHomeDesignerOmarBio;
+
+  /// No description provided for @customerHomeDesignerNourBio.
+  ///
+  /// In en, this message translates to:
+  /// **'Nour designs for the moments after dark, pairing clean lines with softness. Her atelier focuses on eveningwear and bridal pieces with a modern, understated hand.'**
+  String get customerHomeDesignerNourBio;
+
+  /// No description provided for @customerHomeCityDubai.
+  ///
+  /// In en, this message translates to:
+  /// **'Dubai'**
+  String get customerHomeCityDubai;
+
+  /// No description provided for @customerHomeCityAmman.
+  ///
+  /// In en, this message translates to:
+  /// **'Amman'**
+  String get customerHomeCityAmman;
+
+  /// No description provided for @customerHomeCityRiyadh.
+  ///
+  /// In en, this message translates to:
+  /// **'Riyadh'**
+  String get customerHomeCityRiyadh;
+
+  /// Designer location line
+  ///
+  /// In en, this message translates to:
+  /// **'Based in {city}'**
+  String customerHomeBasedIn(String city);
+
+  /// Accessibility label for a designer card
+  ///
+  /// In en, this message translates to:
+  /// **'Open {name}\'s profile'**
+  String customerHomeOpenDesignerProfile(String name);
+
   /// No description provided for @signOut.
   ///
   /// In en, this message translates to:

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nasij/core/motion/nasij_motion_widgets.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 
 import '../../../../shared/styles/nasij_text_styles.dart';
@@ -335,56 +336,70 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                   onFieldSubmitted: (_) => _submit(),
                   validator: (value) => _validateConfirm(value, l10n),
                 ),
-                if (_submitError != null)
-                  Padding(
-                    padding: EdgeInsets.only(top: 12 * scale),
-                    child: Text(
-                      key: NewPasswordScreen.submitErrorKey,
-                      _submitError!,
-                      style: NasijTextStyles.inter(
-                        fontSize: 12 * scale,
-                        height: 16 / 12,
-                        color: const Color(0xFFB3261E),
-                      ),
-                    ),
-                  ),
+                NasijAnimatedMessage(
+                  child: _submitError == null
+                      ? null
+                      : Padding(
+                          padding: EdgeInsets.only(top: 12 * scale),
+                          child: Text(
+                            key: NewPasswordScreen.submitErrorKey,
+                            _submitError!,
+                            style: NasijTextStyles.inter(
+                              fontSize: 12 * scale,
+                              height: 16 / 12,
+                              color: const Color(0xFFB3261E),
+                            ),
+                          ),
+                        ),
+                ),
                 SizedBox(height: 112 * scale),
                 SizedBox(
                   height: 56 * scale,
-                  child: FilledButton(
-                    key: NewPasswordScreen.updateKey,
-                    onPressed: _submitting ? null : _submit,
-                    style: ButtonStyle(
-                      backgroundColor: const WidgetStatePropertyAll(_green),
-                      foregroundColor: const WidgetStatePropertyAll(_cream),
-                      overlayColor: WidgetStatePropertyAll(
-                        Colors.white.withValues(alpha: 0.08),
-                      ),
-                      shape: WidgetStatePropertyAll(
-                        RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14 * scale),
+                  child: NasijPressScale(
+                    enabled: !_submitting,
+                    child: FilledButton(
+                      key: NewPasswordScreen.updateKey,
+                      onPressed: _submitting ? null : _submit,
+                      style: ButtonStyle(
+                        backgroundColor: const WidgetStatePropertyAll(_green),
+                        foregroundColor: const WidgetStatePropertyAll(_cream),
+                        overlayColor: WidgetStatePropertyAll(
+                          Colors.white.withValues(alpha: 0.08),
                         ),
-                      ),
-                      padding: const WidgetStatePropertyAll(EdgeInsets.zero),
-                      textStyle: WidgetStatePropertyAll(
-                        NasijTextStyles.inter(
-                          fontSize: 16 * scale,
-                          fontWeight: FontWeight.w600,
-                          height: 24 / 16,
+                        shape: WidgetStatePropertyAll(
+                          RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14 * scale),
+                          ),
                         ),
+                        padding: const WidgetStatePropertyAll(EdgeInsets.zero),
+                        textStyle: WidgetStatePropertyAll(
+                          NasijTextStyles.inter(
+                            fontSize: 16 * scale,
+                            fontWeight: FontWeight.w600,
+                            height: 24 / 16,
+                          ),
+                        ),
+                        elevation: const WidgetStatePropertyAll(0),
                       ),
-                      elevation: const WidgetStatePropertyAll(0),
+                      child: NasijMotionSwitcher(
+                        child: _submitting
+                            ? SizedBox(
+                                key: const ValueKey('new-password-loading'),
+                                width: 22 * scale,
+                                height: 22 * scale,
+                                child: const CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  valueColor: AlwaysStoppedAnimation(_cream),
+                                ),
+                              )
+                            : Text(
+                                key: const ValueKey(
+                                  'new-password-button-label',
+                                ),
+                                l10n.updatePassword,
+                              ),
+                      ),
                     ),
-                    child: _submitting
-                        ? SizedBox(
-                            width: 22 * scale,
-                            height: 22 * scale,
-                            child: const CircularProgressIndicator(
-                              strokeWidth: 2,
-                              valueColor: AlwaysStoppedAnimation(_cream),
-                            ),
-                          )
-                        : Text(l10n.updatePassword),
                   ),
                 ),
               ],

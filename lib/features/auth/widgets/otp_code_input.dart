@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:nasij/core/motion/nasij_motion.dart';
 
 import '../controllers/otp_code_controller.dart';
 
@@ -41,6 +44,8 @@ class _OtpCodeInputState extends State<OtpCodeInput> {
   late List<TextEditingController> _controllers;
   late List<FocusNode> _focusNodes;
   int _activeIndex = 0;
+  int? _entryFeedbackIndex;
+  Timer? _entryFeedbackTimer;
 
   @override
   void initState() {
@@ -62,6 +67,7 @@ class _OtpCodeInputState extends State<OtpCodeInput> {
 
   @override
   void dispose() {
+    _entryFeedbackTimer?.cancel();
     widget.controller.removeListener(_syncFields);
     _disposeFields();
     super.dispose();
@@ -131,6 +137,11 @@ class _OtpCodeInputState extends State<OtpCodeInput> {
   }
 
   void _handleChanged(int index, String value) {
+    _entryFeedbackTimer?.cancel();
+    setState(() => _entryFeedbackIndex = index);
+    _entryFeedbackTimer = Timer(NasijMotion.micro, () {
+      if (mounted) setState(() => _entryFeedbackIndex = null);
+    });
     final target = widget.controller.setDigit(index, value);
     widget.onCodeChanged?.call(widget.controller.code);
     _focus(target);
@@ -151,51 +162,60 @@ class _OtpCodeInputState extends State<OtpCodeInput> {
 
   Widget _field(int index, double width) {
     final border = _border(index);
-    return SizedBox(
-      width: width,
-      height: widget.height,
-      child: TextField(
-        key: widget.fieldKey(index),
-        controller: _controllers[index],
-        focusNode: _focusNodes[index],
-        keyboardType: TextInputType.number,
-        textInputAction: index == OtpCodeController.codeLength - 1
-            ? TextInputAction.done
-            : TextInputAction.next,
-        autofillHints: index == 0 ? const [AutofillHints.oneTimeCode] : null,
-        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-        autocorrect: false,
-        enableSuggestions: false,
-        expands: true,
-        minLines: null,
-        maxLines: null,
-        textAlign: TextAlign.center,
-        textAlignVertical: TextAlignVertical.center,
-        showCursor: true,
-        cursorColor: widget.activeColor,
-        cursorWidth: 2 * widget.scale,
-        cursorHeight: 24 * widget.scale,
-        style: TextStyle(
-          fontFamily: 'Inter',
-          fontSize: 16 * widget.scale,
-          fontWeight: FontWeight.w600,
-          height: 24 / 16,
-          color: widget.textColor,
-        ),
-        decoration: InputDecoration(
-          filled: true,
-          fillColor: widget.fillColor,
-          counterText: '',
-          isDense: false,
-          contentPadding: EdgeInsets.zero,
-          constraints: BoxConstraints.tightFor(height: widget.height),
-          border: border,
-          enabledBorder: border,
-          focusedBorder: border,
-        ),
-        onChanged: (value) => _handleChanged(index, value),
-        onSubmitted: (_) => _focus(
-          index + 1 < OtpCodeController.codeLength ? index + 1 : index,
+    return AnimatedScale(
+      scale: _entryFeedbackIndex == index && !NasijMotion.reduced(context)
+          ? 1.015
+          : 1,
+      duration: NasijMotion.reduced(context)
+          ? Duration.zero
+          : NasijMotion.micro,
+      curve: NasijMotion.enter,
+      child: SizedBox(
+        width: width,
+        height: widget.height,
+        child: TextField(
+          key: widget.fieldKey(index),
+          controller: _controllers[index],
+          focusNode: _focusNodes[index],
+          keyboardType: TextInputType.number,
+          textInputAction: index == OtpCodeController.codeLength - 1
+              ? TextInputAction.done
+              : TextInputAction.next,
+          autofillHints: index == 0 ? const [AutofillHints.oneTimeCode] : null,
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+          autocorrect: false,
+          enableSuggestions: false,
+          expands: true,
+          minLines: null,
+          maxLines: null,
+          textAlign: TextAlign.center,
+          textAlignVertical: TextAlignVertical.center,
+          showCursor: true,
+          cursorColor: widget.activeColor,
+          cursorWidth: 2 * widget.scale,
+          cursorHeight: 24 * widget.scale,
+          style: TextStyle(
+            fontFamily: 'Inter',
+            fontSize: 16 * widget.scale,
+            fontWeight: FontWeight.w600,
+            height: 24 / 16,
+            color: widget.textColor,
+          ),
+          decoration: InputDecoration(
+            filled: true,
+            fillColor: widget.fillColor,
+            counterText: '',
+            isDense: false,
+            contentPadding: EdgeInsets.zero,
+            constraints: BoxConstraints.tightFor(height: widget.height),
+            border: border,
+            enabledBorder: border,
+            focusedBorder: border,
+          ),
+          onChanged: (value) => _handleChanged(index, value),
+          onSubmitted: (_) => _focus(
+            index + 1 < OtpCodeController.codeLength ? index + 1 : index,
+          ),
         ),
       ),
     );

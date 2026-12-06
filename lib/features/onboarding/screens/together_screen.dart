@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nasij/core/motion/nasij_motion_widgets.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 
 import '../widgets/nasij_background_glows.dart';
@@ -200,34 +201,38 @@ class TogetherScreen extends StatelessWidget {
             700,
             342,
             56,
-            FilledButton(
-              key: continueKey,
-              onPressed: onContinue,
-              style: ButtonStyle(
-                backgroundColor: WidgetStateProperty.resolveWith((_) => _green),
-                foregroundColor: WidgetStateProperty.resolveWith(
-                  (_) => _continueFg,
-                ),
-                overlayColor: WidgetStatePropertyAll(
-                  Colors.white.withValues(alpha: 0.08),
-                ),
-                shape: WidgetStatePropertyAll(
-                  RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14 * s),
+            NasijPressScale(
+              child: FilledButton(
+                key: continueKey,
+                onPressed: onContinue,
+                style: ButtonStyle(
+                  backgroundColor: WidgetStateProperty.resolveWith(
+                    (_) => _green,
                   ),
-                ),
-                textStyle: WidgetStatePropertyAll(
-                  TextStyle(
-                    fontFamily: 'Inter',
-                    fontSize: 16 * s,
-                    fontWeight: FontWeight.w600,
-                    height: 24 / 16,
+                  foregroundColor: WidgetStateProperty.resolveWith(
+                    (_) => _continueFg,
                   ),
+                  overlayColor: WidgetStatePropertyAll(
+                    Colors.white.withValues(alpha: 0.08),
+                  ),
+                  shape: WidgetStatePropertyAll(
+                    RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14 * s),
+                    ),
+                  ),
+                  textStyle: WidgetStatePropertyAll(
+                    TextStyle(
+                      fontFamily: 'Inter',
+                      fontSize: 16 * s,
+                      fontWeight: FontWeight.w600,
+                      height: 24 / 16,
+                    ),
+                  ),
+                  elevation: const WidgetStatePropertyAll(0),
+                  padding: const WidgetStatePropertyAll(EdgeInsets.zero),
                 ),
-                elevation: const WidgetStatePropertyAll(0),
-                padding: const WidgetStatePropertyAll(EdgeInsets.zero),
+                child: Text(l10n.continueAction),
               ),
-              child: Text(l10n.continueAction),
             ),
           ),
           pos(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nasij/core/motion/nasij_motion_widgets.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 
 import '../../../../shared/styles/nasij_text_styles.dart';
@@ -462,57 +463,67 @@ class _SignInScreenState extends State<SignInScreen> {
           SizedBox(
             width: 342 * scale,
             height: 56 * scale,
-            child: FilledButton(
-              key: SignInScreen.signInKey,
-              onPressed: _submitting || _resending ? null : _submit,
-              style: ButtonStyle(
-                backgroundColor: const WidgetStatePropertyAll(_green),
-                foregroundColor: const WidgetStatePropertyAll(_cream),
-                overlayColor: WidgetStatePropertyAll(
-                  Colors.white.withValues(alpha: 0.08),
-                ),
-                shape: WidgetStatePropertyAll(
-                  RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14 * scale),
+            child: NasijPressScale(
+              enabled: !_submitting && !_resending,
+              child: FilledButton(
+                key: SignInScreen.signInKey,
+                onPressed: _submitting || _resending ? null : _submit,
+                style: ButtonStyle(
+                  backgroundColor: const WidgetStatePropertyAll(_green),
+                  foregroundColor: const WidgetStatePropertyAll(_cream),
+                  overlayColor: WidgetStatePropertyAll(
+                    Colors.white.withValues(alpha: 0.08),
                   ),
-                ),
-                padding: const WidgetStatePropertyAll(EdgeInsets.zero),
-                textStyle: WidgetStatePropertyAll(
-                  NasijTextStyles.inter(
-                    fontSize: 16 * scale,
-                    fontWeight: FontWeight.w600,
-                    height: 24 / 16,
+                  shape: WidgetStatePropertyAll(
+                    RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14 * scale),
+                    ),
                   ),
+                  padding: const WidgetStatePropertyAll(EdgeInsets.zero),
+                  textStyle: WidgetStatePropertyAll(
+                    NasijTextStyles.inter(
+                      fontSize: 16 * scale,
+                      fontWeight: FontWeight.w600,
+                      height: 24 / 16,
+                    ),
+                  ),
+                  elevation: const WidgetStatePropertyAll(0),
                 ),
-                elevation: const WidgetStatePropertyAll(0),
+                child: NasijMotionSwitcher(
+                  child: _submitting
+                      ? SizedBox(
+                          key: const ValueKey('sign-in-loading'),
+                          width: 22 * scale,
+                          height: 22 * scale,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2 * scale,
+                            valueColor: const AlwaysStoppedAnimation(_cream),
+                          ),
+                        )
+                      : Text(key: const ValueKey('sign-in-label'), l10n.signIn),
+                ),
               ),
-              child: _submitting
-                  ? SizedBox(
-                      width: 22 * scale,
-                      height: 22 * scale,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2 * scale,
-                        valueColor: const AlwaysStoppedAnimation(_cream),
-                      ),
-                    )
-                  : Text(l10n.signIn),
             ),
           ),
         ),
-        if (_submissionError != null) ...[
-          SizedBox(height: 8 * scale),
-          horizontal(
-            Text(
-              key: SignInScreen.credentialsErrorKey,
-              _submissionError!,
-              style: NasijTextStyles.inter(
-                fontSize: 13 * scale,
-                height: 18 / 13,
-                color: _error,
-              ),
-            ),
+        horizontal(
+          NasijAnimatedMessage(
+            child: _submissionError == null
+                ? null
+                : Padding(
+                    padding: EdgeInsets.only(top: 8 * scale),
+                    child: Text(
+                      key: SignInScreen.credentialsErrorKey,
+                      _submissionError!,
+                      style: NasijTextStyles.inter(
+                        fontSize: 13 * scale,
+                        height: 18 / 13,
+                        color: _error,
+                      ),
+                    ),
+                  ),
           ),
-        ],
+        ),
         if (_unverifiedEmail != null) ...[
           SizedBox(height: 12 * scale),
           horizontal(

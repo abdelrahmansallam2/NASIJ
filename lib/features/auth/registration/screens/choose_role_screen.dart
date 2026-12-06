@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nasij/core/motion/nasij_motion_widgets.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 
 import '../../../../shared/widgets/nasij_back_button.dart';
@@ -210,39 +211,47 @@ class _ChooseRoleScreenState extends State<ChooseRoleScreen> {
             700,
             342,
             56,
-            FilledButton(
-              key: ChooseRoleScreen.continueKey,
-              onPressed:
-                  widget.onContinue == null ||
-                      (_selected == ChooseRoleOption.customer &&
-                          _customerType == null)
-                  ? null
-                  : () => widget.onContinue!(_selected),
-              style: ButtonStyle(
-                backgroundColor: WidgetStateProperty.resolveWith((_) => _green),
-                foregroundColor: WidgetStateProperty.resolveWith(
-                  (_) => _primaryFg,
-                ),
-                overlayColor: WidgetStatePropertyAll(
-                  Colors.white.withValues(alpha: 0.08),
-                ),
-                shape: WidgetStatePropertyAll(
-                  RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14 * s),
+            NasijPressScale(
+              enabled:
+                  widget.onContinue != null &&
+                  !(_selected == ChooseRoleOption.customer &&
+                      _customerType == null),
+              child: FilledButton(
+                key: ChooseRoleScreen.continueKey,
+                onPressed:
+                    widget.onContinue == null ||
+                        (_selected == ChooseRoleOption.customer &&
+                            _customerType == null)
+                    ? null
+                    : () => widget.onContinue!(_selected),
+                style: ButtonStyle(
+                  backgroundColor: WidgetStateProperty.resolveWith(
+                    (_) => _green,
                   ),
-                ),
-                padding: const WidgetStatePropertyAll(EdgeInsets.zero),
-                textStyle: WidgetStatePropertyAll(
-                  TextStyle(
-                    fontFamily: 'Inter',
-                    fontSize: 16 * s,
-                    fontWeight: FontWeight.w600,
-                    height: 24 / 16,
+                  foregroundColor: WidgetStateProperty.resolveWith(
+                    (_) => _primaryFg,
                   ),
+                  overlayColor: WidgetStatePropertyAll(
+                    Colors.white.withValues(alpha: 0.08),
+                  ),
+                  shape: WidgetStatePropertyAll(
+                    RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14 * s),
+                    ),
+                  ),
+                  padding: const WidgetStatePropertyAll(EdgeInsets.zero),
+                  textStyle: WidgetStatePropertyAll(
+                    TextStyle(
+                      fontFamily: 'Inter',
+                      fontSize: 16 * s,
+                      fontWeight: FontWeight.w600,
+                      height: 24 / 16,
+                    ),
+                  ),
+                  elevation: const WidgetStatePropertyAll(0),
                 ),
-                elevation: const WidgetStatePropertyAll(0),
+                child: Text(l10n.continueAction),
               ),
-              child: Text(l10n.continueAction),
             ),
           ),
           if (_selected == ChooseRoleOption.customer) ...[

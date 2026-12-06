@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:nasij/core/motion/nasij_motion_widgets.dart';
+import 'package:nasij/core/motion/nasij_page_transitions.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 
 import '../../../../shared/widgets/nasij_back_button.dart';
@@ -8,6 +10,7 @@ import '../../validators/auth_validators.dart';
 import '../models/choose_role_option.dart';
 import '../models/registration_draft.dart';
 import '../widgets/registration_field_style.dart';
+import '../widgets/registration_progress_segment.dart';
 import 'choose_role_screen.dart';
 
 class RegistrationNameScreen extends StatefulWidget {
@@ -44,7 +47,6 @@ class _RegistrationNameScreenState extends State<RegistrationNameScreen> {
   static const Color _desc = Color(0xFF555555);
   static const Color _green = Color(0xFF164B3F);
   static const Color _continueFg = Color(0xFFF7F5F0);
-  static const Color _progressInactive = Color(0x1A164B3F);
 
   late RegistrationDraft _draft;
   late final TextEditingController _firstController;
@@ -102,7 +104,7 @@ class _RegistrationNameScreenState extends State<RegistrationNameScreen> {
     var selectedCustomerType = _draft.customerType;
     Navigator.of(context)
         .push<ChooseRoleOption>(
-          MaterialPageRoute(
+          NasijPageRoute<ChooseRoleOption>(
             builder: (_) => ChooseRoleScreen(
               key: const Key('registration-name-edit-role'),
               initialSelection: _draft.role,
@@ -239,7 +241,7 @@ class _RegistrationNameScreenState extends State<RegistrationNameScreen> {
               ],
             ),
           ),
-          pos(24, 124, 110, 4, _progress(true, s)),
+          pos(24, 124, 110, 4, _progress(true, s, animateOnFirstFrame: true)),
           pos(140, 124, 110, 4, _progress(false, s)),
           pos(256, 124, 110, 4, _progress(false, s)),
           pos(
@@ -427,34 +429,38 @@ class _RegistrationNameScreenState extends State<RegistrationNameScreen> {
             700,
             342,
             56,
-            FilledButton(
-              key: RegistrationNameScreen.continueKey,
-              onPressed: _submit,
-              style: ButtonStyle(
-                backgroundColor: WidgetStateProperty.resolveWith((_) => _green),
-                foregroundColor: WidgetStateProperty.resolveWith(
-                  (_) => _continueFg,
-                ),
-                overlayColor: WidgetStatePropertyAll(
-                  Colors.white.withValues(alpha: 0.08),
-                ),
-                shape: WidgetStatePropertyAll(
-                  RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14 * s),
+            NasijPressScale(
+              child: FilledButton(
+                key: RegistrationNameScreen.continueKey,
+                onPressed: _submit,
+                style: ButtonStyle(
+                  backgroundColor: WidgetStateProperty.resolveWith(
+                    (_) => _green,
                   ),
-                ),
-                padding: const WidgetStatePropertyAll(EdgeInsets.zero),
-                textStyle: WidgetStatePropertyAll(
-                  TextStyle(
-                    fontFamily: 'Inter',
-                    fontSize: 16 * s,
-                    fontWeight: FontWeight.w600,
-                    height: 24 / 16,
+                  foregroundColor: WidgetStateProperty.resolveWith(
+                    (_) => _continueFg,
                   ),
+                  overlayColor: WidgetStatePropertyAll(
+                    Colors.white.withValues(alpha: 0.08),
+                  ),
+                  shape: WidgetStatePropertyAll(
+                    RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14 * s),
+                    ),
+                  ),
+                  padding: const WidgetStatePropertyAll(EdgeInsets.zero),
+                  textStyle: WidgetStatePropertyAll(
+                    TextStyle(
+                      fontFamily: 'Inter',
+                      fontSize: 16 * s,
+                      fontWeight: FontWeight.w600,
+                      height: 24 / 16,
+                    ),
+                  ),
+                  elevation: const WidgetStatePropertyAll(0),
                 ),
-                elevation: const WidgetStatePropertyAll(0),
+                child: Text(l10n.continueAction),
               ),
-              child: Text(l10n.continueAction),
             ),
           ),
           pos(
@@ -513,10 +519,13 @@ class _RegistrationNameScreenState extends State<RegistrationNameScreen> {
     );
   }
 
-  static Widget _progress(bool active, double s) => Container(
-    decoration: BoxDecoration(
-      color: active ? _green : _progressInactive,
-      borderRadius: BorderRadius.circular(2 * s),
-    ),
+  static Widget _progress(
+    bool active,
+    double s, {
+    bool animateOnFirstFrame = false,
+  }) => RegistrationProgressSegment(
+    active: active,
+    scale: s,
+    animateOnFirstFrame: animateOnFirstFrame,
   );
 }

@@ -23,6 +23,7 @@ import 'package:nasij/features/auth/registration/screens/registration_password_s
 import 'package:nasij/features/auth/registration/screens/verify_email_screen.dart';
 import 'package:nasij/features/auth/session/auth_session.dart';
 import 'package:nasij/features/auth/sign_in/screens/sign_in_screen.dart';
+import 'package:nasij/features/customer_home/customer_home_screen.dart';
 import 'package:nasij/features/dashboard/dashboard_screen.dart';
 import 'package:nasij/features/onboarding/screens/create_screen.dart';
 import 'package:nasij/features/onboarding/screens/preview_screen.dart';
@@ -770,17 +771,27 @@ void main() {
       );
       await tester.enterText(find.byKey(SignInScreen.passwordKey), 'secret');
       await _tapVisible(tester, find.byKey(SignInScreen.signInKey));
-      expect(find.text('Welcome, Account A profile'), findsOneWidget);
+      expect(find.byType(CustomerHomeScreen), findsOneWidget);
+
+      await _tapVisible(tester, find.byKey(CustomerHomeScreen.menuKey));
+      expect(find.byKey(CustomerHomeScreen.accountSheetKey), findsOneWidget);
+      expect(find.text('Account A profile'), findsOneWidget);
       expect(find.text('a-profile@example.com'), findsOneWidget);
 
-      await _tapVisible(tester, find.byKey(DashboardScreen.signOutKey));
+      await _tapVisible(tester, find.byKey(CustomerHomeScreen.signOutKey));
       expect(sessionStore.currentSession, isNull);
       expect(find.byType(SignInScreen), findsOneWidget);
-      expect(find.byType(DashboardScreen, skipOffstage: false), findsNothing);
+      expect(
+        find.byType(CustomerHomeScreen, skipOffstage: false),
+        findsNothing,
+      );
 
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.byType(DashboardScreen, skipOffstage: false), findsNothing);
+      expect(
+        find.byType(CustomerHomeScreen, skipOffstage: false),
+        findsNothing,
+      );
       expect(find.byType(SignInScreen), findsNothing);
 
       await _tapVisible(tester, find.byKey(CreateScreen.skipKey));
@@ -2125,7 +2136,7 @@ void main() {
   });
 
   testWidgets(
-    'Account Ready Continue opens Dashboard with the verified session',
+    'Account Ready Continue opens Customer Home with the verified session',
     (tester) async {
       tester.view.physicalSize = const Size(390 * 3, 844 * 3);
       tester.view.devicePixelRatio = 3;
@@ -2138,7 +2149,7 @@ void main() {
       await _openAccountReady(tester, authSessionStore: sessionStore);
       await _tapVisible(tester, find.byKey(AccountReadyScreen.continueKey));
 
-      expect(find.byType(DashboardScreen), findsOneWidget);
+      expect(find.byType(CustomerHomeScreen), findsOneWidget);
       expect(sessionStore.currentSession, isNotNull);
       expect(
         find.byType(AccountReadyScreen, skipOffstage: false),
@@ -2161,7 +2172,7 @@ void main() {
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
 
-      expect(find.byType(DashboardScreen), findsOneWidget);
+      expect(find.byType(CustomerHomeScreen), findsOneWidget);
       expect(find.byType(AccountReadyScreen), findsNothing);
       expect(find.byType(VerifyEmailScreen), findsNothing);
       expect(find.byType(RegistrationPasswordScreen), findsNothing);
@@ -2186,59 +2197,61 @@ void main() {
     goHome.onPressed!();
     await tester.pumpAndSettle();
 
-    expect(find.byType(DashboardScreen), findsOneWidget);
+    expect(find.byType(CustomerHomeScreen), findsOneWidget);
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.byType(DashboardScreen), findsOneWidget);
+    expect(find.byType(CustomerHomeScreen), findsOneWidget);
   });
 
-  testWidgets('Dashboard sign out then Create account starts a fresh flow', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(390 * 3, 844 * 3);
-    tester.view.devicePixelRatio = 3;
-    addTearDown(() {
-      tester.view.resetPhysicalSize();
-      tester.view.resetDevicePixelRatio();
-    });
+  testWidgets(
+    'Customer Home sign out then Create account starts a fresh flow',
+    (tester) async {
+      tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
 
-    await _openAccountReady(tester);
-    await _tapVisible(tester, find.byKey(AccountReadyScreen.continueKey));
-    await _tapVisible(tester, find.byKey(DashboardScreen.signOutKey));
-    await _tapVisible(tester, find.byKey(SignInScreen.createAccountKey));
+      await _openAccountReady(tester);
+      await _tapVisible(tester, find.byKey(AccountReadyScreen.continueKey));
+      await _tapVisible(tester, find.byKey(CustomerHomeScreen.menuKey));
+      await _tapVisible(tester, find.byKey(CustomerHomeScreen.signOutKey));
+      await _tapVisible(tester, find.byKey(SignInScreen.createAccountKey));
 
-    expect(find.byType(ChooseRoleScreen), findsOneWidget);
-    expect(find.byType(SignInScreen, skipOffstage: false), findsOneWidget);
+      expect(find.byType(ChooseRoleScreen), findsOneWidget);
+      expect(find.byType(SignInScreen, skipOffstage: false), findsOneWidget);
 
-    await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
-    expect(find.byType(ChooseRoleScreen), findsNothing);
-    expect(find.byType(SignInScreen), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byType(ChooseRoleScreen), findsNothing);
+      expect(find.byType(SignInScreen), findsOneWidget);
 
-    await _tapVisible(tester, find.byKey(SignInScreen.createAccountKey));
-    await _tapVisible(
-      tester,
-      find.byKey(ChooseRoleScreen.individualCustomerTypeKey),
-    );
-    await _tapVisible(tester, find.byKey(ChooseRoleScreen.continueKey));
-    expect(find.byType(RegistrationNameScreen), findsOneWidget);
-    expect(find.widgetWithText(TextFormField, 'Abdel'), findsNothing);
+      await _tapVisible(tester, find.byKey(SignInScreen.createAccountKey));
+      await _tapVisible(
+        tester,
+        find.byKey(ChooseRoleScreen.individualCustomerTypeKey),
+      );
+      await _tapVisible(tester, find.byKey(ChooseRoleScreen.continueKey));
+      expect(find.byType(RegistrationNameScreen), findsOneWidget);
+      expect(find.widgetWithText(TextFormField, 'Abdel'), findsNothing);
 
-    final firstName = tester.widget<TextFormField>(
-      find.byKey(RegistrationNameScreen.firstNameKey),
-    );
-    final lastName = tester.widget<TextFormField>(
-      find.byKey(RegistrationNameScreen.lastNameKey),
-    );
-    expect(firstName.controller!.text, isEmpty);
-    expect(lastName.controller!.text, isEmpty);
+      final firstName = tester.widget<TextFormField>(
+        find.byKey(RegistrationNameScreen.firstNameKey),
+      );
+      final lastName = tester.widget<TextFormField>(
+        find.byKey(RegistrationNameScreen.lastNameKey),
+      );
+      expect(firstName.controller!.text, isEmpty);
+      expect(lastName.controller!.text, isEmpty);
 
-    await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
-    expect(find.byType(RegistrationNameScreen), findsNothing);
-    expect(find.byType(SignInScreen), findsOneWidget);
-  });
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byType(RegistrationNameScreen), findsNothing);
+      expect(find.byType(SignInScreen), findsOneWidget);
+    },
+  );
 
   testWidgets(
     'Sign in Forgot password prefills and every back path returns to Sign in',

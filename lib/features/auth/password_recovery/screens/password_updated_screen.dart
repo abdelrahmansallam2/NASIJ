@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nasij/core/motion/nasij_motion_widgets.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 
 import '../../../../shared/styles/nasij_text_styles.dart';
@@ -38,8 +39,7 @@ class PasswordUpdatedScreen extends StatelessWidget {
     final topInset = mq.padding.top;
     final headerTop = topInset > 44 * scale ? topInset : 44 * scale;
     final insetShift = headerTop - 44 * scale;
-    final contentHeight =
-        headerTop + (844 - 44) * scale + mq.padding.bottom;
+    final contentHeight = headerTop + (844 - 44) * scale + mq.padding.bottom;
 
     return Scaffold(
       backgroundColor: background,
@@ -136,18 +136,21 @@ class PasswordUpdatedScreen extends StatelessWidget {
                           key: PasswordUpdatedScreen.titleKey,
                           l10n.passwordUpdatedTitle,
                           textAlign: TextAlign.center,
-                          style: NasijTextStyles.inter(
-                            fontSize: 28 * scale,
-                            fontWeight: FontWeight.lerp(
-                              FontWeight.w600,
-                              FontWeight.w700,
-                              0.5,
-                            )!,
-                            height: 34 / 28,
-                            color: ink,
-                          ).copyWith(
-                            fontVariations: const [FontVariation.weight(650)],
-                          ),
+                          style:
+                              NasijTextStyles.inter(
+                                fontSize: 28 * scale,
+                                fontWeight: FontWeight.lerp(
+                                  FontWeight.w600,
+                                  FontWeight.w700,
+                                  0.5,
+                                )!,
+                                height: 34 / 28,
+                                color: ink,
+                              ).copyWith(
+                                fontVariations: const [
+                                  FontVariation.weight(650),
+                                ],
+                              ),
                         ),
                       ),
                       Positioned(
@@ -170,33 +173,43 @@ class PasswordUpdatedScreen extends StatelessWidget {
                         top: 700 * scale + insetShift,
                         width: 342 * scale,
                         height: 56 * scale,
-                        child: FilledButton(
-                          key: PasswordUpdatedScreen.backToSignInKey,
-                          onPressed: onBackToSignIn ?? () => Navigator.maybePop(context),
-                          style: ButtonStyle(
-                            backgroundColor: const WidgetStatePropertyAll(green),
-                            foregroundColor: const WidgetStatePropertyAll(
-                              background,
-                            ),
-                            overlayColor: WidgetStatePropertyAll(
-                              Colors.white.withValues(alpha: 0.08),
-                            ),
-                            shape: WidgetStatePropertyAll(
-                              RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14 * scale),
+                        child: NasijPressScale(
+                          child: FilledButton(
+                            key: PasswordUpdatedScreen.backToSignInKey,
+                            onPressed:
+                                onBackToSignIn ??
+                                () => Navigator.maybePop(context),
+                            style: ButtonStyle(
+                              backgroundColor: const WidgetStatePropertyAll(
+                                green,
                               ),
-                            ),
-                            padding: const WidgetStatePropertyAll(EdgeInsets.zero),
-                            textStyle: WidgetStatePropertyAll(
-                              NasijTextStyles.inter(
-                                fontSize: 16 * scale,
-                                fontWeight: FontWeight.w600,
-                                height: 24 / 16,
+                              foregroundColor: const WidgetStatePropertyAll(
+                                background,
                               ),
+                              overlayColor: WidgetStatePropertyAll(
+                                Colors.white.withValues(alpha: 0.08),
+                              ),
+                              shape: WidgetStatePropertyAll(
+                                RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(
+                                    14 * scale,
+                                  ),
+                                ),
+                              ),
+                              padding: const WidgetStatePropertyAll(
+                                EdgeInsets.zero,
+                              ),
+                              textStyle: WidgetStatePropertyAll(
+                                NasijTextStyles.inter(
+                                  fontSize: 16 * scale,
+                                  fontWeight: FontWeight.w600,
+                                  height: 24 / 16,
+                                ),
+                              ),
+                              elevation: const WidgetStatePropertyAll(0),
                             ),
-                            elevation: const WidgetStatePropertyAll(0),
+                            child: Text(l10n.backToSignIn),
                           ),
-                          child: Text(l10n.backToSignIn),
                         ),
                       ),
                     ],
