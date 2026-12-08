@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nasij/core/motion/nasij_motion_widgets.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 
 import '../widgets/nasij_background_glows.dart';
@@ -134,36 +135,40 @@ class WelcomeScreen extends StatelessWidget {
             624,
             342,
             56,
-            FilledButton(
-              key: createAccountKey,
-              onPressed: onCreateAccount,
-              style: ButtonStyle(
-                backgroundColor: WidgetStateProperty.resolveWith((_) => _green),
-                foregroundColor: WidgetStateProperty.resolveWith(
-                  (_) => _primaryFg,
-                ),
-                overlayColor: WidgetStatePropertyAll(
-                  Colors.white.withValues(alpha: 0.08),
-                ),
-                shape: WidgetStatePropertyAll(
-                  RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14 * s),
+            NasijPressScale(
+              child: FilledButton(
+                key: createAccountKey,
+                onPressed: onCreateAccount,
+                style: ButtonStyle(
+                  backgroundColor: WidgetStateProperty.resolveWith(
+                    (_) => _green,
                   ),
-                ),
-                padding: WidgetStatePropertyAll(
-                  EdgeInsets.symmetric(horizontal: 24 * s, vertical: 16 * s),
-                ),
-                textStyle: WidgetStatePropertyAll(
-                  TextStyle(
-                    fontFamily: 'Inter',
-                    fontSize: 16 * s,
-                    fontWeight: FontWeight.w600,
-                    height: 24 / 16,
+                  foregroundColor: WidgetStateProperty.resolveWith(
+                    (_) => _primaryFg,
                   ),
+                  overlayColor: WidgetStatePropertyAll(
+                    Colors.white.withValues(alpha: 0.08),
+                  ),
+                  shape: WidgetStatePropertyAll(
+                    RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14 * s),
+                    ),
+                  ),
+                  padding: WidgetStatePropertyAll(
+                    EdgeInsets.symmetric(horizontal: 24 * s, vertical: 16 * s),
+                  ),
+                  textStyle: WidgetStatePropertyAll(
+                    TextStyle(
+                      fontFamily: 'Inter',
+                      fontSize: 16 * s,
+                      fontWeight: FontWeight.w600,
+                      height: 24 / 16,
+                    ),
+                  ),
+                  elevation: const WidgetStatePropertyAll(0),
                 ),
-                elevation: const WidgetStatePropertyAll(0),
+                child: Text(l10n.createAccount),
               ),
-              child: Text(l10n.createAccount),
             ),
           ),
           pos(
