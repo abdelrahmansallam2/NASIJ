@@ -1,16 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../shared/widgets/nasij_exact_logo.dart';
 import '../profile_theme.dart';
 import 'shared_widgets.dart';
-
-class NasijLogo extends StatelessWidget {
-  const NasijLogo({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Text('NASIJ', style: NasijText.logo);
-  }
-}
 
 class NotificationDot extends StatelessWidget {
   const NotificationDot({super.key});
@@ -98,7 +90,7 @@ class ProfileTopBar extends StatelessWidget {
               ),
             ),
           ),
-          const Expanded(child: Center(child: NasijLogo())),
+          const Expanded(child: Center(child: NasijExactLogo())),
           SizedBox(
             width: 96,
             child: Row(
