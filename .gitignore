@@ -43,15 +43,3 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
-
-# Local / secrets / temp
-**/local.properties
-key.properties
-*.keystore
-*.jks
-*.pem
-*.p12
-.env
-.env.*
-*.tmp
-*.temp

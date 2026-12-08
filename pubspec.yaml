@@ -1,5 +1,6 @@
-﻿name: nasij
-description: "NASIJ mobile app setup."# The following line prevents the package from being accidentally published to
+name: sondos2
+description: "A new Flutter project."
+# The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
@@ -33,18 +34,10 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
-  flutter_localizations:
-    sdk: flutter
-  intl: ^0.20.2
-  http: ^1.6.0
-  shared_preferences: ^2.5.6
-  flutter_svg: ^2.5.0
-  path_parsing: ^1.1.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  fake_async: ^1.3.3
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
@@ -58,36 +51,11 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
-  generate: true
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
-
-  assets:
-    - assets/logos/nasig_logo_transparent.gif
-    - assets/logos/nasig_logo_transparent.png
-    - assets/images/onboarding_create_sketch.png
-    - assets/images/onboarding_create_shirt.png
-    - assets/images/onboarding_preview_model.png
-    - assets/images/onboarding_together_machine.png
-    - assets/images/onboarding_welcome_shorts.png
-    - assets/images/onboarding_sign_in_rack_mannequin.png
-    - assets/images/role_customer_export_dress_form.png
-    - assets/images/role_designer_pattern.png
-    - assets/images/role_factory_tailor_dress_form.png
-    - assets/icons/verify_email_envelope.png
-    - assets/icons/account_ready_badge.png
-    - assets/icons/forgot_password_padlock.png
-    - assets/images/nasij_glow_upper.png
-    - assets/images/nasij_glow_lower.png
-    - assets/images/customer/
-
-  fonts:
-    - family: Inter
-      fonts:
-        - asset: assets/fonts/Inter-VariableFont_opsz,wght.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:
