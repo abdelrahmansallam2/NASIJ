@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import 'profile_models.dart';
 import 'profile_theme.dart';
+import '../shared/widgets/nasij_floating_bottom_bar.dart';
 import 'widgets/measurement_widgets.dart';
 import 'widgets/mood_widgets.dart';
 import 'widgets/profile_header_widgets.dart';
@@ -23,9 +24,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
   static const _navigationLabels = [
     'Home',
     'Profile',
-    'Create',
     'Designs',
     'Messages',
+    'Create',
   ];
 
   void _showUnavailableAction(String action) {
@@ -43,63 +44,43 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final bottomInset = MediaQuery.paddingOf(context).bottom;
-
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark.copyWith(
         statusBarColor: Colors.transparent,
       ),
       child: Scaffold(
         backgroundColor: NasijColors.background,
-        body: Stack(
-          children: [
-            SafeArea(
-              bottom: false,
-              child: SingleChildScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                padding: EdgeInsetsDirectional.only(
-                  bottom: NasijBottomNav.height + 40 + bottomInset,
+        body: SafeArea(
+          bottom: false,
+          child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsetsDirectional.only(bottom: 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ProfileTopBar(
+                  onMenuPressed: () => _showUnavailableAction('Menu'),
+                  onNotificationsPressed: () =>
+                      _showUnavailableAction('Notifications'),
+                  onSettingsPressed: () => _showUnavailableAction('Settings'),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    ProfileTopBar(
-                      onMenuPressed: () => _showUnavailableAction('Menu'),
-                      onNotificationsPressed: () =>
-                          _showUnavailableAction('Notifications'),
-                      onSettingsPressed: () =>
-                          _showUnavailableAction('Settings'),
-                    ),
-                    Padding(
-                      padding: const EdgeInsetsDirectional.symmetric(
-                        horizontal: NasijSpacing.pageHorizontal,
-                      ),
-                      child: _ProfileBody(
-                        data: widget.data,
-                        onAction: _showUnavailableAction,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: SafeArea(
-                top: false,
-                minimum: const EdgeInsets.only(bottom: 12),
-                child: Padding(
+                Padding(
                   padding: const EdgeInsetsDirectional.symmetric(
                     horizontal: NasijSpacing.pageHorizontal,
                   ),
-                  child: NasijBottomNav(
-                    selectedIndex: 1,
-                    onItemSelected: _handleNavigation,
+                  child: _ProfileBody(
+                    data: widget.data,
+                    onAction: _showUnavailableAction,
                   ),
                 ),
-              ),
+              ],
             ),
-          ],
+          ),
+        ),
+        bottomNavigationBar: NasijFloatingBottomBar(
+          currentIndex: 1,
+          onTap: _handleNavigation,
+          onAddTap: () => _handleNavigation(4),
         ),
       ),
     );
