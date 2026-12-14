@@ -83,11 +83,15 @@ flutter:
     - assets/images/nasij_glow_upper.png
     - assets/images/nasij_glow_lower.png
     - assets/images/customer/
+    - assets/images/customer/designer/
 
   fonts:
     - family: Inter
       fonts:
         - asset: assets/fonts/Inter-VariableFont_opsz,wght.ttf
+    - family: Cormorant Garamond
+      fonts:
+        - asset: assets/fonts/CormorantGaramond-Variable.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

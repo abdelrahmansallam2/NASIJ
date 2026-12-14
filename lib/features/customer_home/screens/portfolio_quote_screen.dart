@@ -47,15 +47,15 @@ class PortfolioQuoteScreen extends StatelessWidget {
                   spacing: spacing,
                   runSpacing: spacing,
                   children: [
-                    for (final image in designer.portfolioImages)
+                    for (final piece in designer.portfolioImages)
                       ClipRRect(
                         borderRadius: BorderRadius.circular(16),
                         child: SizedBox(
                           width: tileWidth,
                           height: tileWidth * 1.28,
                           child: NasijImage(
-                            asset: image,
-                            fit: BoxFit.cover,
+                            asset: piece.image,
+                            fit: piece.fill ? BoxFit.cover : BoxFit.contain,
                             alignment: Alignment.topCenter,
                           ),
                         ),

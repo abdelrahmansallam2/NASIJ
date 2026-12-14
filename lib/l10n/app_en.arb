@@ -433,9 +433,9 @@
     "customerHomeDesignerLaila": "Laila Ahmed",
     "customerHomeDesignerOmar": "Omar Salim",
     "customerHomeDesignerNour": "Nour Khaled",
-    "customerHomeDesignerLailaSpecialty": "Contemporary / Custom wear",
-    "customerHomeDesignerOmarSpecialty": "Tailoring / Menswear",
-    "customerHomeDesignerNourSpecialty": "Bridal / Eveningwear",
+    "customerHomeDesignerLailaSpecialty": "Contemporary · Custom Wear",
+    "customerHomeDesignerOmarSpecialty": "Tailoring · Menswear",
+    "customerHomeDesignerNourSpecialty": "Bridal · Eveningwear",
     "customerHomeReviews": "{count} reviews",
     "@customerHomeReviews": {
         "description": "Review count shown on a designer card",
@@ -555,5 +555,65 @@
             }
         }
     },
+    "customerHomeOpenForRequests": "Open for requests",
+    "customerHomeAtCapacity": "At capacity",
+    "customerHomeDesignsCount": "{count} designs",
+    "@customerHomeDesignsCount": {
+        "description": "Number of designs a designer has published",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "customerHomeStatYears": "Years",
+    "customerHomeStatClients": "Clients",
+    "customerHomeStatCollections": "Collections",
+    "customerHomeStatAwards": "Awards",
+    "customerHomeFeatured3dPiece": "FEATURED 3D PIECE",
+    "customerHomePreview360Action": "360° preview",
+    "customerHomeDesignLanguage": "Design language",
+    "customerHomeHerSignature": "HER SIGNATURE",
+    "customerHomeSeeAll": "See All",
+    "customerHomeClientLove": "Client love",
+    "customerHomeReadReviews": "Read reviews",
+    "customerHomeVerifiedClient": "Verified client",
+    "customerHomeDesignerReviewQuote": "{name} understood my idea and turned every detail into something I truly love.",
+    "@customerHomeDesignerReviewQuote": {
+        "description": "Sample client review for a designer",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "customerHomeDesignerReviewerNour": "Nour M.",
+    "customerHomeDesignerReviewerSara": "Sara K.",
+    "customerHomeDesignerReviewerHala": "Hala R.",
+    "customerHomeDesignerFeaturedBlazer": "Tailored Blazer",
+    "customerHomeDesignerFeaturedTrousers": "Tailored Trousers",
+    "customerHomeDesignerFeaturedEvening": "Evening Dress",
+    "customerHomeSignatureMinimal": "Minimal",
+    "customerHomeSignatureElegant": "Elegant",
+    "customerHomeSignatureSculptural": "Sculptural",
+    "customerHomeSignatureEvening": "Evening",
+    "customerHomeAtelierEyebrow": "NASIJ · THE ATELIER",
+    "customerHomeAtelierHeadline": "Your idea deserves to be worn.",
+    "customerHomeAtelierSupport": "Create something personal with {name}.",
+    "@customerHomeAtelierSupport": {
+        "description": "Atelier banner supporting line",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "customerHomeStartADesign": "Start a design",
+    "customerHomeNotifications": "Notifications",
+    "customerHomeSettings": "Settings",
+    "customerHomeNotificationsComingSoon": "Notifications are coming soon.",
+    "customerHomeSettingsComingSoon": "Settings are coming soon.",
+    "customerHomePreviewComingSoon": "360° preview is coming soon.",
+    "customerHomeReviewsComingSoon": "Full reviews are coming soon.",
     "signOut": "Sign out"
 }

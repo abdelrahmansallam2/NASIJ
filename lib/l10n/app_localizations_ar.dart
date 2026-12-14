@@ -694,13 +694,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get customerHomeDesignerNour => 'نور خالد';
 
   @override
-  String get customerHomeDesignerLailaSpecialty => 'معاصر / أزياء مخصصة';
+  String get customerHomeDesignerLailaSpecialty => 'معاصر · أزياء مخصصة';
 
   @override
-  String get customerHomeDesignerOmarSpecialty => 'خياطة / أزياء رجالية';
+  String get customerHomeDesignerOmarSpecialty => 'خياطة · أزياء رجالية';
 
   @override
-  String get customerHomeDesignerNourSpecialty => 'أزياء العرائس / السهرات';
+  String get customerHomeDesignerNourSpecialty => 'أزياء العرائس · السهرات';
 
   @override
   String customerHomeReviews(int count) {
@@ -983,6 +983,120 @@ class AppLocalizationsAr extends AppLocalizations {
   String customerHomeOpenDesignerProfile(String name) {
     return 'افتح ملف $name';
   }
+
+  @override
+  String get customerHomeOpenForRequests => 'متاح للطلبات';
+
+  @override
+  String get customerHomeAtCapacity => 'اكتمل الحجز';
+
+  @override
+  String customerHomeDesignsCount(int count) {
+    return '$count تصميماً';
+  }
+
+  @override
+  String get customerHomeStatYears => 'سنوات';
+
+  @override
+  String get customerHomeStatClients => 'عميل';
+
+  @override
+  String get customerHomeStatCollections => 'مجموعة';
+
+  @override
+  String get customerHomeStatAwards => 'جائزة';
+
+  @override
+  String get customerHomeFeatured3dPiece => 'القطعة المميزة ثلاثية الأبعاد';
+
+  @override
+  String get customerHomePreview360Action => 'معاينة 360°';
+
+  @override
+  String get customerHomeDesignLanguage => 'لغة التصميم';
+
+  @override
+  String get customerHomeHerSignature => 'بصمتها';
+
+  @override
+  String get customerHomeSeeAll => 'عرض الكل';
+
+  @override
+  String get customerHomeClientLove => 'آراء العملاء';
+
+  @override
+  String get customerHomeReadReviews => 'اقرأ التقييمات';
+
+  @override
+  String get customerHomeVerifiedClient => 'عميل موثّق';
+
+  @override
+  String customerHomeDesignerReviewQuote(String name) {
+    return '$name فهم فكرتي وحوّل كل تفصيلة إلى شيء أحبه حقاً.';
+  }
+
+  @override
+  String get customerHomeDesignerReviewerNour => 'نور م.';
+
+  @override
+  String get customerHomeDesignerReviewerSara => 'سارة ك.';
+
+  @override
+  String get customerHomeDesignerReviewerHala => 'هالة ر.';
+
+  @override
+  String get customerHomeDesignerFeaturedBlazer => 'بليزر مفصل';
+
+  @override
+  String get customerHomeDesignerFeaturedTrousers => 'بنطال مفصل';
+
+  @override
+  String get customerHomeDesignerFeaturedEvening => 'فستان سهرة';
+
+  @override
+  String get customerHomeSignatureMinimal => 'بسيط';
+
+  @override
+  String get customerHomeSignatureElegant => 'أنيق';
+
+  @override
+  String get customerHomeSignatureSculptural => 'نحتي';
+
+  @override
+  String get customerHomeSignatureEvening => 'سهرة';
+
+  @override
+  String get customerHomeAtelierEyebrow => 'ناسج · الأتيليه';
+
+  @override
+  String get customerHomeAtelierHeadline => 'فكرتك تستحق أن تُرتدى.';
+
+  @override
+  String customerHomeAtelierSupport(String name) {
+    return 'اصنع شيئاً شخصياً مع $name.';
+  }
+
+  @override
+  String get customerHomeStartADesign => 'ابدأ تصميماً';
+
+  @override
+  String get customerHomeNotifications => 'الإشعارات';
+
+  @override
+  String get customerHomeSettings => 'الإعدادات';
+
+  @override
+  String get customerHomeNotificationsComingSoon => 'الإشعارات قادمة قريباً.';
+
+  @override
+  String get customerHomeSettingsComingSoon => 'الإعدادات قادمة قريباً.';
+
+  @override
+  String get customerHomePreviewComingSoon => 'معاينة 360° قادمة قريباً.';
+
+  @override
+  String get customerHomeReviewsComingSoon => 'التقييمات الكاملة قادمة قريباً.';
 
   @override
   String get signOut => 'تسجيل الخروج';

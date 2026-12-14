@@ -29,30 +29,79 @@ extension InspirationStyleLabels on InspirationStyle {
   }
 }
 
+/// A single portfolio image on the designer profile.
+///
+/// [fill] is used for full photography; cut-out garments keep their natural
+/// proportions on the ivory card instead of being cropped.
+class CustomerPortfolioPiece {
+  const CustomerPortfolioPiece(this.image, {this.fill = false});
+
+  final String image;
+  final bool fill;
+}
+
+class CustomerDesignerReview {
+  const CustomerDesignerReview({
+    required this.author,
+    required this.avatar,
+    required this.rating,
+    required this.quote,
+    this.verified = true,
+  });
+
+  final String author;
+  final String avatar;
+  final String rating;
+  final String quote;
+  final bool verified;
+}
+
 class CustomerDesigner {
   const CustomerDesigner({
     required this.id,
     required this.name,
     required this.specialty,
     required this.image,
+    required this.coverImage,
     required this.rating,
     required this.reviews,
+    required this.designs,
     required this.styles,
+    required this.signatureStyles,
     required this.bio,
     required this.city,
     required this.portfolioImages,
+    required this.featuredTitle,
+    required this.featuredImage,
+    required this.yearsExperience,
+    required this.clients,
+    required this.collections,
+    required this.awards,
+    required this.review,
+    this.openForRequests = true,
   });
 
   final String id;
   final String name;
   final String specialty;
   final String image;
+  final String coverImage;
   final String rating;
   final int reviews;
+  final int designs;
   final Set<DesignerStyle> styles;
+  final List<String> signatureStyles;
   final String bio;
   final String city;
-  final List<String> portfolioImages;
+  final List<CustomerPortfolioPiece> portfolioImages;
+  final String featuredTitle;
+  final String featuredImage;
+  final int yearsExperience;
+  final int clients;
+  final int collections;
+  final int awards;
+  final CustomerDesignerReview review;
+  final bool openForRequests;
 
   bool matchesStyle(DesignerStyle? style) {
     return style == null || styles.contains(style);
@@ -120,53 +169,136 @@ List<CustomerDesigner> customerDesigners(AppLocalizations l10n) => [
     id: 'laila',
     name: l10n.customerHomeDesignerLaila,
     specialty: l10n.customerHomeDesignerLailaSpecialty,
-    image: 'assets/images/customer/laila_portrait.png',
+    image: 'assets/images/customer/designer/avatar.png',
+    coverImage: 'assets/images/customer/designer/cover.png',
     rating: '4.9',
-    reviews: 218,
+    reviews: 128,
+    designs: 36,
     styles: const {
       DesignerStyle.womenswear,
       DesignerStyle.contemporary,
       DesignerStyle.customWear,
     },
+    signatureStyles: [
+      l10n.customerHomeContemporary,
+      l10n.customerHomeSignatureMinimal,
+      l10n.customerHomeSignatureElegant,
+    ],
     bio: l10n.customerHomeDesignerLailaBio,
     city: l10n.customerHomeCityDubai,
     portfolioImages: const [
-      'assets/images/customer/editorial_olive_fixed.png',
-      'assets/images/customer/category_dresses.png',
-      'assets/images/customer/hero_linen.png',
+      CustomerPortfolioPiece(
+        'assets/images/customer/designer/portfolio_abaya.png',
+      ),
+      CustomerPortfolioPiece(
+        'assets/images/customer/designer/portfolio_flatlay.png',
+        fill: true,
+      ),
+      CustomerPortfolioPiece(
+        'assets/images/customer/designer/portfolio_shirt.png',
+      ),
+      CustomerPortfolioPiece('assets/images/customer/hero_linen.png'),
     ],
+    featuredTitle: l10n.customerHomeDesignerFeaturedBlazer,
+    featuredImage: 'assets/images/customer/designer/featured_blazer.png',
+    yearsExperience: 3,
+    clients: 112,
+    collections: 24,
+    awards: 4,
+    review: CustomerDesignerReview(
+      author: l10n.customerHomeDesignerReviewerNour,
+      avatar: 'assets/images/customer/designer/review_avatar.png',
+      rating: '5.0',
+      quote: l10n.customerHomeDesignerReviewQuote(
+        l10n.customerHomeDesignerLaila,
+      ),
+    ),
   ),
   CustomerDesigner(
     id: 'omar',
     name: l10n.customerHomeDesignerOmar,
     specialty: l10n.customerHomeDesignerOmarSpecialty,
     image: 'assets/images/customer/omar_portrait.png',
+    coverImage: 'assets/images/customer/category_jackets.png',
     rating: '4.8',
     reviews: 164,
+    designs: 52,
     styles: const {DesignerStyle.menswear, DesignerStyle.contemporary},
+    signatureStyles: [
+      l10n.customerHomeTailoring,
+      l10n.customerHomeContemporary,
+      l10n.customerHomeSignatureMinimal,
+    ],
     bio: l10n.customerHomeDesignerOmarBio,
     city: l10n.customerHomeCityAmman,
     portfolioImages: const [
-      'assets/images/customer/omar_portrait.png',
-      'assets/images/customer/hero_trousers.png',
-      'assets/images/customer/category_jackets.png',
+      CustomerPortfolioPiece('assets/images/customer/hero_trousers.png'),
+      CustomerPortfolioPiece('assets/images/customer/category_shirts.png'),
+      CustomerPortfolioPiece(
+        'assets/images/customer/omar_portrait.png',
+        fill: true,
+      ),
+      CustomerPortfolioPiece('assets/images/customer/category_jackets.png'),
     ],
+    featuredTitle: l10n.customerHomeDesignerFeaturedTrousers,
+    featuredImage: 'assets/images/customer/hero_trousers.png',
+    yearsExperience: 8,
+    clients: 204,
+    collections: 31,
+    awards: 6,
+    review: CustomerDesignerReview(
+      author: l10n.customerHomeDesignerReviewerSara,
+      avatar: 'assets/images/customer/omar_portrait.png',
+      rating: '5.0',
+      quote: l10n.customerHomeDesignerReviewQuote(
+        l10n.customerHomeDesignerOmar,
+      ),
+    ),
   ),
   CustomerDesigner(
     id: 'nour',
     name: l10n.customerHomeDesignerNour,
     specialty: l10n.customerHomeDesignerNourSpecialty,
     image: 'assets/images/customer/nour_portrait.png',
+    coverImage: 'assets/images/customer/editorial_olive_fixed.png',
     rating: '5.0',
     reviews: 97,
+    designs: 28,
     styles: const {DesignerStyle.womenswear, DesignerStyle.contemporary},
+    signatureStyles: [
+      l10n.customerHomeSignatureEvening,
+      l10n.customerHomeSignatureElegant,
+      l10n.customerHomeSignatureSculptural,
+    ],
     bio: l10n.customerHomeDesignerNourBio,
     city: l10n.customerHomeCityRiyadh,
     portfolioImages: const [
-      'assets/images/customer/nour_portrait.png',
-      'assets/images/customer/category_dresses.png',
-      'assets/images/customer/hero_linen.png',
+      CustomerPortfolioPiece('assets/images/customer/category_dresses.png'),
+      CustomerPortfolioPiece(
+        'assets/images/customer/editorial_olive.png',
+        fill: true,
+      ),
+      CustomerPortfolioPiece(
+        'assets/images/customer/nour_portrait.png',
+        fill: true,
+      ),
+      CustomerPortfolioPiece('assets/images/customer/hero_linen.png'),
     ],
+    featuredTitle: l10n.customerHomeDesignerFeaturedEvening,
+    featuredImage: 'assets/images/customer/category_dresses.png',
+    yearsExperience: 6,
+    clients: 148,
+    collections: 19,
+    awards: 3,
+    review: CustomerDesignerReview(
+      author: l10n.customerHomeDesignerReviewerHala,
+      avatar: 'assets/images/customer/nour_portrait.png',
+      rating: '5.0',
+      quote: l10n.customerHomeDesignerReviewQuote(
+        l10n.customerHomeDesignerNour,
+      ),
+    ),
+    openForRequests: false,
   ),
 ];
 

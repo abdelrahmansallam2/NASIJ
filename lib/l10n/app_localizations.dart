@@ -1397,19 +1397,19 @@ abstract class AppLocalizations {
   /// No description provided for @customerHomeDesignerLailaSpecialty.
   ///
   /// In en, this message translates to:
-  /// **'Contemporary / Custom wear'**
+  /// **'Contemporary · Custom Wear'**
   String get customerHomeDesignerLailaSpecialty;
 
   /// No description provided for @customerHomeDesignerOmarSpecialty.
   ///
   /// In en, this message translates to:
-  /// **'Tailoring / Menswear'**
+  /// **'Tailoring · Menswear'**
   String get customerHomeDesignerOmarSpecialty;
 
   /// No description provided for @customerHomeDesignerNourSpecialty.
   ///
   /// In en, this message translates to:
-  /// **'Bridal / Eveningwear'**
+  /// **'Bridal · Eveningwear'**
   String get customerHomeDesignerNourSpecialty;
 
   /// Review count shown on a designer card
@@ -1933,6 +1933,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open {name}\'s profile'**
   String customerHomeOpenDesignerProfile(String name);
+
+  /// No description provided for @customerHomeOpenForRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Open for requests'**
+  String get customerHomeOpenForRequests;
+
+  /// No description provided for @customerHomeAtCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'At capacity'**
+  String get customerHomeAtCapacity;
+
+  /// Number of designs a designer has published
+  ///
+  /// In en, this message translates to:
+  /// **'{count} designs'**
+  String customerHomeDesignsCount(int count);
+
+  /// No description provided for @customerHomeStatYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Years'**
+  String get customerHomeStatYears;
+
+  /// No description provided for @customerHomeStatClients.
+  ///
+  /// In en, this message translates to:
+  /// **'Clients'**
+  String get customerHomeStatClients;
+
+  /// No description provided for @customerHomeStatCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'Collections'**
+  String get customerHomeStatCollections;
+
+  /// No description provided for @customerHomeStatAwards.
+  ///
+  /// In en, this message translates to:
+  /// **'Awards'**
+  String get customerHomeStatAwards;
+
+  /// No description provided for @customerHomeFeatured3dPiece.
+  ///
+  /// In en, this message translates to:
+  /// **'FEATURED 3D PIECE'**
+  String get customerHomeFeatured3dPiece;
+
+  /// No description provided for @customerHomePreview360Action.
+  ///
+  /// In en, this message translates to:
+  /// **'360° preview'**
+  String get customerHomePreview360Action;
+
+  /// No description provided for @customerHomeDesignLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Design language'**
+  String get customerHomeDesignLanguage;
+
+  /// No description provided for @customerHomeHerSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'HER SIGNATURE'**
+  String get customerHomeHerSignature;
+
+  /// No description provided for @customerHomeSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See All'**
+  String get customerHomeSeeAll;
+
+  /// No description provided for @customerHomeClientLove.
+  ///
+  /// In en, this message translates to:
+  /// **'Client love'**
+  String get customerHomeClientLove;
+
+  /// No description provided for @customerHomeReadReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Read reviews'**
+  String get customerHomeReadReviews;
+
+  /// No description provided for @customerHomeVerifiedClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified client'**
+  String get customerHomeVerifiedClient;
+
+  /// Sample client review for a designer
+  ///
+  /// In en, this message translates to:
+  /// **'{name} understood my idea and turned every detail into something I truly love.'**
+  String customerHomeDesignerReviewQuote(String name);
+
+  /// No description provided for @customerHomeDesignerReviewerNour.
+  ///
+  /// In en, this message translates to:
+  /// **'Nour M.'**
+  String get customerHomeDesignerReviewerNour;
+
+  /// No description provided for @customerHomeDesignerReviewerSara.
+  ///
+  /// In en, this message translates to:
+  /// **'Sara K.'**
+  String get customerHomeDesignerReviewerSara;
+
+  /// No description provided for @customerHomeDesignerReviewerHala.
+  ///
+  /// In en, this message translates to:
+  /// **'Hala R.'**
+  String get customerHomeDesignerReviewerHala;
+
+  /// No description provided for @customerHomeDesignerFeaturedBlazer.
+  ///
+  /// In en, this message translates to:
+  /// **'Tailored Blazer'**
+  String get customerHomeDesignerFeaturedBlazer;
+
+  /// No description provided for @customerHomeDesignerFeaturedTrousers.
+  ///
+  /// In en, this message translates to:
+  /// **'Tailored Trousers'**
+  String get customerHomeDesignerFeaturedTrousers;
+
+  /// No description provided for @customerHomeDesignerFeaturedEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening Dress'**
+  String get customerHomeDesignerFeaturedEvening;
+
+  /// No description provided for @customerHomeSignatureMinimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimal'**
+  String get customerHomeSignatureMinimal;
+
+  /// No description provided for @customerHomeSignatureElegant.
+  ///
+  /// In en, this message translates to:
+  /// **'Elegant'**
+  String get customerHomeSignatureElegant;
+
+  /// No description provided for @customerHomeSignatureSculptural.
+  ///
+  /// In en, this message translates to:
+  /// **'Sculptural'**
+  String get customerHomeSignatureSculptural;
+
+  /// No description provided for @customerHomeSignatureEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get customerHomeSignatureEvening;
+
+  /// No description provided for @customerHomeAtelierEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'NASIJ · THE ATELIER'**
+  String get customerHomeAtelierEyebrow;
+
+  /// No description provided for @customerHomeAtelierHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your idea deserves to be worn.'**
+  String get customerHomeAtelierHeadline;
+
+  /// Atelier banner supporting line
+  ///
+  /// In en, this message translates to:
+  /// **'Create something personal with {name}.'**
+  String customerHomeAtelierSupport(String name);
+
+  /// No description provided for @customerHomeStartADesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a design'**
+  String get customerHomeStartADesign;
+
+  /// No description provided for @customerHomeNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get customerHomeNotifications;
+
+  /// No description provided for @customerHomeSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get customerHomeSettings;
+
+  /// No description provided for @customerHomeNotificationsComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are coming soon.'**
+  String get customerHomeNotificationsComingSoon;
+
+  /// No description provided for @customerHomeSettingsComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings are coming soon.'**
+  String get customerHomeSettingsComingSoon;
+
+  /// No description provided for @customerHomePreviewComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'360° preview is coming soon.'**
+  String get customerHomePreviewComingSoon;
+
+  /// No description provided for @customerHomeReviewsComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Full reviews are coming soon.'**
+  String get customerHomeReviewsComingSoon;
 
   /// No description provided for @signOut.
   ///

@@ -24,4 +24,24 @@ class NasijTextStyles {
       color: color,
     );
   }
+
+  /// Editorial serif used by the atelier banners. Arabic falls back to the
+  /// bundled Arabic fallbacks, which are also serif-flavoured.
+  static const String serifFamily = 'Cormorant Garamond';
+
+  static TextStyle serif({
+    required double fontSize,
+    required double height,
+    FontWeight fontWeight = FontWeight.w500,
+    Color? color,
+  }) {
+    return TextStyle(
+      fontFamily: serifFamily,
+      fontFamilyFallback: fontFamilyFallback,
+      fontSize: fontSize,
+      fontWeight: fontWeight,
+      height: height,
+      color: color,
+    );
+  }
 }
