@@ -1,0 +1,860 @@
+{
+    "@@locale":  "en",
+    "appTitle":  "NASIJ",
+    "@appTitle":  {
+                      "description":  "Application title"
+                  },
+    "splashCaption":  "Every thread has a beginning.",
+    "@splashCaption":  {
+                           "description":  "Caption shown on the splash screen after the logo animation completes"
+                       },
+    "createTitleLine1":  "Bring your ideas",
+    "@createTitleLine1":  {
+                              "description":  "First line of the create onboarding title"
+                          },
+    "createTitleLine2":  "to life.",
+    "@createTitleLine2":  {
+                              "description":  "Second line of the create onboarding title"
+                          },
+    "createDescriptionLine1":  "Start with a sketch or reference.",
+    "@createDescriptionLine1":  {
+                                    "description":  "First line of the create onboarding description"
+                                },
+    "createDescriptionLine2":  "Develop it with a designer.",
+    "@createDescriptionLine2":  {
+                                    "description":  "Second line of the create onboarding description"
+                                },
+    "skip":  "Skip",
+    "@skip":  {
+                  "description":  "Skip action"
+              },
+    "continueAction":  "Continue",
+    "@continueAction":  {
+                            "description":  "Continue action"
+                        },
+    "signIn":  "Sign in",
+    "@signIn":  {
+                    "description":  "Sign in action"
+                },
+    "previewTitleLine1":  "See it before",
+    "@previewTitleLine1":  {
+                               "description":  "First line of the preview onboarding title"
+                           },
+    "previewTitleLine2":  "you make it.",
+    "@previewTitleLine2":  {
+                               "description":  "Second line of the preview onboarding title"
+                           },
+    "previewDescriptionLine1":  "Explore shape, fabric and fit",
+    "@previewDescriptionLine1":  {
+                                     "description":  "First line of the preview onboarding description"
+                                 },
+    "previewDescriptionLine2":  "in 3D before the first stitch.",
+    "@previewDescriptionLine2":  {
+                                     "description":  "Second line of the preview onboarding description"
+                                 },
+    "virtualFitting":  "Virtual fitting",
+    "@virtualFitting":  {
+                            "description":  "Badge label on preview model"
+                        },
+    "togetherTitleLine1":  "Create with",
+    "@togetherTitleLine1":  {
+                                "description":  "First line of the together onboarding title"
+                            },
+    "togetherTitleLine2":  "the right people.",
+    "@togetherTitleLine2":  {
+                                "description":  "Second line of the together onboarding title"
+                            },
+    "togetherDescriptionLine1":  "Connect with designers and",
+    "@togetherDescriptionLine1":  {
+                                      "description":  "First line of the together onboarding description"
+                                  },
+    "togetherDescriptionLine2":  "makers in one place.",
+    "@togetherDescriptionLine2":  {
+                                      "description":  "Second line of the together onboarding description"
+                                  },
+    "roleAdmin":  "Administrator",
+    "@roleAdmin":  {
+                       "description":  "Administrator role badge"
+                   },
+    "roleCustomer":  "Customer",
+    "@roleCustomer":  {
+                          "description":  "Customer role badge"
+                      },
+    "roleDesigner":  "Designer",
+    "@roleDesigner":  {
+                          "description":  "Designer role badge"
+                      },
+    "roleMaker":  "Maker",
+    "@roleMaker":  {
+                       "description":  "Maker role badge"
+                   },
+    "welcomeTitleLine1":  "Your next creation",
+    "@welcomeTitleLine1":  {
+                               "description":  "Welcome screen title first line"
+                           },
+    "welcomeTitleLine2":  "starts here.",
+    "@welcomeTitleLine2":  {
+                               "description":  "Welcome screen title second line"
+                           },
+    "welcomeDescriptionLine1":  "Design, develop and produce",
+    "@welcomeDescriptionLine1":  {
+                                     "description":  "Welcome screen description first line"
+                                 },
+    "welcomeDescriptionLine2":  "custom pieces in one place.",
+    "@welcomeDescriptionLine2":  {
+                                     "description":  "Welcome screen description second line"
+                                 },
+    "createAccount":  "Create account",
+    "@createAccount":  {
+                           "description":  "Create account action"
+                       },
+    "legalPrefix":  "By continuing, you agree to our",
+    "@legalPrefix":  {
+                         "description":  "Legal footer first line"
+                     },
+    "termsAndPrivacy":  "Terms of Service and Privacy Policy.",
+    "@termsAndPrivacy":  {
+                             "description":  "Legal footer second line"
+                         },
+    "chooseRoleTitleLine1":  "Find your place",
+    "chooseRoleTitleLine2":  "in NASIJ.",
+    "chooseRoleSubtitle":  "Choose how you\u0027ll use the platform.",
+    "roleCardCustomerTitle":  "Customer",
+    "roleCardCustomerDescription":  "Bring your ideas\nto life.",
+    "customerTypeLabel": "Customer type",
+    "customerTypeIndividual": "Individual",
+    "customerTypeBusiness": "Business",
+    "roleCardDesignerTitle":  "Designer",
+    "roleCardDesignerDescription":  "Review here.\nCreate on the web.",
+    "roleCardFactoryTitle":  "Factory / Tailor",
+    "roleCardFactoryDescription":  "Manage requests\nand production.",
+    "registrationStep1Of3":  "Step 1 of 3",
+    "@registrationStep1Of3":  {
+                                  "description":  "Registration progress label"
+                              },
+    "changeRole":  "Change role",
+    "@changeRole":  {
+                        "description":  "Action to change selected role during registration"
+                    },
+    "whatsYourNameTitle":  "What\u0027s your name?",
+    "@whatsYourNameTitle":  {
+                                "description":  "Registration name screen title"
+                            },
+    "letsStartWithBasics":  "Let\u0027s start with the basics.",
+    "@letsStartWithBasics":  {
+                                 "description":  "Registration name screen subtitle"
+                             },
+    "firstName":  "First name",
+    "@firstName":  {
+                       "description":  "First name field label"
+                   },
+    "enterFirstName":  "Enter your first name",
+    "@enterFirstName":  {
+                            "description":  "First name hint"
+                        },
+    "lastName":  "Last name",
+    "@lastName":  {
+                      "description":  "Last name field label"
+                  },
+    "enterLastName":  "Enter your last name",
+    "@enterLastName":  {
+                           "description":  "Last name hint"
+                       },
+    "firstNameRequired":  "First name is required",
+    "@firstNameRequired":  {
+                               "description":  "Validation when first name empty"
+                           },
+    "lastNameRequired":  "Last name is required",
+    "@lastNameRequired":  {
+                              "description":  "Validation when last name empty"
+                          },
+    "alreadyHaveAccountSignIn":  "Already have an account? Sign in",
+    "@alreadyHaveAccountSignIn":  {
+                                      "description":  "Footer sign in prompt"
+                                  },
+    "registrationStep2Of3":  "Step 2 of 3",
+    "@registrationStep2Of3":  {
+                                  "description":  "Registration contact progress label"
+                              },
+    "addYourContactDetailsTitleLine1":  "Add your",
+    "verificationCodeSentByEmailLine1":  "Your verification code will be",
+    "addYourContactDetailsTitleLine2":  "contact details.",
+    "selectCallingCode":  "Select calling code",
+    "emailInvalid":  "Enter a valid email address",
+    "mobileRequired":  "Mobile number is required",
+    "verificationCodeSentByEmailLine2":  "sent by email.",
+    "mobileInvalid":  "Enter a valid mobile number",
+    "emailRequired":  "Email is required",
+    "emailAddress":  "Email address",
+    "enterEmailAddress":  "Enter your email address",
+    "mobileNumber":  "Mobile number",
+    "enterMobileNumber":  "Enter your mobile number",
+    "registrationStep3Of3":  "Step 3 of 3",
+    "createPasswordTitle":  "Create a password.",
+    "createPasswordSubtitle":  "Use a strong, unique password.",
+    "passwordLabel":  "Password",
+    "enterPassword":  "Enter your password",
+    "confirmPasswordLabel":  "Confirm password",
+    "enterConfirmPassword":  "Re-enter your password",
+    "showPassword":  "Show password",
+    "hidePassword":  "Hide password",
+    "showConfirmPassword":  "Show confirm password",
+    "hideConfirmPassword":  "Hide confirm password",
+    "iAgreeTo":  "I agree to the",
+    "termsOfService":  "Terms of Service",
+    "andTerms":  "and",
+    "privacyPolicy":  "Privacy Policy",
+    "passwordRequired":  "Password is required",
+    "confirmPasswordRequired":  "Confirm password is required",
+    "passwordsDoNotMatch":  "Passwords do not match",
+    "termsRequired":  "Please accept the Terms of Service and Privacy Policy",
+    "registrationConflict": "An account with these details already exists. Check your details or sign in.",
+    "registrationEmailConflict": "This email is already registered. Sign in or use a different email address.",
+    "registrationFailed": "We couldn't create your account. Please try again.",
+    "registrationCustomerTypeRequired": "Choose Individual or Business to continue as a customer.",
+    "reviewCustomerType": "Review customer type",
+    "registrationTimedOut": "Registration took too long. Check your connection and try again.",
+    "registrationResponseInvalid": "We couldn't read the registration response. You can try again.",
+    "registrationNameTooLong": "Name is too long. Use 100 characters or fewer.",
+    "registrationPhoneConflict": "This mobile number is already registered. Sign in or use a different number.",
+    "registrationUnauthorized": "Your session expired. Sign in and try again.",
+    "registrationServerError": "The server couldn't create your account. Please try again.",
+    "registrationNetworkFailed": "Couldn't connect. Check your connection and try again.",
+    "reviewDetails": "Review your details",
+    "passwordTooShort": "Password must be at least 8 characters.",
+    "passwordTooLong": "Password must be 128 characters or fewer.",
+    "passwordNeedsUppercase": "Password must include an uppercase letter.",
+    "passwordNeedsLowercase": "Password must include a lowercase letter.",
+    "passwordNeedsDigit": "Password must include a number.",
+    "passwordNeedsSpecial": "Password must include a special character.",
+    "passwordRequirements": "Use a password with at least 8 characters, upper and lower case letters, a number, and a special character.",
+    "designerDetailsSection": "Designer details",
+    "specializationLabel": "Specialization",
+    "enterSpecialization": "e.g. Fashion design",
+    "specializationRequired": "Specialization is required.",
+    "specializationTooLong": "Specialization must be 150 characters or fewer.",
+    "bioLabel": "Bio (optional)",
+    "enterBio": "Tell clients about your work",
+    "bioTooLong": "Bio must be 2000 characters or fewer.",
+    "experienceYearsLabel": "Years of experience",
+    "enterExperienceYears": "e.g. 3",
+    "experienceYearsRequired": "Years of experience is required.",
+    "experienceYearsInvalid": "Enter years of experience as a whole number of 0 or more.",
+    "factoryDetailsSection": "Factory details",
+    "factoryNameLabel": "Factory / business name",
+    "enterFactoryName": "Enter your factory or business name",
+    "factoryNameRequired": "Factory name is required.",
+    "factoryNameTooLong": "Factory name must be 150 characters or fewer.",
+    "countryLabel": "Country",
+    "enterCountry": "Enter your country",
+    "countryRequired": "Country is required.",
+    "countryTooLong": "Country must be 100 characters or fewer.",
+    "cityLabel": "City",
+    "enterCity": "Enter your city",
+    "cityRequired": "City is required.",
+    "cityTooLong": "City must be 100 characters or fewer.",
+    "addressLabel": "Address (optional)",
+    "enterAddress": "Enter your factory address",
+    "addressTooLong": "Address must be 300 characters or fewer.",
+    "productionCapacityLabel": "Monthly production capacity",
+    "enterProductionCapacity": "e.g. 500",
+    "productionCapacityRequired": "Monthly production capacity is required.",
+    "productionCapacityInvalid": "Enter monthly capacity as a whole number of 0 or more.",
+    "dashboardProfileLoading": "Loading your profile…",
+    "dashboardRefreshProfile": "Refresh profile",
+    "verifyEmailTitle":  "Verify your email.",
+    "verifyEmailSubtitleLine1":  "Enter the six-digit code sent",
+    "verifyEmailSubtitleLine2":  "to your email.",
+    "editEmail":  "Edit",
+    "verifyEmailAction":  "Verify email",
+    "resendCodeIn":  "Resend code in {seconds}",
+    "@resendCodeIn":  {
+                           "description":  "Resend countdown label",
+                           "placeholders":  {
+                                                 "seconds":  {
+                                                                 "type":  "String",
+                                                                 "description":  "Remaining time in mm:ss format"
+                                                             }
+                                             }
+                       },
+    "resendCode":  "Resend code",
+    "accountReadyTitleLine1":  "Your account",
+    "@accountReadyTitleLine1":  {
+                                    "description":  "Account ready title first line"
+                                },
+    "accountReadyTitleLine2":  "is ready.",
+    "@accountReadyTitleLine2":  {
+                                    "description":  "Account ready title second line"
+                                },
+    "accountReadySubtitle":  "Let your next creation begin.",
+    "@accountReadySubtitle":  {
+                                  "description":  "Account ready subtitle"
+                              },
+    "goToHome":  "Go to home",
+    "@goToHome":  {
+                      "description":  "Go to home action"
+                  },
+    "signInTitle":  "Welcome back.",
+    "@signInTitle":  {
+                         "description":  "Sign in screen title"
+                     },
+    "signInSubtitle":  "Pick up where your ideas left off.",
+    "signInFailed":  "We couldn't sign you in. Please try again.",
+    "invalidCredentials":  "The email or password is incorrect.",
+    "signInTimedOut":  "Sign in timed out. Please try again.",
+    "signInNetworkFailed":  "Couldn't connect. Check your connection and try again.",
+    "signInResponseInvalid":  "We couldn't verify the sign-in response. Please try again.",
+    "signInEmailNotVerified":  "Your email address isn't verified yet. Check your inbox for the verification code.",
+    "@signInEmailNotVerified":  {
+                                    "description":  "Sign in error when the account email is not verified"
+                                },
+    "resendVerificationCode":  "Resend verification code",
+    "@resendVerificationCode":  {
+                                     "description":  "Action to resend the email verification code"
+                                 },
+    "verifyEmailFailed":  "We couldn't verify your email. Check the code and try again.",
+    "verifyEmailTimedOut":  "Email verification timed out. Please try again.",
+    "verifyEmailNetworkFailed":  "Couldn't connect. Check your connection and try again.",
+    "verifyEmailResponseInvalid":  "We couldn't verify the response. Please try again.",
+    "resendVerificationAccepted":  "Verification email sent.",
+    "resendVerificationFailed":  "Couldn't resend the verification code. Please try again.",
+    "@signInSubtitle":  {
+                            "description":  "Sign in screen subtitle"
+                        },
+    "forgotPassword":  "Forgot password?",
+    "@forgotPassword":  {
+                            "description":  "Forgot password action"
+                        },
+    "forgotPasswordTitle":  "Reset your password.",
+    "@forgotPasswordTitle":  {
+                                 "description":  "Forgot password screen title"
+                             },
+    "forgotPasswordSubtitleLine1":  "Enter the email linked",
+    "@forgotPasswordSubtitleLine1":  {
+                                         "description":  "Forgot password subtitle first line"
+                                     },
+    "forgotPasswordSubtitleLine2":  "to your account.",
+    "@forgotPasswordSubtitleLine2":  {
+                                         "description":  "Forgot password subtitle second line"
+                                     },
+    "sendCode":  "Send code",
+    "@sendCode":  {
+                      "description":  "Forgot password send code action"
+                  },
+    "backToSignIn":  "Back to sign in",
+    "@backToSignIn":  {
+                          "description":  "Forgot password back action"
+                      },
+    "newToNasijCreateAccount":  "New to NASIJ? Create account",
+    "@newToNasijCreateAccount":  {
+                                     "description":  "Sign in screen create account prompt"
+                                 },
+    "passwordResetPill":  "Password reset",
+    "@passwordResetPill":  {
+                               "description":  "Password recovery verify code context pill"
+                           },
+    "recoveryVerifyTitle":  "Check your inbox.",
+    "@recoveryVerifyTitle":  {
+                                 "description":  "Password recovery verify code screen title"
+                             },
+    "verifyCodeAction":  "Verify code",
+    "@verifyCodeAction":  {
+                              "description":  "Password recovery verify code action"
+                          },
+    "newPasswordTitleLine1":  "Create a new",
+    "@newPasswordTitleLine1":  {
+                                   "description":  "New password screen title first line"
+                               },
+    "newPasswordTitleLine2":  "password.",
+    "@newPasswordTitleLine2":  {
+                                   "description":  "New password screen title second line"
+                               },
+    "newPasswordLabel":  "New password",
+    "@newPasswordLabel":  {
+                              "description":  "New password field label"
+                          },
+    "confirmNewPasswordLabel":  "Confirm new password",
+    "@confirmNewPasswordLabel":  {
+                                     "description":  "Confirm new password field label"
+                                 },
+    "enterNewPassword":  "Enter new password",
+    "@enterNewPassword":  {
+                              "description":  "New password field hint"
+                          },
+    "reenterNewPassword":  "Re-enter new password",
+    "@reenterNewPassword":  {
+                                "description":  "Confirm new password field hint"
+                            },
+    "updatePassword":  "Update password",
+    "@updatePassword":  {
+                            "description":  "Update password action"
+                        },
+    "recoveryCodeRequestFailed": "Could not request a recovery code. Please try again.",
+    "recoveryCodeInvalid": "That code is incorrect. Check it and try again.",
+    "recoveryCodeExpired": "That code has expired. Request a new code and try again.",
+    "recoveryOtpFailed": "We couldn't verify this code. Please try again.",
+    "recoveryOtpTimedOut": "Code verification timed out. Please try again.",
+    "recoveryOtpNetworkFailed": "Could not connect to verify the code. Check your connection and try again.",
+    "recoveryOtpResponseInvalid": "The verification response was invalid. Please try again.",
+    "recoveryTicketExpired": "Your recovery session expired. Request a new code to continue.",
+  "passwordResetFailed": "We couldn't complete the password reset. Check the recovery details and try again.",
+    "passwordResetUnconfirmed": "We couldn't confirm whether your password changed. Try signing in with your new password.",
+    "passwordUpdatedTitle":  "Password updated.",
+    "@passwordUpdatedTitle":  {
+                                  "description":  "Password updated confirmation title"
+                              },
+    "passwordUpdatedSubtitle":  "Sign in with your new password.",
+    "@passwordUpdatedSubtitle":  {
+                                     "description":  "Password updated confirmation subtitle"
+                                 },
+    "dashboardGreeting": "Welcome, {name}",
+    "@dashboardGreeting": {
+        "description": "Dashboard greeting for the signed-in user",
+        "placeholders": { "name": { "type": "String" } }
+    },
+    "dashboardAccount": "Your account",
+    "dashboardRole": "Role",
+    "dashboardOtherRole": "Account",
+    "customerHomeMenu": "Menu",
+    "customerHomeMenuSubtitle": "Your atelier account",
+    "customerHomeOpenMenu": "Open menu",
+    "customerHomeOpenAccount": "Open account",
+    "customerHomeClose": "Close",
+    "customerHomeEyebrow": "YOUR PERSONAL ATELIER",
+    "customerHomeHeroTitle": "Your idea deserves to be worn.",
+    "customerHomeHeroSupport": "Bring your vision to life with the right designer.",
+    "customerHomeHero360": "360°",
+    "customerHomeStartDesign": "Start your design",
+    "customerHomeContinueTitle": "Continue your project",
+    "customerHomeContinueProjectName": "Olive linen shirt",
+    "customerHomeContinueSubtitle": "Your 3D preview is ready",
+    "customerHomeDesignersHeading": "Meet our designers",
+    "customerHomeViewAll": "View all",
+    "customerHomeDesignerLaila": "Laila Ahmed",
+    "customerHomeDesignerOmar": "Omar Salim",
+    "customerHomeDesignerNour": "Nour Khaled",
+    "customerHomeDesignerLailaSpecialty": "Contemporary · Custom Wear",
+    "customerHomeDesignerOmarSpecialty": "Tailoring · Menswear",
+    "customerHomeDesignerNourSpecialty": "Bridal · Eveningwear",
+    "customerHomeReviews": "{count} reviews",
+    "@customerHomeReviews": {
+        "description": "Review count shown on a designer card",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "customerHomePortfolioQuote": "Portfolio & quote",
+    "customerHomeViewProfile": "View profile",
+    "customerHomeCategoriesHeading": "Explore your style",
+    "customerHomeCategoryShirts": "Shirts",
+    "customerHomeCategoryDresses": "Dresses",
+    "customerHomeCategoryJackets": "Jackets",
+    "customerHomeCategoryAbayas": "Abayas",
+    "customerHomeCategoryTrousers": "Trousers",
+    "customerHomeEditorialHeading": "Made from imagination",
+    "customerHomeEditorialOliveTitle": "Sculpted in olive",
+    "customerHomeEditorialTailoringTitle": "A new take on tailoring",
+    "customerHomeByDesigner": "By {name}",
+    "@customerHomeByDesigner": {
+        "description": "Editorial credit line",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "customerHomeStepsHeading": "From idea to final stitch",
+    "customerHomeStepDesigner": "Choose your designer",
+    "customerHomeStepVision": "Define your vision",
+    "customerHomeStepReview": "Review in 3D",
+    "customerHomeStepLife": "Bring it to life",
+    "customerHomeClosingTitle": "Something entirely yours.",
+    "customerHomeFindDesigner": "Find your designer",
+    "customerHomeNavHome": "Home",
+    "customerHomeNavDesigners": "Designers",
+    "customerHomeNavProjects": "Projects",
+    "customerHomeNavInbox": "Inbox",
+    "customerHomeNavCreate": "Start a new design",
+    "customerHomeAll": "All",
+    "customerHomeWomenswear": "Womenswear",
+    "customerHomeMenswear": "Menswear",
+    "customerHomeContemporary": "Contemporary",
+    "customerHomeCustomWear": "Custom Wear",
+    "customerHomeTailoring": "Tailoring",
+    "customerHomeNoResultsTitle": "No results yet",
+    "customerHomeNoResultsBody": "Try a different search or filter.",
+    "customerHomeSearchDesigners": "Search by name or specialty",
+    "customerHomeClearSearch": "Clear search",
+    "customerHomeAllDesignersTitle": "Discover Designers",
+    "customerHomeAllDesignersDescription": "Meet the ateliers shaping the NASIJ wardrobe. Search by name or specialty, or narrow the roster by style.",
+    "customerHomeExploreStylesTitle": "Explore All Styles",
+    "customerHomeExploreStylesDescription": "A considered wardrobe starts with a silhouette. Browse every category and find the designers who bring it to life.",
+    "customerHomeGarmentExamples": "Garment examples",
+    "customerHomeDesignersForStyle": "Designers for this style",
+    "customerHomeExploreDesigners": "Explore designers",
+    "customerHomeCategoryDescriptionShirts": "Crisp lines and soft linen, cut for everyday ease.",
+    "customerHomeCategoryDescriptionDresses": "Fluid silhouettes that move between day and evening.",
+    "customerHomeCategoryDescriptionJackets": "Structured shoulders, softened with considered detail.",
+    "customerHomeCategoryDescriptionAbayas": "Layered modesty with a modern, editorial hand.",
+    "customerHomeCategoryDescriptionTrousers": "Precision pleating and generous, floor-skimming lines.",
+    "customerHomeStyleExampleShirts": "Relaxed linen shirt",
+    "customerHomeStyleExampleDresses": "Draped wrap dress",
+    "customerHomeStyleExampleJackets": "Sculpted blazer",
+    "customerHomeStyleExampleAbayas": "Layered abaya robe",
+    "customerHomeStyleExampleTrousers": "Pleated wide-leg trousers",
+    "customerHomeStyleExampleLinen": "Linen, reimagined",
+    "customerHomeStyleExampleWideLeg": "The wide-leg edit",
+    "customerHomeInspirationTitle": "Inspiration Gallery",
+    "customerHomeInspirationDescription": "Editorial stories, quiet details, and the silhouettes our designers are exploring now.",
+    "customerHomeSaveInspiration": "Save inspiration",
+    "customerHomeSavedInspiration": "Saved to your inspiration",
+    "customerHomeInspirationSave": "Save",
+    "customerHomeInspirationSaved": "Saved",
+    "customerHomeViewDesigner": "View designer",
+    "customerHomeDesignerProfileTitle": "Designer profile",
+    "customerHomeAboutDesigner": "About the atelier",
+    "customerHomeSpecialties": "Specialties",
+    "customerHomePortfolio": "Portfolio",
+    "customerHomePortfolioQuoteTitle": "Portfolio & quote",
+    "customerHomePortfolioQuoteDescription": "A closer look at the atelier's work and a starting point for your custom piece.",
+    "customerHomeQuoteEstimate": "Estimate",
+    "customerHomeQuoteEstimateValue": "Custom pricing after a design consultation.",
+    "customerHomeLeadTime": "Typical lead time",
+    "customerHomeLeadTimeValue": "2–4 weeks",
+    "customerHomeRequestQuote": "Request a quote",
+    "customerHomeQuoteRequestedTitle": "Quote request prepared",
+    "customerHomeQuoteRequestedBody": "Your request has been saved locally. A designer would continue the conversation from here.",
+    "customerHomeDone": "Done",
+    "customerHomeEditorialLinenTitle": "Linen in motion",
+    "customerHomeEditorialStructureTitle": "Structure and ease",
+    "customerHomeEditorialEveningTitle": "Evening, softened",
+    "customerHomeEditorialAtelierTitle": "Inside the atelier",
+    "customerHomeDesignerLailaBio": "Laila works between structured tailoring and fluid drape, building a wardrobe of quietly sculptural pieces. Her studio is known for olive tones, hand-finished seams, and pieces that move with the body.",
+    "customerHomeDesignerOmarBio": "Omar approaches menswear through precision and restraint. Each garment begins with proportion, then opens into generous, modern tailoring made to be worn for years.",
+    "customerHomeDesignerNourBio": "Nour designs for the moments after dark, pairing clean lines with softness. Her atelier focuses on eveningwear and bridal pieces with a modern, understated hand.",
+    "customerHomeCityDubai": "Dubai",
+    "customerHomeCityAmman": "Amman",
+    "customerHomeCityRiyadh": "Riyadh",
+    "customerHomeBasedIn": "Based in {city}",
+    "@customerHomeBasedIn": {
+        "description": "Designer location line",
+        "placeholders": {
+            "city": {
+                "type": "String"
+            }
+        }
+    },
+    "customerHomeOpenDesignerProfile": "Open {name}'s profile",
+    "@customerHomeOpenDesignerProfile": {
+        "description": "Accessibility label for a designer card",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "customerHomeOpenForRequests": "Open for requests",
+    "customerHomeAtCapacity": "At capacity",
+    "customerHomeDesignsCount": "{count} designs",
+    "@customerHomeDesignsCount": {
+        "description": "Number of designs a designer has published",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "customerHomeStatYears": "Years",
+    "customerHomeStatClients": "Clients",
+    "customerHomeStatCollections": "Collections",
+    "customerHomeStatAwards": "Awards",
+    "customerHomeFeatured3dPiece": "FEATURED 3D PIECE",
+    "customerHomePreview360Action": "360° preview",
+    "customerHomeDesignLanguage": "Design language",
+    "customerHomeHerSignature": "HER SIGNATURE",
+    "customerHomeSeeAll": "See All",
+    "customerHomeClientLove": "Client love",
+    "customerHomeReadReviews": "Read reviews",
+    "customerHomeVerifiedClient": "Verified client",
+    "customerHomeDesignerReviewQuote": "{name} understood my idea and turned every detail into something I truly love.",
+    "@customerHomeDesignerReviewQuote": {
+        "description": "Sample client review for a designer",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "customerHomeDesignerReviewerNour": "Nour M.",
+    "customerHomeDesignerReviewerSara": "Sara K.",
+    "customerHomeDesignerReviewerHala": "Hala R.",
+    "customerHomeDesignerFeaturedBlazer": "Tailored Blazer",
+    "customerHomeDesignerFeaturedTrousers": "Tailored Trousers",
+    "customerHomeDesignerFeaturedEvening": "Evening Dress",
+    "customerHomeSignatureMinimal": "Minimal",
+    "customerHomeSignatureElegant": "Elegant",
+    "customerHomeSignatureSculptural": "Sculptural",
+    "customerHomeSignatureEvening": "Evening",
+    "customerHomeAtelierEyebrow": "NASIJ · THE ATELIER",
+    "customerHomeAtelierHeadline": "Your idea deserves to be worn.",
+    "customerHomeAtelierSupport": "Create something personal with {name}.",
+    "@customerHomeAtelierSupport": {
+        "description": "Atelier banner supporting line",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "customerHomeStartADesign": "Start a design",
+    "customerHomeNotifications": "Notifications",
+    "customerHomeSettings": "Settings",
+    "customerHomeNotificationsComingSoon": "Notifications are coming soon.",
+    "customerHomeSettingsComingSoon": "Settings are coming soon.",
+    "customerHomePreviewComingSoon": "360° preview is coming soon.",
+    "customerHomeReviewsComingSoon": "Full reviews are coming soon.",
+    "signOut": "Sign out",
+  "jrWelcome": "What will you wear?",
+  "jrIntro": "Choose a piece, then find your style.",
+  "jrBegin": "Where shall we start?",
+  "jrEasy": "Choose what feels easiest. Your designer can help.",
+  "jrDirect": "Choose a piece",
+  "jrPhoto": "I have a photo",
+  "jrDiscover": "Help me discover",
+  "jrIdea": "Describe my idea",
+  "jrDesigners": "Browse designers",
+  "jrNext": "Continue",
+  "jrStart": "Let’s begin",
+  "jrSave": "Save",
+  "jrPiece": "Choose your piece",
+  "jrBlazer": "Blazer",
+  "jrDress": "Dress",
+  "jrShirt": "Shirt",
+  "jrStyle": "Find your style",
+  "jrClassic": "Classic",
+  "jrRelaxed": "Relaxed",
+  "jrMinimal": "Minimal",
+  "jrBold": "Bold",
+  "jrElegant": "Elegant",
+  "jrStreetwear": "Streetwear",
+  "jrPreview": "Your starting look",
+  "jrEdit": "Tap any choice to change it.",
+  "jrStudio": "Make it yours",
+  "jrTools": "Try a tool below or leave the details to your designer.",
+  "jrColor": "Color",
+  "jrFabric": "Fabric",
+  "jrDetails": "Details",
+  "jrExtras": "Extras",
+  "jrDecide": "Let my designer decide",
+  "jrFit": "How should it fit?",
+  "jrFitHint": "Use the blazer as a guide to the amount of room.",
+  "jrFitted": "Fitted",
+  "jrRegular": "Regular",
+  "jrOversized": "Oversized",
+  "jrSize": "What size should we use?",
+  "jrSavedSize": "Saved measurements",
+  "jrGlobal": "Global size",
+  "jrGuided": "Guide me step by step",
+  "jrLater": "Add later",
+  "jrBoard": "Your design board",
+  "jrPreferences": "Final touches",
+  "jrOptional": "Set the details you care about. Skip the rest.",
+  "jrConfirm": "Ready to send?",
+  "jrSend": "Send demo request",
+  "jrDemo": "Local demo only. Nothing is sent to a designer.",
+  "jrSent": "Your brief is ready",
+  "jrTrack": "Track request",
+  "jrSummary": "View request details",
+  "jrClose": "Back to profile",
+  "jrDraft": "Draft saved",
+  "jrSession": "Available until you sign out or close the app.",
+  "jrResume": "Resume design",
+  "jrCapture": "Add inspiration",
+  "jrSample": "Interactive sample · no camera, upload or microphone",
+  "jrLibrary": "Photo library",
+  "jrCamera": "Try camera",
+  "jrSaved": "Saved inspiration",
+  "jrReference": "What caught your eye?",
+  "jrShape": "Shape",
+  "jrAll": "Everything",
+  "jrMatch": "Is this the right piece?",
+  "jrDifferent": "Choose another piece",
+  "jrOccasion": "What’s the occasion?",
+  "jrEveryday": "Everyday",
+  "jrWork": "Work",
+  "jrWedding": "Wedding",
+  "jrParty": "Party",
+  "jrVacation": "Vacation",
+  "jrOther": "Other",
+  "jrSuggest": "A suggestion for you",
+  "jrWrite": "Write my idea",
+  "jrRecord": "Voice note",
+  "jrListen": "Review sample",
+  "jrExample": "A light blazer with room for layering.",
+  "jrDeadline": "Deadline",
+  "jrFlexible": "Flexible",
+  "jrWeek": "Within a week",
+  "jrMonth": "Within a month",
+  "jrDate": "Pick a date",
+  "jrBudget": "Your design budget",
+  "jrCost": "Design only. Production is quoted separately.",
+  "jrQuotes": "Open to quotes",
+  "jrAmount": "Enter an amount",
+  "jrNotes": "A final note",
+  "jrLight": "Light fabric, please",
+  "jrLayers": "Room for layering",
+  "jrNone": "No extra notes",
+  "jrMore": "More color ideas",
+  "jrOlive": "Olive",
+  "jrSand": "Sand",
+  "jrRose": "Rose",
+  "jrMidnight": "Midnight",
+  "jrIvory": "Ivory",
+  "jrSage": "Sage",
+  "jrTerra": "Terracotta",
+  "jrBlack": "Black",
+  "jrFeel": "How should it feel?",
+  "jrSoft": "Soft",
+  "jrWarm": "Warm",
+  "jrBreathable": "Breathable",
+  "jrStructured": "Structured",
+  "jrMaterial": "I know the fabric I want",
+  "jrLinen": "Linen",
+  "jrCotton": "Cotton",
+  "jrWool": "Wool",
+  "jrSilk": "Silk",
+  "jrPocket": "Pockets",
+  "jrSleeve": "Sleeves",
+  "jrCollar": "Collar",
+  "jrButtons": "Buttons",
+  "jrLength": "Length",
+  "jrBackside": "Back",
+  "jrFlap": "Flap pockets",
+  "jrPatch": "Patch pockets",
+  "jrHidden": "Hidden",
+  "jrShort": "Short",
+  "jrElbow": "Elbow length",
+  "jrFull": "Full length",
+  "jrWide": "Wide lapels",
+  "jrOpen": "No collar",
+  "jrMatching": "Matching",
+  "jrGold": "Gold",
+  "jrContrast": "Contrast",
+  "jrStandard": "Standard",
+  "jrLong": "Longer",
+  "jrPlain": "Plain",
+  "jrPleated": "Pleated",
+  "jrVented": "Vented",
+  "jrLogo": "Sample logo",
+  "jrInitials": "Initials",
+  "jrEmbroidery": "Embroidery",
+  "jrPrint": "Print",
+  "jrPlace": "Choose placement",
+  "jrLeft": "Left chest",
+  "jrRight": "Right sleeve",
+  "jrUpper": "Upper back",
+  "jrHem": "Hem",
+  "jrVerify": "Check measurements",
+  "jrCm": "Sample values in cm. Adjust to your measurements.",
+  "jrChest": "Chest",
+  "jrWaist": "Waist",
+  "jrShoulder": "Shoulder width",
+  "jrArm": "Sleeve length",
+  "jrHips": "Hips",
+  "jrHeight": "Height",
+  "jrChestTip": "Wrap the tape around the fullest part of your chest.",
+  "jrWaistTip": "Measure around your natural waist.",
+  "jrShoulderTip": "Measure between shoulder tips across your back.",
+  "jrArmTip": "Measure from shoulder tip to wrist.",
+  "jrHipsTip": "Measure around the fullest part of your hips.",
+  "jrHeightTip": "Stand straight and measure from floor to crown.",
+  "jrFinish": "Finish later",
+  "jrDesigner": "Designer",
+  "jrLaila": "Laila Ahmed",
+  "jrOmar": "Omar Salim",
+  "jrNour": "Nour",
+  "jrReview": "Review my brief",
+  "jrAtelier": "THE ATELIER   /   01",
+  "jrBy": "Designing with",
+  "jrLaunch": "Start your design",
+  "jrStartHelp": "Choose what feels easiest. @ can help.",
+  "jrDirectHelp": "Explore three silhouettes.",
+  "jrPhotoHelp": "Show us what caught your eye.",
+  "jrDiscoverHelp": "Start with the occasion.",
+  "jrIdeaHelp": "Write a note or record it.",
+  "jrPiecesHelp": "Swipe the piece or tap a side to browse.",
+  "jrTailored": "Tailored blazer",
+  "jrFlowing": "Flowing dress",
+  "jrDaily": "Everyday shirt",
+  "jrBlazerHelp": "A sharp silhouette with a defined waist.",
+  "jrDressHelp": "A full skirt with room to move.",
+  "jrShirtHelp": "An easy layer for everyday wear.",
+  "jrPickPiece": "Choose this @",
+  "jrStyleHelp": "Swipe through the looks. Pick one you love.",
+  "jrPrevious": "Previous",
+  "jrNextLook": "Next look",
+  "jrChoose": "Choose @",
+  "jrFirst": "YOUR FIRST PICKS",
+  "jrPoint": "Your starting point",
+  "jrPointHelp": "Two choices for @ to build on.",
+  "jrPieceLabel": "Piece",
+  "jrStyleLabel": "Style",
+  "jrPersonal": "Personalize my piece",
+  "jrBrief": "Brief",
+  "jrColors": "Colors",
+  "jrUnset": "Open",
+  "jrEmpty": "None",
+  "jrFitLabel": "Fit",
+  "jrSizeLabel": "Size",
+  "jrStudioHelp": "Try a tool below or leave the details to @.",
+  "jrChooseFit": "Choose your fit",
+  "jrLeave": "Let @ decide",
+  "jrSizeHelp": "You can always confirm it with your designer.",
+  "jrSavedSizeHelp": "Review your profile.",
+  "jrGlobalHelp": "Choose XS through XXL.",
+  "jrGuidedHelp": "A tape measure is all you need.",
+  "jrLaterBrief": "Add later · go to my brief",
+  "jrExtra": "Extra",
+  "jrLaterLabel": "Later",
+  "jrReviewDetails": "Review details",
+  "jrInspire": "Inspiration",
+  "jrAny": "Any",
+  "jrOccasionLabel": "Occasion",
+  "jrMoney": "Budget · EGP",
+  "jrNote": "Note",
+  "jrReviewDesigner": "Review with designer",
+  "jrPrototype": "Prototype preview · No real request is sent.",
+  "jrSending": "Sending your idea…",
+  "jrSentTitle": "Your idea is on its way",
+  "jrWaiting": "Waiting for a reply",
+  "jrReturnProfile": "Back to @",
+  "jrAnother": "Try another look",
+  "jrChooseColor": "Choose a color",
+  "jrColorHelp": "Choose a swatch for your brief.",
+  "jrFinishTool": "Done with details",
+  "jrTrySage": "Surprise me · try sage",
+  "jrFeelHelp": "Start with comfort. Your designer can advise on fabrics.",
+  "jrExplore": "Explore details",
+  "jrTapPoint": "Tap a point to explore your options.",
+  "jrTouches": "Personal touches",
+  "jrPersonalHelp": "Add a personal detail if you like.",
+  "jrUsual": "Your usual size",
+  "jrUsualHelp": "Choose the label you wear most often.",
+  "jrMeasure": "MEASUREMENT",
+  "jrMeasureNext": "Next measurement",
+  "jrDeadlineTitle": "When do you need it?",
+  "jrChooseHelp": "Choose a preference or go back.",
+  "jrSkipPieces": "Skip to pieces",
+  "jrBring": "Bring a reference",
+  "jrReferenceHelp": "Start with one image. You can add notes later.",
+  "jrClosest": "Pick the closest match.",
+  "jrTell": "Tell us your idea",
+  "jrFew": "A few words are enough.",
+  "jrSource": "Change source",
+  "jrUsePhoto": "Use this photo",
+  "jrAttention": "Choose the detail you want your designer to notice.",
+  "jrOption": "Select a preference for your designer.",
+  "jrPocketsTitle": "Pocket style"
+}
