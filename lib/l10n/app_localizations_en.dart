@@ -702,13 +702,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get customerHomeDesignerNour => 'Nour Khaled';
 
   @override
-  String get customerHomeDesignerLailaSpecialty => 'Contemporary / Custom wear';
+  String get customerHomeDesignerLailaSpecialty => 'Contemporary · Custom Wear';
 
   @override
-  String get customerHomeDesignerOmarSpecialty => 'Tailoring / Menswear';
+  String get customerHomeDesignerOmarSpecialty => 'Tailoring · Menswear';
 
   @override
-  String get customerHomeDesignerNourSpecialty => 'Bridal / Eveningwear';
+  String get customerHomeDesignerNourSpecialty => 'Bridal · Eveningwear';
 
   @override
   String customerHomeReviews(int count) {
@@ -992,6 +992,121 @@ class AppLocalizationsEn extends AppLocalizations {
   String customerHomeOpenDesignerProfile(String name) {
     return 'Open $name\'s profile';
   }
+
+  @override
+  String get customerHomeOpenForRequests => 'Open for requests';
+
+  @override
+  String get customerHomeAtCapacity => 'At capacity';
+
+  @override
+  String customerHomeDesignsCount(int count) {
+    return '$count designs';
+  }
+
+  @override
+  String get customerHomeStatYears => 'Years';
+
+  @override
+  String get customerHomeStatClients => 'Clients';
+
+  @override
+  String get customerHomeStatCollections => 'Collections';
+
+  @override
+  String get customerHomeStatAwards => 'Awards';
+
+  @override
+  String get customerHomeFeatured3dPiece => 'FEATURED 3D PIECE';
+
+  @override
+  String get customerHomePreview360Action => '360° preview';
+
+  @override
+  String get customerHomeDesignLanguage => 'Design language';
+
+  @override
+  String get customerHomeHerSignature => 'HER SIGNATURE';
+
+  @override
+  String get customerHomeSeeAll => 'See All';
+
+  @override
+  String get customerHomeClientLove => 'Client love';
+
+  @override
+  String get customerHomeReadReviews => 'Read reviews';
+
+  @override
+  String get customerHomeVerifiedClient => 'Verified client';
+
+  @override
+  String customerHomeDesignerReviewQuote(String name) {
+    return '$name understood my idea and turned every detail into something I truly love.';
+  }
+
+  @override
+  String get customerHomeDesignerReviewerNour => 'Nour M.';
+
+  @override
+  String get customerHomeDesignerReviewerSara => 'Sara K.';
+
+  @override
+  String get customerHomeDesignerReviewerHala => 'Hala R.';
+
+  @override
+  String get customerHomeDesignerFeaturedBlazer => 'Tailored Blazer';
+
+  @override
+  String get customerHomeDesignerFeaturedTrousers => 'Tailored Trousers';
+
+  @override
+  String get customerHomeDesignerFeaturedEvening => 'Evening Dress';
+
+  @override
+  String get customerHomeSignatureMinimal => 'Minimal';
+
+  @override
+  String get customerHomeSignatureElegant => 'Elegant';
+
+  @override
+  String get customerHomeSignatureSculptural => 'Sculptural';
+
+  @override
+  String get customerHomeSignatureEvening => 'Evening';
+
+  @override
+  String get customerHomeAtelierEyebrow => 'NASIJ · THE ATELIER';
+
+  @override
+  String get customerHomeAtelierHeadline => 'Your idea deserves to be worn.';
+
+  @override
+  String customerHomeAtelierSupport(String name) {
+    return 'Create something personal with $name.';
+  }
+
+  @override
+  String get customerHomeStartADesign => 'Start a design';
+
+  @override
+  String get customerHomeNotifications => 'Notifications';
+
+  @override
+  String get customerHomeSettings => 'Settings';
+
+  @override
+  String get customerHomeNotificationsComingSoon =>
+      'Notifications are coming soon.';
+
+  @override
+  String get customerHomeSettingsComingSoon => 'Settings are coming soon.';
+
+  @override
+  String get customerHomePreviewComingSoon => '360° preview is coming soon.';
+
+  @override
+  String get customerHomeReviewsComingSoon => 'Full reviews are coming soon.';
 
   @override
   String get signOut => 'Sign out';

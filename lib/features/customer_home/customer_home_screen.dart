@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:nasij/core/motion/nasij_image.dart';
 import 'package:nasij/core/motion/nasij_motion.dart';
 import 'package:nasij/core/motion/nasij_motion_widgets.dart';
@@ -14,6 +15,7 @@ import 'package:nasij/features/customer_home/screens/inspiration_detail_screen.d
 import 'package:nasij/features/customer_home/screens/portfolio_quote_screen.dart';
 import 'package:nasij/features/customer_home/screens/style_category_screen.dart';
 import 'package:nasij/features/customer_home/data/customer_home_static_data.dart';
+import 'package:nasij/features/customer_home/widgets/customer_bottom_nav.dart';
 import 'package:nasij/features/onboarding/widgets/nasij_header_logo.dart';
 import 'package:nasij/l10n/app_localizations.dart';
 import 'package:nasij/shared/styles/nasij_text_styles.dart';
@@ -40,6 +42,8 @@ class CustomerHomeScreen extends StatefulWidget {
   static const Key scrollViewKey = Key('customer-home-scroll-view');
   static const Key headerKey = Key('customer-home-header');
   static const Key menuKey = Key('customer-home-menu');
+  static const Key notificationsKey = Key('customer-home-notifications');
+  static const Key settingsKey = Key('customer-home-settings');
   static const Key accountSheetKey = Key('customer-home-account-sheet');
   static const Key profileLoadingKey = Key('customer-home-profile-loading');
   static const Key profileRetryKey = Key('customer-home-profile-retry');
@@ -47,6 +51,7 @@ class CustomerHomeScreen extends StatefulWidget {
   static const Key heroPagesKey = Key('customer-home-hero-pages');
   static const Key heroDotsKey = Key('customer-home-hero-dots');
   static const Key startDesignKey = Key('customer-home-start-design');
+  static const Key continueImageKey = Key('customer-home-continue-image');
   static const Key designersHeadingKey = Key('customer-home-designers-heading');
   static const Key designersRailKey = Key('customer-home-designers-rail');
   static const Key designersViewAllKey = Key(
@@ -62,17 +67,17 @@ class CustomerHomeScreen extends StatefulWidget {
   );
   static const Key findDesignerKey = Key('customer-home-find-designer');
   static const Key closingCtaKey = Key('customer-home-closing-cta');
-  static const Key bottomNavKey = Key('customer-home-bottom-nav');
-  static const Key homeTabKey = Key('customer-home-tab-home');
-  static const Key designersTabKey = Key('customer-home-tab-designers');
-  static const Key createTabKey = Key('customer-home-tab-create');
-  static const Key projectsTabKey = Key('customer-home-tab-projects');
-  static const Key inboxTabKey = Key('customer-home-tab-inbox');
-  static const Key homePillKey = Key('customer-home-nav-home-pill');
-  static const Key designersPillKey = Key('customer-home-nav-designers-pill');
-  static const Key projectsPillKey = Key('customer-home-nav-projects-pill');
-  static const Key inboxPillKey = Key('customer-home-nav-inbox-pill');
-  static const Key createCircleKey = Key('customer-home-nav-create-circle');
+  static const Key bottomNavKey = CustomerBottomNav.containerKey;
+  static const Key homeTabKey = CustomerBottomNav.homeTabKey;
+  static const Key designersTabKey = CustomerBottomNav.designersTabKey;
+  static const Key createTabKey = CustomerBottomNav.createTabKey;
+  static const Key projectsTabKey = CustomerBottomNav.projectsTabKey;
+  static const Key inboxTabKey = CustomerBottomNav.inboxTabKey;
+  static const Key homePillKey = CustomerBottomNav.homePillKey;
+  static const Key designersPillKey = CustomerBottomNav.designersPillKey;
+  static const Key projectsPillKey = CustomerBottomNav.projectsPillKey;
+  static const Key inboxPillKey = CustomerBottomNav.inboxPillKey;
+  static const Key createCircleKey = CustomerBottomNav.createCircleKey;
 
   /// Kept for callers written against the previous "Profile" tab.
   static const Key profileTabKey = designersTabKey;
@@ -84,16 +89,17 @@ class CustomerHomeScreen extends StatefulWidget {
   static const int inboxTabIndex = 4;
 
   // Figma navigation component metrics (393 px reference width).
-  static const double bottomNavHeight = 49;
-  static const double bottomNavItemHeight = 46.226;
-  static const double bottomNavItemGap = 2.75;
-  static const double bottomNavHorizontalMargin = 10;
-  static const double bottomNavInnerPadding = 6;
-  static const double navIconSize = 22;
-  static const double navCreateIconSize = 24;
-  static const double homePillWidth = 56;
-  static const double homePillHeight = 31.434;
-  static const double createCircleSize = 32;
+  static const double bottomNavHeight = CustomerBottomNav.height;
+  static const double bottomNavItemHeight = CustomerBottomNav.itemHeight;
+  static const double bottomNavItemGap = CustomerBottomNav.itemGap;
+  static const double bottomNavHorizontalMargin =
+      CustomerBottomNav.horizontalMargin;
+  static const double bottomNavInnerPadding = CustomerBottomNav.innerPadding;
+  static const double navIconSize = CustomerBottomNav.navIconSize;
+  static const double navCreateIconSize = CustomerBottomNav.navCreateIconSize;
+  static const double homePillWidth = CustomerBottomNav.pillWidth;
+  static const double homePillHeight = CustomerBottomNav.pillHeight;
+  static const double createCircleSize = CustomerBottomNav.circleSize;
 
   static Key heroDotKey(int index) => ValueKey('customer-home-hero-dot-$index');
 
@@ -106,9 +112,11 @@ class CustomerHomeScreen extends StatefulWidget {
   static const Color cardColor = Color(0xFFFFFFFF);
   static const Color lineColor = Color(0xFFE4DFD5);
   static const Color softColor = Color(0xFFEDE8DE);
+  static const Color sageCardColor = Color(0xFFE7EDE2);
+  static const Color dotColor = Color(0xFFC8C1B2);
   static const Color starColor = Color(0xFFB98A3C);
 
-  static const double _headerHeight = 56;
+  static const double _headerHeight = 64;
   // Height of the floating bar plus its 10 px bottom gap, with a little air so
   // the last section can scroll clear of the bar instead of underneath it.
   static const double _bottomBarClearance =
@@ -149,10 +157,14 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
     });
   }
 
+  /// Original Figma garment cut-outs in carousel order. The export shows the
+  /// tailored blazer centred with the trousers on the left and the linen shirt
+  /// on the right, so the blazer sits at index 1 (the initial page).
   static const List<String> _heroGarments = <String>[
     'assets/images/customer/hero_trousers.png',
-    'assets/images/customer/category_jackets.png',
+    'assets/images/customer/hero_blazer.png',
     'assets/images/customer/hero_linen.png',
+    'assets/images/customer/hero_abaya.png',
   ];
 
   @override
@@ -270,102 +282,124 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
-      canPop: false,
-      child: Scaffold(
-        backgroundColor: CustomerHomeScreen.backgroundColor,
-        body: SafeArea(
-          bottom: false,
-          child: AnimatedBuilder(
-            animation: Listenable.merge([
-              widget.authSessionStore,
-              widget.currentUserStore,
-            ]),
-            builder: (context, _) {
-              final session = widget.authSessionStore.currentSession;
-              if (session == null) {
-                _redirectIfSignedOut();
-                return const SizedBox.expand();
-              }
-              _redirecting = false;
-              final l10n = AppLocalizations.of(context)!;
-              final bottomInset = MediaQuery.paddingOf(context).bottom;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark.copyWith(
+        statusBarColor: Colors.transparent,
+        systemNavigationBarColor: Colors.transparent,
+      ),
+      child: PopScope(
+        canPop: false,
+        child: Scaffold(
+          backgroundColor: CustomerHomeScreen.backgroundColor,
+          body: SafeArea(
+            bottom: false,
+            child: AnimatedBuilder(
+              animation: Listenable.merge([
+                widget.authSessionStore,
+                widget.currentUserStore,
+              ]),
+              builder: (context, _) {
+                final session = widget.authSessionStore.currentSession;
+                if (session == null) {
+                  _redirectIfSignedOut();
+                  return const SizedBox.expand();
+                }
+                _redirecting = false;
+                final l10n = AppLocalizations.of(context)!;
+                final bottomInset = MediaQuery.paddingOf(context).bottom;
 
-              return Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 520),
-                  child: Stack(
-                    children: [
-                      Positioned.fill(
-                        child: SingleChildScrollView(
-                          key: CustomerHomeScreen.scrollViewKey,
-                          controller: _scrollController,
-                          padding: EdgeInsets.only(
-                            bottom:
-                                CustomerHomeScreen._bottomBarClearance +
-                                bottomInset,
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              const SizedBox(
-                                height: CustomerHomeScreen._headerHeight,
-                              ),
-                              _buildHero(context, l10n),
-                              const SizedBox(height: 30),
-                              _reveal(_buildContinueProject(context, l10n)),
-                              const SizedBox(height: 34),
-                              _reveal(_buildDesigners(context, l10n)),
-                              const SizedBox(height: 34),
-                              _reveal(_buildCategories(context, l10n)),
-                              const SizedBox(height: 34),
-                              _reveal(_buildEditorial(context, l10n)),
-                              const SizedBox(height: 34),
-                              _reveal(_buildSteps(context, l10n)),
-                              const SizedBox(height: 34),
-                              _reveal(_buildClosingCta(context, l10n)),
-                              const SizedBox(height: 24),
-                            ],
+                return Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 520),
+                    child: Stack(
+                      children: [
+                        Positioned.fill(
+                          child: SingleChildScrollView(
+                            key: CustomerHomeScreen.scrollViewKey,
+                            controller: _scrollController,
+                            padding: EdgeInsets.only(
+                              bottom:
+                                  CustomerHomeScreen._bottomBarClearance +
+                                  bottomInset,
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                const SizedBox(
+                                  height: CustomerHomeScreen._headerHeight,
+                                ),
+                                const SizedBox(height: 8),
+                                _buildHero(context, l10n),
+                                const SizedBox(height: 30),
+                                _reveal(_buildContinueProject(context, l10n)),
+                                const SizedBox(height: 34),
+                                _reveal(_buildDesigners(context, l10n)),
+                                const SizedBox(height: 34),
+                                _reveal(_buildCategories(context, l10n)),
+                                const SizedBox(height: 34),
+                                _reveal(_buildEditorial(context, l10n)),
+                                const SizedBox(height: 34),
+                                _reveal(_buildSteps(context, l10n)),
+                                const SizedBox(height: 34),
+                                _reveal(_buildClosingCta(context, l10n)),
+                                const SizedBox(height: 24),
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                      Positioned(
-                        top: 0,
-                        left: 0,
-                        right: 0,
-                        child: _buildHeader(context, l10n, session),
-                      ),
-                      Positioned(
-                        left: 0,
-                        right: 0,
-                        bottom: 0,
-                        child: SafeArea(
-                          top: false,
-                          minimum: const EdgeInsets.only(bottom: 10),
-                          child: _buildBottomBar(context, l10n),
+                        Positioned(
+                          top: 0,
+                          left: 0,
+                          right: 0,
+                          child: _buildHeader(context, l10n),
                         ),
-                      ),
-                    ],
+                        Positioned(
+                          left: 0,
+                          right: 0,
+                          bottom: 0,
+                          child: SafeArea(
+                            top: false,
+                            minimum: const EdgeInsets.only(bottom: 10),
+                            child: _buildBottomBar(context, l10n),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              );
-            },
+                );
+              },
+            ),
           ),
         ),
       ),
     );
   }
 
-  Widget _buildHeader(
-    BuildContext context,
-    AppLocalizations l10n,
-    AuthSession session,
-  ) {
-    final profile = widget.currentUserStore.currentUser;
-    final name = profile?.name ?? session.name;
-    final trimmedName = name.trim();
-    final initial = trimmedName.isEmpty ? null : trimmedName.substring(0, 1);
+  void _showComingSoon(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            message,
+            style: NasijTextStyles.inter(
+              fontSize: 13,
+              height: 1.3,
+              color: CustomerHomeScreen.backgroundColor,
+            ),
+          ),
+          backgroundColor: CustomerHomeScreen.inkColor,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+  }
 
+  /// Ivory chrome shared with the designer profile: bare menu on the leading
+  /// edge, wordmark in the centre, notifications and settings on the trailing
+  /// edge. The menu still opens the existing account sheet, which owns sign
+  /// out.
+  Widget _buildHeader(BuildContext context, AppLocalizations l10n) {
     return Container(
       key: CustomerHomeScreen.headerKey,
       height: CustomerHomeScreen._headerHeight,
@@ -382,11 +416,11 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
                 key: CustomerHomeScreen.menuKey,
                 onPressed: _openAccountSheet,
                 tooltip: l10n.customerHomeOpenMenu,
-                icon: const Icon(Icons.menu_rounded, size: 22),
+                icon: const Icon(Icons.menu_rounded, size: 24),
                 style: IconButton.styleFrom(
                   foregroundColor: CustomerHomeScreen.inkColor,
-                  backgroundColor: Colors.white.withValues(alpha: 0.72),
                   fixedSize: const Size(40, 40),
+                  padding: EdgeInsets.zero,
                 ),
               ),
             ),
@@ -405,38 +439,53 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
             top: 0,
             bottom: 0,
             child: Center(
-              child: Semantics(
-                button: true,
-                label: l10n.customerHomeOpenAccount,
-                child: Material(
-                  color: Colors.white.withValues(alpha: 0.72),
-                  shape: const CircleBorder(),
-                  clipBehavior: Clip.antiAlias,
-                  child: InkWell(
-                    onTap: _openAccountSheet,
-                    child: SizedBox(
-                      width: 40,
-                      height: 40,
-                      child: Center(
-                        child: initial == null
-                            ? const Icon(
-                                Icons.person_outline_rounded,
-                                size: 20,
-                                color: CustomerHomeScreen.inkColor,
-                              )
-                            : Text(
-                                initial.toUpperCase(),
-                                style: NasijTextStyles.inter(
-                                  fontSize: 14,
-                                  height: 1,
-                                  fontWeight: FontWeight.w600,
-                                  color: CustomerHomeScreen.greenColor,
-                                ),
-                              ),
-                      ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    key: CustomerHomeScreen.notificationsKey,
+                    onPressed: () => _showComingSoon(
+                      l10n.customerHomeNotificationsComingSoon,
+                    ),
+                    tooltip: l10n.customerHomeNotifications,
+                    icon: Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        const Icon(Icons.notifications_none_rounded, size: 22),
+                        PositionedDirectional(
+                          end: -1,
+                          top: -1,
+                          child: Container(
+                            width: 7,
+                            height: 7,
+                            decoration: const BoxDecoration(
+                              color: Color(0xFFC9503E),
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    style: IconButton.styleFrom(
+                      foregroundColor: CustomerHomeScreen.inkColor,
+                      fixedSize: const Size(38, 40),
+                      padding: EdgeInsets.zero,
                     ),
                   ),
-                ),
+                  const SizedBox(width: 2),
+                  IconButton(
+                    key: CustomerHomeScreen.settingsKey,
+                    onPressed: () =>
+                        _showComingSoon(l10n.customerHomeSettingsComingSoon),
+                    tooltip: l10n.customerHomeSettings,
+                    icon: const Icon(Icons.settings_outlined, size: 21),
+                    style: IconButton.styleFrom(
+                      foregroundColor: CustomerHomeScreen.inkColor,
+                      fixedSize: const Size(36, 40),
+                      padding: EdgeInsets.zero,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -455,43 +504,44 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
         Padding(
           padding: EdgeInsets.symmetric(horizontal: gutter),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _heroEntrancePart(
                 Text(
                   l10n.customerHomeEyebrow,
-                  textAlign: TextAlign.center,
+                  textAlign: TextAlign.start,
                   style: NasijTextStyles.inter(
-                    fontSize: 10.5,
+                    fontSize: 10,
                     height: 1.2,
                     fontWeight: FontWeight.w600,
                     color: CustomerHomeScreen.greenColor,
-                  ).copyWith(letterSpacing: 1.9),
+                  ).copyWith(letterSpacing: 2),
                 ),
                 start: 0,
                 end: 0.3,
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               _heroEntrancePart(
                 Text(
                   l10n.customerHomeHeroTitle,
-                  textAlign: TextAlign.center,
+                  textAlign: TextAlign.start,
                   style: NasijTextStyles.inter(
-                    fontSize: width < 360 ? 29 : 34,
-                    height: 1.1,
+                    fontSize: width < 360 ? 30 : 34,
+                    height: 1.06,
                     fontWeight: FontWeight.w600,
-                    color: CustomerHomeScreen.inkColor,
+                    color: CustomerHomeScreen.greenColor,
                   ),
                 ),
                 start: 0.12,
                 end: 0.55,
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               _heroEntrancePart(
                 Text(
                   l10n.customerHomeHeroSupport,
-                  textAlign: TextAlign.center,
+                  textAlign: TextAlign.start,
                   style: NasijTextStyles.inter(
-                    fontSize: 13,
+                    fontSize: 14,
                     height: 1.4,
                     color: CustomerHomeScreen.secondaryTextColor,
                   ),
@@ -502,9 +552,9 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
             ],
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 4),
         SizedBox(
-          height: 272,
+          height: 252,
           child: Stack(
             children: [
               _heroEntrancePart(
@@ -549,43 +599,55 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
                 end: 0.68,
               ),
               PositionedDirectional(
-                top: 10,
+                top: 6,
                 end: gutter,
                 child: Semantics(
                   label: l10n.customerHomeHero360,
-                  child: Container(
-                    width: 44,
-                    height: 44,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: CustomerHomeScreen.backgroundColor.withValues(
-                        alpha: 0.82,
+                  child: _heroEntrancePart(
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
                       ),
-                      border: Border.all(color: CustomerHomeScreen.lineColor),
-                    ),
-                    child: _heroEntrancePart(
-                      Text(
-                        l10n.customerHomeHero360,
-                        style: NasijTextStyles.inter(
-                          fontSize: 10,
-                          height: 1,
-                          fontWeight: FontWeight.w600,
-                          color: CustomerHomeScreen.greenColor,
+                      decoration: BoxDecoration(
+                        color: CustomerHomeScreen.backgroundColor.withValues(
+                          alpha: 0.86,
                         ),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: CustomerHomeScreen.lineColor),
                       ),
-                      start: 0.48,
-                      end: 0.8,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.view_in_ar_outlined,
+                            size: 13,
+                            color: CustomerHomeScreen.inkColor,
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            l10n.customerHomeHero360,
+                            style: NasijTextStyles.inter(
+                              fontSize: 11,
+                              height: 1,
+                              fontWeight: FontWeight.w500,
+                              color: CustomerHomeScreen.inkColor,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
+                    start: 0.48,
+                    end: 0.8,
                   ),
                 ),
               ),
             ],
           ),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 6),
         _heroEntrancePart(_buildHeroDots(l10n), start: 0.72, end: 1),
-        const SizedBox(height: 18),
+        const SizedBox(height: 16),
         _heroEntrancePart(
           Padding(
             padding: EdgeInsets.symmetric(horizontal: gutter),
@@ -621,7 +683,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
               decoration: BoxDecoration(
                 color: index == _heroPage
                     ? CustomerHomeScreen.greenColor
-                    : CustomerHomeScreen.lineColor,
+                    : CustomerHomeScreen.dotColor,
                 borderRadius: BorderRadius.circular(3),
               ),
             ),
@@ -637,32 +699,25 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: gutter),
       child: Container(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: CustomerHomeScreen.cardColor,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: CustomerHomeScreen.lineColor),
-          boxShadow: [
-            BoxShadow(
-              color: CustomerHomeScreen.inkColor.withValues(alpha: 0.05),
-              blurRadius: 22,
-              offset: const Offset(0, 10),
-            ),
-          ],
+          color: CustomerHomeScreen.sageCardColor,
+          borderRadius: BorderRadius.circular(24),
         ),
         child: Row(
           children: [
-            Container(
-              width: 72,
-              height: 86,
-              padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
-                color: CustomerHomeScreen.softColor,
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: NasijImage(
-                asset: 'assets/images/customer/hero_linen.png',
-                fit: BoxFit.contain,
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: SizedBox(
+                width: 78,
+                height: 90,
+                child: NasijImage(
+                  key: CustomerHomeScreen.continueImageKey,
+                  asset: 'assets/images/customer/hero_linen.png',
+                  fit: BoxFit.cover,
+                  alignment: Alignment.topCenter,
+                  placeholderColor: CustomerHomeScreen.softColor,
+                ),
               ),
             ),
             const SizedBox(width: 14),
@@ -676,13 +731,13 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: NasijTextStyles.inter(
-                      fontSize: 11.5,
+                      fontSize: 14,
                       height: 1.2,
                       fontWeight: FontWeight.w600,
                       color: CustomerHomeScreen.greenColor,
-                    ).copyWith(letterSpacing: 0.3),
+                    ).copyWith(letterSpacing: 0.1),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 5),
                   Text(
                     l10n.customerHomeContinueProjectName,
                     maxLines: 1,
@@ -690,7 +745,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
                     style: NasijTextStyles.inter(
                       fontSize: 16,
                       height: 1.2,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w500,
                       color: CustomerHomeScreen.inkColor,
                     ),
                   ),
@@ -708,19 +763,11 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
                 ],
               ),
             ),
-            const SizedBox(width: 10),
-            Container(
-              width: 38,
-              height: 38,
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                color: CustomerHomeScreen.greenColor,
-              ),
-              child: const Icon(
-                Icons.arrow_forward_rounded,
-                size: 18,
-                color: CustomerHomeScreen.backgroundColor,
-              ),
+            const SizedBox(width: 8),
+            const Icon(
+              Icons.arrow_forward_rounded,
+              size: 22,
+              color: CustomerHomeScreen.inkColor,
             ),
           ],
         ),
@@ -752,7 +799,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
         ),
         const SizedBox(height: 14),
         SizedBox(
-          height: 302,
+          height: 316,
           child: ListView.separated(
             key: CustomerHomeScreen.designersRailKey,
             scrollDirection: Axis.horizontal,
@@ -857,7 +904,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
         ),
         const SizedBox(height: 14),
         SizedBox(
-          height: 238,
+          height: 258,
           child: ListView.separated(
             key: CustomerHomeScreen.editorialRailKey,
             scrollDirection: Axis.horizontal,
@@ -925,71 +972,29 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
     final gutter = _gutter(width);
 
     return Padding(
+      key: CustomerHomeScreen.closingCtaKey,
       padding: EdgeInsets.symmetric(horizontal: gutter),
-      child: Container(
-        key: CustomerHomeScreen.closingCtaKey,
-        padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(26),
-          gradient: const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFF1D5A4A), CustomerHomeScreen.greenColor],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            l10n.customerHomeClosingTitle,
+            textAlign: TextAlign.start,
+            style: NasijTextStyles.inter(
+              fontSize: 24,
+              height: 1.16,
+              fontWeight: FontWeight.w600,
+              color: CustomerHomeScreen.greenColor,
+            ),
           ),
-        ),
-        child: Column(
-          children: [
-            Text(
-              l10n.customerHomeClosingTitle,
-              textAlign: TextAlign.center,
-              style: NasijTextStyles.inter(
-                fontSize: 24,
-                height: 1.16,
-                fontWeight: FontWeight.w600,
-                color: CustomerHomeScreen.backgroundColor,
-              ),
-            ),
-            const SizedBox(height: 20),
-            SizedBox(
-              width: double.infinity,
-              height: 52,
-              child: NasijPressScale(
-                scale: 0.985,
-                child: FilledButton(
-                  key: CustomerHomeScreen.findDesignerKey,
-                  onPressed: _scrollToDesigners,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: CustomerHomeScreen.backgroundColor,
-                    foregroundColor: CustomerHomeScreen.greenColor,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Flexible(
-                        child: Text(
-                          l10n.customerHomeFindDesigner,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: NasijTextStyles.inter(
-                            fontSize: 15,
-                            height: 1.2,
-                            fontWeight: FontWeight.w600,
-                            color: CustomerHomeScreen.greenColor,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      const Icon(Icons.arrow_forward_rounded, size: 18),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
+          const SizedBox(height: 18),
+          _PrimaryButton(
+            key: CustomerHomeScreen.findDesignerKey,
+            label: l10n.customerHomeFindDesigner,
+            onPressed: _scrollToDesigners,
+            trailingIcon: Icons.arrow_forward_rounded,
+          ),
+        ],
       ),
     );
   }
@@ -999,7 +1004,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen>
       padding: const EdgeInsets.symmetric(
         horizontal: CustomerHomeScreen.bottomNavHorizontalMargin,
       ),
-      child: _CustomerBottomNav(
+      child: CustomerBottomNav(
         selectedIndex: _selectedNavIndex,
         homeLabel: l10n.customerHomeNavHome,
         designersLabel: l10n.customerHomeNavDesigners,
@@ -1479,156 +1484,135 @@ class _DesignerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return NasijPressScale(
-      scale: 0.994,
-      child: Container(
-        clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(
-          color: CustomerHomeScreen.cardColor,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: CustomerHomeScreen.lineColor),
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: CustomerHomeScreen.cardColor,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: CustomerHomeScreen.lineColor.withValues(alpha: 0.7),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SizedBox(
-              height: 126,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(
+            height: 168,
+            child: NasijPressable(
+              onPressed: onProfile,
               child: NasijImage(
                 asset: designer.image,
                 fit: BoxFit.cover,
                 alignment: Alignment.topCenter,
               ),
             ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      designer.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: NasijTextStyles.inter(
-                        fontSize: 16,
-                        height: 1.2,
-                        fontWeight: FontWeight.w600,
-                        color: CustomerHomeScreen.inkColor,
-                      ),
+          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    designer.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: NasijTextStyles.inter(
+                      fontSize: 18,
+                      height: 1.2,
+                      fontWeight: FontWeight.w600,
+                      color: CustomerHomeScreen.greenColor,
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      designer.specialty,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: NasijTextStyles.inter(
-                        fontSize: 11.5,
-                        height: 1.3,
-                        color: CustomerHomeScreen.secondaryTextColor,
-                      ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    designer.specialty,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: NasijTextStyles.inter(
+                      fontSize: 12.5,
+                      height: 1.3,
+                      color: CustomerHomeScreen.secondaryTextColor,
                     ),
-                    const SizedBox(height: 7),
-                    Row(
-                      children: [
-                        const Icon(
-                          Icons.star_rounded,
-                          size: 15,
-                          color: CustomerHomeScreen.starColor,
-                        ),
-                        const SizedBox(width: 3),
-                        Text(
-                          designer.rating,
-                          style: NasijTextStyles.inter(
-                            fontSize: 12,
-                            height: 1.2,
-                            fontWeight: FontWeight.w600,
-                            color: CustomerHomeScreen.inkColor,
+                  ),
+                  const SizedBox(height: 9),
+                  Text(
+                    '${designer.rating} · ${l10n.customerHomeReviews(designer.reviews)}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: NasijTextStyles.inter(
+                      fontSize: 12.5,
+                      height: 1.2,
+                      fontWeight: FontWeight.w500,
+                      color: CustomerHomeScreen.inkColor,
+                    ),
+                  ),
+                  const Spacer(),
+                  Row(
+                    children: [
+                      Flexible(
+                        child: TextButton(
+                          onPressed: onPortfolio,
+                          style: TextButton.styleFrom(
+                            foregroundColor: CustomerHomeScreen.inkColor,
+                            padding: EdgeInsets.zero,
+                            minimumSize: const Size(0, 34),
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            visualDensity: VisualDensity.compact,
                           ),
-                        ),
-                        const SizedBox(width: 7),
-                        Flexible(
                           child: Text(
-                            l10n.customerHomeReviews(designer.reviews),
+                            l10n.customerHomePortfolioQuote,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: NasijTextStyles.inter(
-                              fontSize: 11,
+                              fontSize: 12.5,
                               height: 1.2,
-                              color: CustomerHomeScreen.secondaryTextColor,
+                              fontWeight: FontWeight.w500,
+                              color: CustomerHomeScreen.inkColor,
                             ),
                           ),
                         ),
-                      ],
-                    ),
-                    const Spacer(),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: SizedBox(
-                            height: 36,
-                            child: FilledButton(
-                              onPressed: onPortfolio,
-                              style: FilledButton.styleFrom(
-                                backgroundColor: CustomerHomeScreen.greenColor,
-                                foregroundColor:
-                                    CustomerHomeScreen.backgroundColor,
-                                padding: EdgeInsets.zero,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                              ),
-                              child: Text(
-                                l10n.customerHomePortfolioQuote,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: NasijTextStyles.inter(
-                                  fontSize: 10.5,
-                                  height: 1.2,
-                                  fontWeight: FontWeight.w600,
-                                  color: CustomerHomeScreen.backgroundColor,
-                                ),
-                              ),
-                            ),
+                      ),
+                      const SizedBox(width: 8),
+                      NasijPressable(
+                        onPressed: onProfile,
+                        child: Container(
+                          height: 36,
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          decoration: BoxDecoration(
+                            color: CustomerHomeScreen.sageCardColor,
+                            borderRadius: BorderRadius.circular(12),
                           ),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: SizedBox(
-                            height: 36,
-                            child: OutlinedButton(
-                              onPressed: onProfile,
-                              style: OutlinedButton.styleFrom(
-                                foregroundColor: CustomerHomeScreen.greenColor,
-                                padding: EdgeInsets.zero,
-                                side: const BorderSide(
-                                  color: CustomerHomeScreen.lineColor,
-                                ),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                              ),
-                              child: Text(
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
                                 l10n.customerHomeViewProfile,
                                 maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
                                 style: NasijTextStyles.inter(
-                                  fontSize: 10.5,
+                                  fontSize: 13,
                                   height: 1.2,
                                   fontWeight: FontWeight.w600,
                                   color: CustomerHomeScreen.greenColor,
                                 ),
                               ),
-                            ),
+                              const SizedBox(width: 5),
+                              const Icon(
+                                Icons.arrow_forward_rounded,
+                                size: 15,
+                                color: CustomerHomeScreen.greenColor,
+                              ),
+                            ],
                           ),
                         ),
-                      ],
-                    ),
-                  ],
-                ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -1691,83 +1675,62 @@ class _EditorialCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(20),
-      child: NasijPressable(
-        onPressed: onTap,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            NasijImage(
-              asset: editorial.image,
-              fit: BoxFit.cover,
-              alignment: Alignment.center,
-            ),
-            const DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Color(0x00000000), Color(0xCC101512)],
-                  stops: [0.42, 1],
-                ),
+    return NasijPressable(
+      onPressed: onTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: NasijImage(
+                asset: editorial.image,
+                fit: BoxFit.cover,
+                alignment: Alignment.center,
               ),
             ),
-            PositionedDirectional(
-              top: 12,
-              end: 12,
-              child: Container(
-                width: 38,
-                height: 38,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: CustomerHomeScreen.backgroundColor.withValues(
-                    alpha: 0.9,
-                  ),
-                ),
-                child: const Icon(
-                  Icons.arrow_outward_rounded,
-                  size: 17,
-                  color: CustomerHomeScreen.greenColor,
-                ),
-              ),
-            ),
-            PositionedDirectional(
-              start: 16,
-              end: 16,
-              bottom: 16,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    editorial.title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: NasijTextStyles.inter(
-                      fontSize: 16,
-                      height: 1.2,
-                      fontWeight: FontWeight.w600,
-                      color: CustomerHomeScreen.backgroundColor,
-                    ),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    editorial.credit,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: NasijTextStyles.inter(
-                      fontSize: 11,
-                      height: 1.2,
-                      color: CustomerHomeScreen.backgroundColor.withValues(
-                        alpha: 0.78,
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      editorial.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: NasijTextStyles.inter(
+                        fontSize: 16,
+                        height: 1.2,
+                        fontWeight: FontWeight.w600,
+                        color: CustomerHomeScreen.greenColor,
                       ),
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 3),
+                    Text(
+                      editorial.credit,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: NasijTextStyles.inter(
+                        fontSize: 12,
+                        height: 1.2,
+                        color: CustomerHomeScreen.secondaryTextColor,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
-        ),
+              const SizedBox(width: 8),
+              const Icon(
+                Icons.arrow_forward_rounded,
+                size: 20,
+                color: CustomerHomeScreen.inkColor,
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -1782,17 +1745,12 @@ class _StepTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Container(
-          width: 66,
-          height: 66,
-          padding: const EdgeInsets.all(9),
-          decoration: BoxDecoration(
-            color: CustomerHomeScreen.softColor,
-            borderRadius: BorderRadius.circular(18),
-          ),
+        SizedBox(
+          width: 62,
+          height: 62,
           child: NasijImage(asset: step.image, fit: BoxFit.contain),
         ),
-        const SizedBox(height: 9),
+        const SizedBox(height: 10),
         Text(
           step.label,
           maxLines: 3,
@@ -1810,314 +1768,12 @@ class _StepTile extends StatelessWidget {
   }
 }
 
-/// Figma bottom navigation: a floating 373 x 49 ivory bar with five icon-only
-/// destinations. All artwork is the original NASIJ export; the selected pill
-/// and Create circle are the only shapes redrawn from the component metrics.
-class _CustomerBottomNav extends StatelessWidget {
-  const _CustomerBottomNav({
-    required this.selectedIndex,
-    required this.homeLabel,
-    required this.designersLabel,
-    required this.createLabel,
-    required this.projectsLabel,
-    required this.inboxLabel,
-    this.onHome,
-    this.onDesigners,
-    this.onCreate,
-    this.onProjects,
-    this.onInbox,
-  });
-
-  final int selectedIndex;
-  final String homeLabel;
-  final String designersLabel;
-  final String createLabel;
-  final String projectsLabel;
-  final String inboxLabel;
-  final VoidCallback? onHome;
-  final VoidCallback? onDesigners;
-  final VoidCallback? onCreate;
-  final VoidCallback? onProjects;
-  final VoidCallback? onInbox;
-
-  static const String _homeIcon = 'assets/images/customer/nav_home.png';
-  static const String _designersIcon =
-      'assets/images/customer/nav_designers.png';
-  static const String _createIcon = 'assets/images/customer/nav_create.png';
-  static const String _projectsIcon = 'assets/images/customer/nav_projects.png';
-  static const String _inboxIcon = 'assets/images/customer/nav_inbox.png';
-
-  // Colours sampled from the exported component: the selected home glyph is
-  // warm ivory and the unselected glyphs are a very dark green.
-  static const Color _selectedIconColor = Color(0xFFF5EDE2);
-  static const Color _unselectedIconColor = Color(0xFF102D20);
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      key: CustomerHomeScreen.bottomNavKey,
-      height: CustomerHomeScreen.bottomNavHeight,
-      decoration: BoxDecoration(
-        color: CustomerHomeScreen.backgroundColor,
-        borderRadius: BorderRadius.circular(40),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x0D000000),
-            offset: Offset(2, 2),
-            blurRadius: 4,
-          ),
-        ],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: CustomerHomeScreen.bottomNavInnerPadding,
-        ),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final slotWidth =
-                (constraints.maxWidth -
-                    CustomerHomeScreen.bottomNavItemGap * 4) /
-                5;
-            final selectedKey = switch (selectedIndex) {
-              CustomerHomeScreen.homeTabIndex => CustomerHomeScreen.homePillKey,
-              CustomerHomeScreen.designersTabIndex =>
-                CustomerHomeScreen.designersPillKey,
-              CustomerHomeScreen.projectsTabIndex =>
-                CustomerHomeScreen.projectsPillKey,
-              CustomerHomeScreen.inboxTabIndex =>
-                CustomerHomeScreen.inboxPillKey,
-              _ => null,
-            };
-            final logicalIndex = selectedIndex.clamp(0, 4);
-            final indicatorStart =
-                logicalIndex *
-                    (slotWidth + CustomerHomeScreen.bottomNavItemGap) +
-                (slotWidth - CustomerHomeScreen.homePillWidth) / 2;
-            return Stack(
-              children: [
-                if (selectedKey != null)
-                  AnimatedPositionedDirectional(
-                    key: const ValueKey('customer-home-selected-indicator'),
-                    duration: NasijMotion.reduced(context)
-                        ? Duration.zero
-                        : NasijMotion.element,
-                    curve: NasijMotion.standard,
-                    start: indicatorStart,
-                    top:
-                        (CustomerHomeScreen.bottomNavItemHeight -
-                            CustomerHomeScreen.homePillHeight) /
-                        2,
-                    width: CustomerHomeScreen.homePillWidth,
-                    height: CustomerHomeScreen.homePillHeight,
-                    child: SizedBox(
-                      key: selectedKey,
-                      child: const DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: CustomerHomeScreen.greenColor,
-                          borderRadius: BorderRadius.all(Radius.circular(18)),
-                        ),
-                      ),
-                    ),
-                  ),
-                Row(
-                  children: [
-                    Expanded(
-                      child: _NavDestinationButton(
-                        key: CustomerHomeScreen.homeTabKey,
-                        label: homeLabel,
-                        iconAsset: _homeIcon,
-                        iconSize: CustomerHomeScreen.navIconSize,
-                        selected:
-                            selectedIndex == CustomerHomeScreen.homeTabIndex,
-                        pillKey: CustomerHomeScreen.homePillKey,
-                        onTap: onHome,
-                      ),
-                    ),
-                    const SizedBox(width: CustomerHomeScreen.bottomNavItemGap),
-                    Expanded(
-                      child: _NavDestinationButton(
-                        key: CustomerHomeScreen.designersTabKey,
-                        label: designersLabel,
-                        iconAsset: _designersIcon,
-                        iconSize: CustomerHomeScreen.navIconSize,
-                        selected:
-                            selectedIndex ==
-                            CustomerHomeScreen.designersTabIndex,
-                        pillKey: CustomerHomeScreen.designersPillKey,
-                        onTap: onDesigners,
-                      ),
-                    ),
-                    const SizedBox(width: CustomerHomeScreen.bottomNavItemGap),
-                    Expanded(
-                      child: _NavDestinationButton(
-                        key: CustomerHomeScreen.createTabKey,
-                        label: createLabel,
-                        iconAsset: _createIcon,
-                        iconSize: CustomerHomeScreen.navCreateIconSize,
-                        emphasized: true,
-                        selected:
-                            selectedIndex == CustomerHomeScreen.createTabIndex,
-                        circleKey: CustomerHomeScreen.createCircleKey,
-                        onTap: onCreate,
-                      ),
-                    ),
-                    const SizedBox(width: CustomerHomeScreen.bottomNavItemGap),
-                    Expanded(
-                      child: _NavDestinationButton(
-                        key: CustomerHomeScreen.projectsTabKey,
-                        label: projectsLabel,
-                        iconAsset: _projectsIcon,
-                        iconSize: CustomerHomeScreen.navIconSize,
-                        selected:
-                            selectedIndex ==
-                            CustomerHomeScreen.projectsTabIndex,
-                        pillKey: CustomerHomeScreen.projectsPillKey,
-                        onTap: onProjects,
-                      ),
-                    ),
-                    const SizedBox(width: CustomerHomeScreen.bottomNavItemGap),
-                    Expanded(
-                      child: _NavDestinationButton(
-                        key: CustomerHomeScreen.inboxTabKey,
-                        label: inboxLabel,
-                        iconAsset: _inboxIcon,
-                        iconSize: CustomerHomeScreen.navIconSize,
-                        selected:
-                            selectedIndex == CustomerHomeScreen.inboxTabIndex,
-                        pillKey: CustomerHomeScreen.inboxPillKey,
-                        onTap: onInbox,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            );
-          },
-        ),
-      ),
-    );
-  }
-}
-
-class _NavDestinationButton extends StatefulWidget {
-  const _NavDestinationButton({
-    super.key,
-    required this.label,
-    required this.iconAsset,
-    required this.iconSize,
-    required this.selected,
-    this.emphasized = false,
-    this.onTap,
-    this.pillKey,
-    this.circleKey,
-  });
-
-  final String label;
-  final String iconAsset;
-  final double iconSize;
-  final bool selected;
-  final bool emphasized;
-  final VoidCallback? onTap;
-  final Key? pillKey;
-  final Key? circleKey;
-
-  @override
-  State<_NavDestinationButton> createState() => _NavDestinationButtonState();
-}
-
-class _NavDestinationButtonState extends State<_NavDestinationButton> {
-  bool _pressed = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final button = widget;
-    Widget icon = Image.asset(
-      button.iconAsset,
-      width: button.iconSize,
-      height: button.iconSize,
-      filterQuality: FilterQuality.high,
-    );
-    if (!button.emphasized) {
-      final isHomeIcon = button.iconAsset == _CustomerBottomNav._homeIcon;
-      if (button.selected && !isHomeIcon) {
-        // Non-home glyphs ship in the ink colour; tint them to the warm ivory
-        // of the selected state while keeping the original artwork's alpha.
-        icon = ColorFiltered(
-          colorFilter: const ColorFilter.mode(
-            _CustomerBottomNav._selectedIconColor,
-            BlendMode.srcIn,
-          ),
-          child: icon,
-        );
-      } else if (!button.selected && isHomeIcon) {
-        // The home glyph is exported in ivory for the selected pill, so tint it
-        // back to the matching dark green when another destination is active.
-        icon = ColorFiltered(
-          colorFilter: const ColorFilter.mode(
-            _CustomerBottomNav._unselectedIconColor,
-            BlendMode.srcIn,
-          ),
-          child: icon,
-        );
-      }
-    }
-
-    final Widget? background = button.emphasized
-        ? Container(
-            key: button.circleKey,
-            width: CustomerHomeScreen.createCircleSize,
-            height: CustomerHomeScreen.createCircleSize,
-            decoration: const BoxDecoration(
-              color: CustomerHomeScreen.greenColor,
-              shape: BoxShape.circle,
-            ),
-          )
-        : null;
-
-    return Semantics(
-      button: true,
-      selected: button.selected,
-      enabled: button.onTap != null,
-      label: button.label,
-      child: SizedBox(
-        height: CustomerHomeScreen.bottomNavItemHeight,
-        child: Material(
-          type: MaterialType.transparency,
-          child: InkWell(
-            onTap: button.onTap,
-            onHighlightChanged: (pressed) {
-              if (button.onTap != null && _pressed != pressed) {
-                setState(() => _pressed = pressed);
-              }
-            },
-            borderRadius: BorderRadius.circular(24),
-            child: Center(
-              child: AnimatedScale(
-                scale: _pressed && !NasijMotion.reduced(context)
-                    ? (button.emphasized ? 0.92 : 0.97)
-                    : 1,
-                duration: NasijMotion.reduced(context)
-                    ? Duration.zero
-                    : NasijMotion.micro,
-                curve: NasijMotion.enter,
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [?background, icon],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
+/// Home section headings are the bold green grotesque of the reference.
 TextStyle get _sectionTitleStyle => NasijTextStyles.inter(
-  fontSize: 20,
+  fontSize: 23,
   height: 1.2,
   fontWeight: FontWeight.w600,
-  color: CustomerHomeScreen.inkColor,
+  color: CustomerHomeScreen.greenColor,
 );
 
 class _DesignerData {
